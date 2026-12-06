@@ -32,6 +32,15 @@ use std::sync::Mutex;
 /// The version this build is.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
+/// This copy is the Craft Hub build (Bluetwinklez/spotifast). Craft Hub installs and
+/// updates it from its own signed catalog, so it never replaces itself with an upstream
+/// release: that would swap the reviewed build for one Craft Hub has not checked.
+pub const MANAGED_BY_CRAFT_HUB: bool = true;
+
+/// What a manual check says in the Craft Hub build.
+pub const MANAGED_MESSAGE: &str =
+    "Craft Hub updates this copy of Spotifast. Open Craft Hub to check for a newer version.";
+
 /// Where the release files are.
 const DOWNLOADS: &str = "https://github.com/crmne/spotifast/releases/download";
 

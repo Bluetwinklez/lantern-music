@@ -2780,6 +2780,12 @@ impl Worker {
                 Command::CheckForUpdates { manual, source } => {
                     self.check_for_updates(manual, source)
                 }
+                Command::DownloadUpdate { .. } if crate::updates::MANAGED_BY_CRAFT_HUB => {
+                    let _ = self.events.send(Event::UpdateDownloaded(Err(
+                        crate::updates::MANAGED_MESSAGE.to_string(),
+                    )));
+                    self.waker.wake();
+                }
                 Command::DownloadUpdate { release, source } => {
                     let proxy = self.engine_config.proxy.clone();
                     let events = self.events.clone();
@@ -2807,6 +2813,12 @@ impl Worker {
                         let _ = events.send(Event::UpdateDownloaded(result));
                         waker.wake();
                     });
+                }
+                Command::InstallUpdate { .. } if crate::updates::MANAGED_BY_CRAFT_HUB => {
+                    let _ = self.events.send(Event::UpdateInstalling(Err(
+                        crate::updates::MANAGED_MESSAGE.to_string(),
+                    )));
+                    self.waker.wake();
                 }
                 Command::InstallUpdate {
                     prepared,
@@ -4420,6 +4432,9 @@ impl Worker {
                     // them off environment and OS proxies even when System
                     // mode is active.
                     .no_proxy()
+                    // A receiver must answer itself: a redirect could carry the
+                    // account hand-over to another host.
+                    .redirect(reqwest::redirect::Policy::none())
                     .timeout(std::time::Duration::from_secs(8))
                     .build()
                     .map_err(|error| error.to_string())?;
@@ -4478,6 +4493,17 @@ impl Worker {
     }
 
     fn check_for_updates(&self, manual: bool, source: crate::updates::Source) {
+        if crate::updates::MANAGED_BY_CRAFT_HUB {
+            // A background check finds nothing; asking says who updates this copy.
+            let result = if manual {
+                Err(crate::updates::MANAGED_MESSAGE.to_string())
+            } else {
+                Ok(None)
+            };
+            let _ = self.events.send(Event::UpdateChecked { manual, result });
+            self.waker.wake();
+            return;
+        }
         // A proxy still being restored or refused blocks the check, as it
         // blocks every other request.
         let usable = self.http.client().map(|_| ());

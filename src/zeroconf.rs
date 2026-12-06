@@ -419,6 +419,23 @@ pub fn resolve_receivers(receivers: Vec<Receiver>) -> Result<Vec<Receiver>> {
 }
 
 /// Hands an account to a receiver so it logs in and joins Spotify Connect.
+/// Whether `address` is on this network: a private, link-local, unique-local or loopback
+/// address. An mDNS answer is unauthenticated, so one naming an internet host must not receive
+/// the account credential `add_user` hands over.
+pub fn on_local_network(address: std::net::IpAddr) -> bool {
+    match address {
+        std::net::IpAddr::V4(v4) => v4.is_private() || v4.is_link_local() || v4.is_loopback(),
+        std::net::IpAddr::V6(v6) => {
+            v6.is_loopback()
+                || v6.is_unicast_link_local()
+                || v6.is_unique_local()
+                || v6
+                    .to_ipv4_mapped()
+                    .is_some_and(|v4| on_local_network(v4.into()))
+        }
+    }
+}
+
 pub fn add_user(
     http: &reqwest::blocking::Client,
     receiver: &Receiver,
@@ -426,6 +443,12 @@ pub fn add_user(
     credentials: &Credentials,
     our_name: &str,
 ) -> Result<()> {
+    if !on_local_network(receiver.address) {
+        bail!(
+            "{} is not on your local network, so it was not signed in",
+            receiver.address
+        );
+    }
     let (blob, client_key) = login_blob(credentials, &info.device_id, &info.public_key)?;
     let our_device_id = hex(&Sha1::digest(our_name.as_bytes()));
     let form = [
@@ -603,6 +626,33 @@ fn hex(bytes: &[u8]) -> String {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn only_local_network_receivers_get_the_account() {
+        use super::on_local_network;
+        for local in [
+            "192.168.1.20",
+            "10.0.0.5",
+            "172.16.3.4",
+            "169.254.1.1",
+            "127.0.0.1",
+            "::1",
+            "fe80::1",
+            "fd12::1",
+            "::ffff:192.168.1.2",
+        ] {
+            assert!(
+                on_local_network(local.parse().unwrap()),
+                "{local} is on the local network"
+            );
+        }
+        for remote in ["8.8.8.8", "192.0.2.1", "2001:db8::1", "::ffff:8.8.8.8"] {
+            assert!(
+                !on_local_network(remote.parse().unwrap()),
+                "{remote} is not on the local network"
+            );
+        }
+    }
+
     #[test]
     fn live_updates_keep_previous_rows_and_merge_connect_cast_duplicates() {
         use super::*;

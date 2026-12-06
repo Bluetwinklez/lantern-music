@@ -206,7 +206,10 @@ fn receiver_row(app: &mut App, ui: &mut egui::Ui, receiver: &crate::zeroconf::Re
         if activating {
             gettext(app.locale, "Connecting…")
         } else {
-            gettext(app.locale, "On your network, click to connect")
+            gettext(
+                app.locale,
+                "On your network, click to sign it in to your account",
+            )
         },
         theme::regular(12.0),
         palette.secondary,

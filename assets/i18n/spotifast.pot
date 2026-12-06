@@ -2827,7 +2827,7 @@ msgid "Connecting…"
 msgstr ""
 
 #: src/ui/devices.rs:209
-msgid "On your network, click to connect"
+msgid "On your network, click to sign it in to your account"
 msgstr ""
 
 #: src/ui/devices.rs:253
