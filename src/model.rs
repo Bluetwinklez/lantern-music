@@ -1108,6 +1108,8 @@ pub enum Dialog {
         duplicate_uris: Vec<String>,
     },
     Shortcuts,
+    /// The theme store: Spicetify themes' colour schemes.
+    ThemeStore,
     /// The signed-in account is not Premium, so nothing will play.
     PremiumNeeded,
     /// Introduce personal Spotify apps to eligible listeners once.
@@ -1389,6 +1391,13 @@ pub enum Action {
     /// Draw the interface in this language from the next frame on.
     SetLanguage(crate::settings::LanguageChoice),
     OpenThemesFolder,
+    OpenThemeStore,
+    ReloadThemeStore,
+    LoadThemeSchemes(crate::theme_store::StoreTheme),
+    InstallThemeSchemes {
+        theme: String,
+        schemes: Vec<crate::spicetify::Scheme>,
+    },
     SetCustomTheme(String),
     /// Follow system shows this palette file (or Spotifast's own with
     /// `None`) while the system is in this appearance.

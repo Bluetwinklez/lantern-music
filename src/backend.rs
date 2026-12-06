@@ -747,6 +747,15 @@ pub enum Command {
         update: crate::soloist::Update,
     },
     OpenThemesFolder,
+    /// Load the theme store's list of Spicetify themes.
+    LoadThemeStore,
+    /// Load one store theme's colour schemes.
+    LoadThemeSchemes(crate::theme_store::StoreTheme),
+    /// Write palettes for store schemes into the themes folder.
+    InstallThemeSchemes {
+        theme: String,
+        schemes: Vec<crate::spicetify::Scheme>,
+    },
     /// Read or change the login registration, off the UI thread: it reads
     /// and writes a file, the registry or D-Bus, and the Flatpak portal may
     /// ask the person first.
@@ -1024,6 +1033,15 @@ pub struct LyricsRequest {
 
 pub enum Event {
     Soloist(crate::soloist::Update),
+    /// The theme store's list of themes.
+    ThemeStore(Result<Vec<crate::theme_store::StoreTheme>, String>),
+    /// One store theme's schemes, by [`crate::theme_store::StoreTheme::key`].
+    ThemeSchemes {
+        key: String,
+        result: Result<Vec<crate::spicetify::Scheme>, String>,
+    },
+    /// The palette files a store install wrote.
+    ThemeInstalled(Result<Vec<String>, String>),
     AudioCacheCleared(Result<crate::storage::AudioCleared, crate::storage::ClearAudioError>),
     /// The folder picked in the local files dialog; `None` when cancelled.
     LocalFilesFolderChosen(Option<std::path::PathBuf>),
@@ -2368,6 +2386,54 @@ impl Worker {
                             }
                         };
                         let _ = events.send(Event::Autostart { request, result });
+                        waker.wake();
+                    });
+                }
+                Command::LoadThemeStore => {
+                    let client = crate::theme_store::client(&self.engine_config.proxy);
+                    let events = self.events.clone();
+                    let waker = self.waker.clone();
+                    tokio::spawn(async move {
+                        let result = match client {
+                            Ok(client) => crate::theme_store::fetch_catalog(&client).await,
+                            Err(error) => Err(error),
+                        };
+                        let _ = events.send(Event::ThemeStore(result));
+                        waker.wake();
+                    });
+                }
+                Command::LoadThemeSchemes(theme) => {
+                    let client = crate::theme_store::client(&self.engine_config.proxy);
+                    let events = self.events.clone();
+                    let waker = self.waker.clone();
+                    tokio::spawn(async move {
+                        let result = match client {
+                            Ok(client) => crate::theme_store::fetch_schemes(&client, &theme).await,
+                            Err(error) => Err(error),
+                        };
+                        let _ = events.send(Event::ThemeSchemes {
+                            key: theme.key(),
+                            result,
+                        });
+                        waker.wake();
+                    });
+                }
+                Command::InstallThemeSchemes { theme, schemes } => {
+                    let directory = self.dirs.config.join("themes");
+                    let events = self.events.clone();
+                    let waker = self.waker.clone();
+                    tokio::task::spawn_blocking(move || {
+                        let result =
+                            crate::spicetify::write_palettes(&schemes, &directory, &theme, true)
+                                .map(|imported| {
+                                    imported
+                                        .written
+                                        .iter()
+                                        .filter_map(|path| path.file_name())
+                                        .map(|name| name.to_string_lossy().into_owned())
+                                        .collect()
+                                });
+                        let _ = events.send(Event::ThemeInstalled(result));
                         waker.wake();
                     });
                 }

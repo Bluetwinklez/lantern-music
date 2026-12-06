@@ -1196,6 +1196,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     let theme_title = gettext(locale, "Theme");
     let theme_guide = gettext(locale, "How to make a theme");
     let themes_folder = gettext(locale, "Open themes folder");
+    let theme_store = gettext(locale, "Theme store…");
     let accent_from_art = gettext(locale, "Colour from album art");
     let sidebar_compact = gettext(locale, "Compact library sidebar");
     let tracklist_compact = gettext(locale, "Compact track list");
@@ -1376,6 +1377,11 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                                         app.actions
                                             .push(Action::SetCustomTheme(theme.filename.clone()));
                                     }
+                                }
+                                // Last, below the palettes it adds to.
+                                ui.separator();
+                                if ui.selectable_label(false, theme_store.as_ref()).clicked() {
+                                    app.actions.push(Action::OpenThemeStore);
                                 }
                             });
                         response.response.widget_info(|| {

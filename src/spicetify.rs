@@ -260,16 +260,26 @@ pub fn import(
             .map(|name| name.to_string_lossy().into_owned())
             .unwrap_or_default()
     });
+    write_palettes(&schemes, themes, &theme, replace)
+}
 
+/// Writes a palette for each scheme into `themes`, named after `theme` and
+/// the scheme, keeping palettes already there unless `replace` is on.
+pub fn write_palettes(
+    schemes: &[Scheme],
+    themes: &Path,
+    theme: &str,
+    replace: bool,
+) -> Result<Imported, String> {
     std::fs::create_dir_all(themes)
         .map_err(|error| format!("cannot create {}: {error}", themes.display()))?;
     let mut imported = Imported::default();
-    for scheme in &schemes {
+    for scheme in schemes {
         let json = palette_json(scheme);
         // The themes folder must be able to read what is written.
         fastframe_theme::parse_palette::<crate::theme::Palette>(&json)
             .map_err(|error| format!("scheme {}: {error}", scheme.name))?;
-        let path = themes.join(file_name(&theme, &scheme.name));
+        let path = themes.join(file_name(theme, &scheme.name));
         if path.exists() && !replace {
             imported.kept.push(path);
             continue;

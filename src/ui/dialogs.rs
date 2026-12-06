@@ -15,6 +15,10 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
         cover_art(app, ctx, url, shown.as_deref(), title);
         return;
     }
+    if let Dialog::ThemeStore = dialog {
+        super::theme_store::show(app, ctx);
+        return;
+    }
     let palette = app.palette;
     let locale = app.locale;
     let frame = Frame::new()
@@ -38,8 +42,8 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
         .show(ctx, |ui| {
             ui.set_width(420.0);
             match dialog {
-                // Drawn by cover_art above.
-                Dialog::CoverArt { .. } => {}
+                // Drawn by cover_art and the theme store above.
+                Dialog::CoverArt { .. } | Dialog::ThemeStore => {}
                 Dialog::PersonalAppIntro => {
                     theme::text(ui, gettext(locale, "Register Spotifast with Spotify"), theme::bold(20.0), palette.text);
                     ui.add_space(12.0);

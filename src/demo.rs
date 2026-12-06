@@ -7501,6 +7501,109 @@ mod tests {
         );
     }
 
+    fn theme_store_view(app: &mut App, ui: &mut egui::Ui) {
+        crate::ui::theme_store::show(app, ui.ctx());
+    }
+
+    #[test]
+    fn theme_store_lists_filters_and_installs_without_fetching_on_its_own() {
+        use crate::model::Loadable;
+        use crate::theme_store::StoreTheme;
+
+        let (ctx, mut app) = accessible_app("theme-store");
+        let store_theme = |name: &str, official: bool| StoreTheme {
+            name: name.into(),
+            description: format!("{name} colours"),
+            authors: vec!["someone".into()],
+            repo: "owner/repo".into(),
+            stars: 42,
+            official,
+            schemes_url: "https://raw.githubusercontent.com/owner/repo/main/color.ini".into(),
+        };
+        let sleek = store_theme("Sleek", true);
+        let bloom = store_theme("Bloom", false);
+        app.theme_store.catalog = Loadable::Loaded(vec![sleek.clone(), bloom.clone()]);
+        app.theme_store.schemes.insert(
+            sleek.key(),
+            Loadable::Loaded(crate::spicetify::parse_color_ini(
+                "[Nord]
+main = 2e3440
+text = eceff4
+button = 88c0d0
+",
+            )),
+        );
+        for _ in 0..2 {
+            view_frame(&ctx, &mut app, vec![], theme_store_view);
+        }
+        let painted = view_frame(&ctx, &mut app, vec![], theme_store_view);
+        for label in ["Theme store", "Sleek", "Official", "Bloom", "★ 42", "Nord"] {
+            sidebar_text(&painted, label);
+        }
+        assert!(app.actions.is_empty(), "drawing asks for nothing");
+
+        let install = sidebar_text(&painted, "Install").center();
+        view_frame(
+            &ctx,
+            &mut app,
+            pointer_click(install, egui::PointerButton::Primary),
+            theme_store_view,
+        );
+        assert!(matches!(
+            app.actions.as_slice(),
+            [Action::InstallThemeSchemes { theme, schemes }]
+                if theme == "Sleek" && schemes.len() == 1 && schemes[0].name == "Nord"
+        ));
+        app.actions.clear();
+
+        let show = sidebar_text(&painted, "Show colours").center();
+        view_frame(
+            &ctx,
+            &mut app,
+            pointer_click(show, egui::PointerButton::Primary),
+            theme_store_view,
+        );
+        assert!(matches!(
+            app.actions.as_slice(),
+            [Action::LoadThemeSchemes(theme)] if theme.name == "Bloom"
+        ));
+        app.actions.clear();
+
+        app.theme_store
+            .installed
+            .insert(crate::spicetify::file_name("Sleek", "Nord"));
+        app.theme_store.filter = "SLEEK".into();
+        view_frame(&ctx, &mut app, vec![], theme_store_view);
+        let painted = view_frame(&ctx, &mut app, vec![], theme_store_view);
+        assert!(
+            !painted.iter().any(|(text, _)| text == "Bloom"),
+            "filtered out"
+        );
+        sidebar_text(&painted, "Installed");
+        assert!(!painted.iter().any(|(text, _)| text == "Install"));
+    }
+
+    #[test]
+    fn theme_store_shows_a_failed_load_with_a_retry() {
+        let (ctx, mut app) = accessible_app("theme-store-failed");
+        app.theme_store.catalog =
+            crate::model::Loadable::Failed("GitHub is limiting requests.".into());
+        view_frame(&ctx, &mut app, vec![], theme_store_view);
+        let painted = view_frame(&ctx, &mut app, vec![], theme_store_view);
+        sidebar_text(
+            &painted,
+            "Couldn't load the themes: GitHub is limiting requests.",
+        );
+        let retry = sidebar_text(&painted, "Try again").center();
+        view_frame(
+            &ctx,
+            &mut app,
+            pointer_click(retry, egui::PointerButton::Primary),
+            theme_store_view,
+        );
+        assert!(matches!(app.actions.as_slice(), [Action::ReloadThemeStore]));
+    }
+
     /// The painted rect of a sidebar label, for pointer tests against the
     /// sidebar's private rows.
     fn sidebar_text(painted: &[(String, egui::Rect)], label: &str) -> egui::Rect {

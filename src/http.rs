@@ -80,6 +80,16 @@ pub(crate) fn build_collection_client(proxy: &ProxyConfig) -> Result<reqwest::Cl
         .map_err(|error| error.without_url().to_string())
 }
 
+/// The theme store reads strangers' manifests: it follows no redirect, so a
+/// file can only come from the host the store checked.
+pub(crate) fn build_store_client(proxy: &ProxyConfig) -> Result<reqwest::Client, String> {
+    client_builder(proxy)?
+        .redirect(reqwest::redirect::Policy::none())
+        .timeout(Duration::from_secs(20))
+        .build()
+        .map_err(|error| error.without_url().to_string())
+}
+
 pub fn build_blocking(
     proxy: &ProxyConfig,
     timeout: Duration,

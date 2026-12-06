@@ -23,6 +23,7 @@ pub mod show;
 pub mod sidebar;
 pub mod skin_cards;
 mod soloist;
+pub(crate) mod theme_store;
 pub mod topbar;
 mod update;
 pub mod widgets;

@@ -532,6 +532,8 @@ pub struct App {
     /// applies, on a context that never draws, turn it off.
     pub(crate) reveal_theme_changes: bool,
     pub custom_themes: theme::Catalog,
+    /// The theme store dialog's themes and installs, kept for the session.
+    pub theme_store: crate::theme_store::StoreState,
 
     pub auth: AuthStatus,
     pub user: Option<User>,
@@ -1294,6 +1296,7 @@ impl App {
         let palette = settings.fixed_palette().unwrap_or_else(Palette::dark);
         let mut app = Self {
             custom_themes: theme::Catalog::default(),
+            theme_store: crate::theme_store::StoreState::default(),
             storage_usage: crate::storage::Usage::default(),
             clearing_audio_cache: false,
             dirs,
@@ -3102,6 +3105,20 @@ impl App {
                 }
                 Event::Receivers(receivers) => self.receivers = receivers,
                 Event::Autostart { request, result } => self.on_autostart(request, result),
+                Event::ThemeStore(result) => {
+                    self.theme_store.catalog = match result {
+                        Ok(themes) => Loadable::Loaded(themes),
+                        Err(error) => Loadable::Failed(error),
+                    };
+                }
+                Event::ThemeSchemes { key, result } => {
+                    let schemes = match result {
+                        Ok(schemes) => Loadable::Loaded(schemes),
+                        Err(error) => Loadable::Failed(error),
+                    };
+                    self.theme_store.schemes.insert(key, schemes);
+                }
+                Event::ThemeInstalled(result) => self.on_theme_installed(result),
                 Event::AudioDeviceFound { name, id } => self.on_audio_device_found(&name, id),
                 Event::OutputDevices(result) => {
                     self.output_devices = match result {
@@ -14070,6 +14087,37 @@ impl App {
             Action::OpenThemesFolder => {
                 self.backend.send(Command::OpenThemesFolder);
             }
+            Action::OpenThemeStore => {
+                self.dialog = Some(Dialog::ThemeStore);
+                if matches!(
+                    self.theme_store.catalog,
+                    Loadable::NotLoaded | Loadable::Failed(_)
+                ) {
+                    self.theme_store.catalog = Loadable::Loading;
+                    self.backend.send(Command::LoadThemeStore);
+                }
+            }
+            Action::ReloadThemeStore => {
+                if !matches!(self.theme_store.catalog, Loadable::Loading) {
+                    self.theme_store.catalog = Loadable::Loading;
+                    self.theme_store.schemes.clear();
+                    self.backend.send(Command::LoadThemeStore);
+                }
+            }
+            Action::LoadThemeSchemes(theme) => {
+                let key = theme.key();
+                if !matches!(
+                    self.theme_store.schemes.get(&key),
+                    Some(Loadable::Loading | Loadable::Loaded(_))
+                ) {
+                    self.theme_store.schemes.insert(key, Loadable::Loading);
+                    self.backend.send(Command::LoadThemeSchemes(theme));
+                }
+            }
+            Action::InstallThemeSchemes { theme, schemes } => {
+                self.backend
+                    .send(Command::InstallThemeSchemes { theme, schemes });
+            }
             Action::SettingsChanged => {
                 self.settings_dirty = true;
                 ctx.set_theme(self.theme_preference());
@@ -14663,6 +14711,31 @@ impl App {
             description: (!cleared && description != original_description).then_some(description),
             public: public
                 .filter(|public| original.is_none_or(|playlist| playlist.public != Some(*public))),
+        }
+    }
+
+    fn on_theme_installed(&mut self, result: Result<Vec<String>, String>) {
+        match result {
+            Ok(names) => {
+                let message = match names.as_slice() {
+                    [name] => gettext(
+                        self.locale,
+                        "Installed {name}. Choose it under Settings, Theme.",
+                    )
+                    .replace("{name}", fastframe_theme::display_name(name)),
+                    _ => gettext(
+                        self.locale,
+                        "Installed {count} palettes. Choose one under Settings, Theme.",
+                    )
+                    .replace("{count}", &names.len().to_string()),
+                };
+                self.theme_store.installed.extend(names);
+                self.toast(message);
+            }
+            Err(error) => self.toast_error(
+                gettext(self.locale, "Couldn't install the theme: {error}")
+                    .replace("{error}", &error),
+            ),
         }
     }
 
@@ -26353,6 +26426,40 @@ mod tests {
         app.audio_key_banner = true;
         app.handle_auth(AuthStatus::SignedOut);
         assert!(!app.audio_key_banner);
+    }
+
+    #[test]
+    fn the_theme_store_opens_on_a_loaded_catalog_and_reports_installs() {
+        let mut app = test_app("theme-store");
+        let ctx = egui::Context::default();
+        // Loaded already, so opening it fetches nothing.
+        app.theme_store.catalog = Loadable::Loaded(Vec::new());
+        app.apply(Action::OpenThemeStore, &ctx);
+        assert!(matches!(app.dialog, Some(Dialog::ThemeStore)));
+        assert!(matches!(app.theme_store.catalog, Loadable::Loaded(_)));
+
+        app.on_theme_installed(Ok(vec!["Spicetify Sleek Nord.json".into()]));
+        assert!(
+            app.theme_store
+                .installed
+                .contains("Spicetify Sleek Nord.json")
+        );
+        let toast = app.toasts.last().unwrap();
+        assert_eq!(toast.kind, ToastKind::Info);
+        assert!(
+            toast.message.contains("Spicetify Sleek Nord"),
+            "{}",
+            toast.message
+        );
+        assert!(!toast.message.contains(".json"));
+
+        app.on_theme_installed(Ok(vec!["a.json".into(), "b.json".into()]));
+        assert!(app.toasts.last().unwrap().message.contains('2'));
+
+        app.on_theme_installed(Err("disk full".into()));
+        let toast = app.toasts.last().unwrap();
+        assert_eq!(toast.kind, ToastKind::Error);
+        assert!(toast.message.contains("disk full"));
     }
 
     #[test]
