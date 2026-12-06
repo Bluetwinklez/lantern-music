@@ -177,6 +177,19 @@ enum Control {
     Show,
     /// Reload local palette files without starting the app or interrupting playback
     ReloadThemes,
+    /// Turn the colour schemes of a Spicetify theme's color.ini into
+    /// palettes in the themes folder. Only colours are read: the theme's
+    /// CSS and extensions do not apply to Spotifast.
+    ImportSpicetify {
+        /// The theme's color.ini
+        path: std::path::PathBuf,
+        /// The name the palettes go under; the color.ini's folder by default
+        #[arg(long)]
+        name: Option<String>,
+        /// Overwrite palettes this theme imported before
+        #[arg(long)]
+        replace: bool,
+    },
 }
 
 #[derive(Clone, Copy, Debug, clap::ValueEnum)]
@@ -255,6 +268,8 @@ fn run_control(control: Control) -> i32 {
         Control::NowPlaying { .. } => "nowplaying".to_owned(),
         Control::Show => "show".to_owned(),
         Control::ReloadThemes => "reload-themes".to_owned(),
+        // Handled before any control verb is sent.
+        Control::ImportSpicetify { .. } => return 2,
     };
     let printed = match single_instance::send(&verb) {
         Ok(single_instance::Reply::Ok) => return 0,
@@ -278,6 +293,40 @@ fn run_control(control: Control) -> i32 {
         }
     };
     write_reply(&mut std::io::stdout().lock(), &printed)
+}
+
+/// `import-spicetify`: writes the palettes and says where, without starting
+/// the app. A running Spotifast sees the new files in its themes folder.
+fn import_spicetify(path: &std::path::Path, name: Option<&str>, replace: bool) -> i32 {
+    let themes = paths::AppDirs::discover().dirs.config.join("themes");
+    match spotifast::spicetify::import(path, &themes, name, replace) {
+        Ok(imported) => {
+            let mut text = String::new();
+            for written in &imported.written {
+                text.push_str(&format!(
+                    "wrote {}
+",
+                    written.display()
+                ));
+            }
+            for kept in &imported.kept {
+                text.push_str(&format!(
+                    "kept {} (already there; --replace overwrites it)
+",
+                    kept.display()
+                ));
+            }
+            text.push_str(
+                "Choose the palette under Settings › Appearance › Theme.
+",
+            );
+            write_reply(&mut std::io::stdout().lock(), &text)
+        }
+        Err(error) => {
+            eprintln!("cannot import the Spicetify theme: {error}");
+            1
+        }
+    }
 }
 
 /// Writes a command's reply to standard output. A reader that stops early,
@@ -385,6 +434,14 @@ pub(crate) fn run() -> eframe::Result<()> {
     };
     // A control launch is a client, not a second app: talk to the running
     // instance and exit before touching the log file it is writing to.
+    if let Some(Control::ImportSpicetify {
+        path,
+        name,
+        replace,
+    }) = &cli.control
+    {
+        std::process::exit(import_spicetify(path, name.as_deref(), *replace));
+    }
     if let Some(control) = cli.control {
         std::process::exit(run_control(control));
     }
