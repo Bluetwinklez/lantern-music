@@ -32,16 +32,17 @@ use std::sync::Mutex;
 /// The version this build is.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-/// This copy is the Lantern build (Bluetwinklez/spotifast). Lantern installs and
-/// updates it from its own signed catalog, so it never replaces itself with an upstream
-/// release: that would swap the reviewed build for one Lantern has not checked.
-pub const MANAGED_BY_LANTERN: bool = true;
+/// This copy is the Lantern build (Bluetwinklez/spotifast). It updates itself from the
+/// fork's own signed releases, as Lantern does from its catalog: both install the same
+/// Windows Installer package, so either one keeps the copy current. Set this to true for
+/// a build that only Lantern may update.
+pub const MANAGED_BY_LANTERN: bool = false;
 
 /// What a manual check says in the Lantern build.
 pub const MANAGED_MESSAGE: &str =
     "Lantern updates this copy of Spotifast. Open Lantern to check for a newer version.";
 
-/// Where the release files are.
+/// Where upstream publishes the Linux packages the routes below point at.
 const DOWNLOADS: &str = "https://github.com/crmne/spotifast/releases/download";
 
 type UpdaterCache = Mutex<Option<(crate::settings::ProxyConfig, Updater)>>;
@@ -61,7 +62,7 @@ pub const CONFIG: UpdateConfig = UpdateConfig {
     // next one.
     appimage: true,
     ..UpdateConfig::new(
-        "crmne/spotifast",
+        "Bluetwinklez/spotifast",
         "Spotifast",
         "spotifast",
         env!("CARGO_PKG_VERSION"),

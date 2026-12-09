@@ -1,0 +1,162 @@
+name: Fork release
+
+# The fork's own release (Bluetwinklez/spotifast): one Windows x64 build,
+# unsigned by Authenticode, published for Lantern and for the app's own
+# updater. Upstream's release.yml needs upstream's signing environments, so it
+# stays disabled in the fork. A manual run builds the same files as an
+# artifact without publishing anything.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+  # A change to the release itself builds the files once without publishing.
+  pull_request:
+    paths: [.github/workflows/fork-release.yml, packaging/fork-release.py, packaging/windows/**, native-packages.yaml]
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows:
+    name: Windows x64
+    if: github.repository == 'Bluetwinklez/spotifast'
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      CMAKE_GENERATOR: Ninja
+      TARGET: x86_64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@v7
+      - name: Version
+        id: version
+        shell: bash
+        run: |
+          v=$(grep -m1 -E '^version[[:space:]]*=' Cargo.toml | sed -E 's/.*"([^"]+)".*/\1/')
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "${GITHUB_REF_NAME#v}" != "$v" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} names ${GITHUB_REF_NAME#v}, but Cargo.toml says $v"
+            exit 1
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - run: rustup target add x86_64-pc-windows-msvc
+      - name: GLEW for libprojectM
+        run: vcpkg install glew:x64-windows-static
+      - name: MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - run: cargo build --locked --release --target x86_64-pc-windows-msvc
+
+      - name: Verify the binary
+        shell: pwsh
+        run: |
+          $binary = "target\$env:TARGET\release\spotifast.exe"
+          $imports = & dumpbin /dependents $binary | Out-String
+          $runtime = $imports | Select-String -Pattern 'MSVCP[0-9_]*\.dll|VCRUNTIME[0-9_]*\.dll'
+          if ($runtime) { throw "Spotifast imports an MSVC runtime:`n$runtime" }
+          $version = (& $binary --version | Out-String).Trim()
+          if ($version -ne "spotifast ${{ steps.version.outputs.version }}") { throw "Unexpected --version output: $version" }
+
+      - name: Portable archive
+        shell: bash
+        run: |
+          name="spotifast-v${{ steps.version.outputs.version }}-$TARGET"
+          mkdir -p "dist/$name"
+          cp "target/$TARGET/release/spotifast.exe" README.md LICENSE packaging/spotifast-portable.txt "dist/$name/"
+          cd dist
+          7z a "$name.zip" "$name"
+          rm -rf "$name"
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+      - name: Windows Installer package
+        shell: pwsh
+        run: |
+          dotnet tool install wix --version 5.0.2 --tool-path "$env:RUNNER_TEMP\wix"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:PATH = "$env:RUNNER_TEMP\wix;$env:PATH"
+          gem install native-packages --version 0.16.1 --no-document
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $version = "${{ steps.version.outputs.version }}"
+          $payload = "dist\msi-input-$env:TARGET"
+          New-Item -ItemType Directory -Force $payload | Out-Null
+          Copy-Item "target\$env:TARGET\release\spotifast.exe", README.md, LICENSE, packaging\windows\spotifast-installer.txt $payload
+          $packages = "$env:RUNNER_TEMP\windows-packages"
+          native-packages build --version $version --target windows-amd64 --defer-recipes --output $packages
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $msi = Get-ChildItem "$packages\packages\windows-amd64\msi\*.msi" | Select-Object -First 1
+          if (-not $msi) { throw "native-packages produced no MSI" }
+          Copy-Item $msi.FullName "dist\spotifast-v$version-$env:TARGET.msi"
+          Remove-Item -Recurse -Force $payload
+
+      # Lantern compares these with its catalog entry: the product name,
+      # the manufacturer (msi_publisher), the upgrade code and the version.
+      - name: Check the installer's identity
+        shell: pwsh
+        run: |
+          $path = (Resolve-Path "dist\spotifast-v${{ steps.version.outputs.version }}-$env:TARGET.msi").Path
+          $installer = New-Object -ComObject WindowsInstaller.Installer
+          $database = $installer.GetType().InvokeMember("OpenDatabase", "InvokeMethod", $null, $installer, @($path, 0))
+          function Get-Property($name) {
+            $view = $database.GetType().InvokeMember("OpenView", "InvokeMethod", $null, $database, @("SELECT Value FROM Property WHERE Property='$name'"))
+            $view.GetType().InvokeMember("Execute", "InvokeMethod", $null, $view, $null) | Out-Null
+            $record = $view.GetType().InvokeMember("Fetch", "InvokeMethod", $null, $view, $null)
+            $record.GetType().InvokeMember("StringData", "GetProperty", $null, $record, 1)
+          }
+          $found = @{
+            ProductName = Get-Property ProductName
+            Manufacturer = Get-Property Manufacturer
+            ProductVersion = Get-Property ProductVersion
+            UpgradeCode = Get-Property UpgradeCode
+          }
+          $found | Format-Table | Out-String | Write-Host
+          if ($found.ProductName -ne "Spotifast") { throw "ProductName is $($found.ProductName)" }
+          if ($found.Manufacturer -ne "Carmine Paolino") { throw "Manufacturer is $($found.Manufacturer)" }
+          if ($found.ProductVersion -ne "${{ steps.version.outputs.version }}") { throw "ProductVersion is $($found.ProductVersion)" }
+          if ($found.UpgradeCode.Trim('{', '}') -ne "3DFFED43-88FE-4A31-9461-50BE03094316") { throw "UpgradeCode is $($found.UpgradeCode)" }
+
+      - name: Checksums and update signature
+        shell: pwsh
+        env:
+          SPOTIFAST_UPDATE_SIGNING_KEY: ${{ secrets.SPOTIFAST_UPDATE_SIGNING_KEY }}
+        run: |
+          python -m pip install --disable-pip-version-check --quiet cryptography
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $sign = if ($env:SPOTIFAST_UPDATE_SIGNING_KEY) { @() } else { @("--no-sign") }
+          python packaging/fork-release.py dist "${{ steps.version.outputs.version }}" @sign
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem dist | Format-Table Name, Length | Out-String | Write-Host
+          Get-Content dist\SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: spotifast-windows-x64
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Release notes
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          notes="packaging/release-notes/fork/${GITHUB_REF_NAME}.md"
+          if [ ! -f "$notes" ]; then
+            notes="$RUNNER_TEMP/notes.md"
+            echo "Spotifast ${GITHUB_REF_NAME} for Windows x64, built from Bluetwinklez/spotifast." > "$notes"
+          fi
+          echo "NOTES=$notes" >> "$GITHUB_ENV"
+      - uses: softprops/action-gh-release@v3
+        if: github.ref_type == 'tag'
+        with:
+          files: dist/*
+          name: Spotifast ${{ github.ref_name }}
+          body_path: ${{ env.NOTES }}
+          generate_release_notes: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          make_latest: ${{ !contains(github.ref_name, '-') }}
