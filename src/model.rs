@@ -1540,6 +1540,8 @@ pub enum Action {
     /// Fetch one of projectM's preset packs into the folder, by its place
     /// in the list.
     DownloadMilkdropPack(usize),
+    /// Start the sleep timer, or stop it with `None`.
+    SetSleepTimer(Option<crate::sleep_timer::Choice>),
     Quit,
 }
 

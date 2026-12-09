@@ -754,6 +754,8 @@ pub struct App {
     /// Friend activity takes the right panel's place, so at most one of the
     /// Queue, Lyrics and Friend activity is open.
     pub show_friends_panel: bool,
+    /// The sleep timer, while one runs.
+    pub sleep_timer: Option<crate::sleep_timer::SleepTimer>,
     /// What friends last played. A refresh keeps the last answer on screen.
     pub friends: Loadable<Vec<crate::session_reads::FriendActivity>>,
     friends_in_flight: bool,
@@ -1519,6 +1521,7 @@ impl App {
             show_queue_panel: session.queue_open.unwrap_or(false),
             show_lyrics_panel: false,
             show_friends_panel: false,
+            sleep_timer: None,
             friends: Loadable::NotLoaded,
             friends_in_flight: false,
             friends_fetched_at: None,
@@ -4824,8 +4827,27 @@ impl App {
         }
     }
 
+    /// Pauses once the sleep timer is due, and otherwise wakes in time to.
+    fn run_sleep_timer(&mut self, ctx: &egui::Context) {
+        let Some(timer) = &self.sleep_timer else {
+            return;
+        };
+        let now = Instant::now();
+        let song = self.current_track_uri();
+        if !timer.due(now, song.as_deref()) {
+            ctx.request_repaint_after(timer.next_check(now));
+            return;
+        }
+        self.sleep_timer = None;
+        if self.now_playing().is_some_and(|now| now.playing) {
+            self.toggle_play();
+        }
+        self.toast(gettext(self.locale, "Sleep timer: playback paused"));
+    }
+
     fn tick(&mut self, ctx: &egui::Context) {
         self.poll_custom_themes(ctx);
+        self.run_sleep_timer(ctx);
         self.retry_soloist_when_due(ctx);
         self.apply_soloist_prefs_when_due(ctx);
         if self.queued_play.is_some() && self.soloist_waiting() && !self.soloist_recovering() {
@@ -14193,6 +14215,17 @@ impl App {
                     self.lyrics_following = true;
                     self.request_lyrics();
                 }
+            }
+            Action::SetSleepTimer(choice) => {
+                let now = Instant::now();
+                let song = self.current_track_uri();
+                self.sleep_timer = choice
+                    .and_then(|choice| crate::sleep_timer::SleepTimer::start(choice, now, song));
+                let message = match &self.sleep_timer {
+                    Some(timer) => timer.status(self.locale, now),
+                    None => gettext(self.locale, "Sleep timer off").into(),
+                };
+                self.toast(message);
             }
             Action::ToggleFriendsPanel => {
                 self.show_friends_panel = !self.show_friends_panel;

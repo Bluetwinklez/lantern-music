@@ -4203,6 +4203,52 @@ msgstr "极高"
 msgid "Lossless"
 msgstr "无损"
 
+#. Translators: The player bar button that pauses playback after a while.
+#: src/ui/player_bar.rs
+msgid "Sleep timer"
+msgstr "睡眠定时"
+
+#. Translators: The sleep timer's button while it runs. {time} is how long is left, such as "25 minutes".
+#: src/sleep_timer.rs
+#, rust-format
+msgid "Sleep timer: pausing in {time}"
+msgstr "睡眠定时：{time}后暂停"
+
+#: src/sleep_timer.rs
+msgid "Sleep timer: pausing at the end of this song"
+msgstr "睡眠定时：本曲结束时暂停"
+
+#. Translators: A sleep timer length. Keep {count} exactly as written.
+#: src/sleep_timer.rs
+#, rust-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} 分钟"
+
+#. Translators: A short notice after the sleep timer is turned off.
+#: src/app.rs
+msgid "Sleep timer off"
+msgstr "已关闭睡眠定时"
+
+#. Translators: A short notice when the sleep timer pauses the music.
+#: src/app.rs
+msgid "Sleep timer: playback paused"
+msgstr "睡眠定时：已暂停播放"
+
+#. Translators: The heading of the sleep timer's menu, above lengths such as "15 minutes".
+#: src/ui/player_bar.rs
+msgid "Pause playback after"
+msgstr "在以下时间后暂停"
+
+#. Translators: A sleep timer choice: pause when the current song ends.
+#: src/ui/player_bar.rs
+msgid "End of song"
+msgstr "本曲结束"
+
+#: src/ui/player_bar.rs
+msgid "Turn off sleep timer"
+msgstr "关闭睡眠定时"
+
 #~ msgid "Otherwise it installs the next time Spotifast starts."
 #~ msgstr "否则会在下次启动 Spotifast 时安装。"
 

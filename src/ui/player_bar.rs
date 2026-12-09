@@ -1147,7 +1147,85 @@ fn extras(app: &mut App, ui: &mut egui::Ui, now: Option<&NowPlaying>, transport_
     {
         app.actions.push(Action::ToggleFriendsPanel);
     }
+    // Then the sleep timer, which gives way before Listening activity.
+    let left = ui.min_rect().left() - ui.spacing().item_spacing.x - (18.0 + theme::ICON_BUTTON_PAD);
+    if left - transport_right >= TRANSPORT_GAP {
+        sleep_timer(app, ui, now);
+    }
     stream_badge(app, ui, now, transport_right);
+}
+
+/// The sleep timer's button and its menu of lengths.
+fn sleep_timer(app: &mut App, ui: &mut egui::Ui, now: Option<&NowPlaying>) {
+    use crate::sleep_timer::{Choice, MINUTES, minutes_label};
+    let palette = app.palette;
+    let at = std::time::Instant::now();
+    let tip = match &app.sleep_timer {
+        Some(timer) => timer.status(app.locale, at),
+        None => gettext(app.locale, "Sleep timer").into(),
+    };
+    let response = theme::icon_button(
+        ui,
+        Icon::Moon,
+        18.0,
+        if app.sleep_timer.is_some() {
+            palette.accent
+        } else {
+            palette.secondary
+        },
+        palette.text,
+        &tip,
+    );
+    let locale = app.locale;
+    let running = app.sleep_timer.is_some();
+    fastframe_ui::Menu::new()
+        .min_width(180.0)
+        .show(&response, |menu| {
+            let ui = menu.ui();
+            ui.add_space(4.0);
+            ui.horizontal(|ui| {
+                ui.add_space(10.0);
+                theme::text(
+                    ui,
+                    gettext(locale, "Pause playback after"),
+                    theme::semibold(13.0),
+                    palette.secondary,
+                );
+            });
+            let ui = menu;
+            for minutes in MINUTES {
+                if super::widgets::menu_item(
+                    ui,
+                    &palette,
+                    None,
+                    &minutes_label(locale, u64::from(minutes)),
+                ) {
+                    app.actions
+                        .push(Action::SetSleepTimer(Some(Choice::Minutes(minutes))));
+                }
+            }
+            if super::widgets::menu_item_enabled(
+                ui,
+                &palette,
+                None,
+                &gettext(locale, "End of song"),
+                now.is_some(),
+            ) {
+                app.actions
+                    .push(Action::SetSleepTimer(Some(Choice::EndOfSong)));
+            }
+            if running {
+                super::widgets::menu_separator(ui, &palette);
+                if super::widgets::menu_item(
+                    ui,
+                    &palette,
+                    Some(Icon::X),
+                    &gettext(locale, "Turn off sleep timer"),
+                ) {
+                    app.actions.push(Action::SetSleepTimer(None));
+                }
+            }
+        });
 }
 
 fn stream_badge(app: &App, ui: &mut egui::Ui, now: Option<&NowPlaying>, transport_right: f32) {

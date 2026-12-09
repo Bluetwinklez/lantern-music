@@ -4378,6 +4378,53 @@ msgstr "Molto alta"
 msgid "Lossless"
 msgstr "Senza perdita"
 
+#. Translators: The player bar button that pauses playback after a while.
+#: src/ui/player_bar.rs
+msgid "Sleep timer"
+msgstr "Timer di spegnimento"
+
+#. Translators: The sleep timer's button while it runs. {time} is how long is left, such as "25 minutes".
+#: src/sleep_timer.rs
+#, rust-format
+msgid "Sleep timer: pausing in {time}"
+msgstr "Timer di spegnimento: pausa tra {time}"
+
+#: src/sleep_timer.rs
+msgid "Sleep timer: pausing at the end of this song"
+msgstr "Timer di spegnimento: pausa alla fine di questo brano"
+
+#. Translators: A sleep timer length. Keep {count} exactly as written.
+#: src/sleep_timer.rs
+#, rust-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} minuto"
+msgstr[1] "{count} minuti"
+
+#. Translators: A short notice after the sleep timer is turned off.
+#: src/app.rs
+msgid "Sleep timer off"
+msgstr "Timer di spegnimento disattivato"
+
+#. Translators: A short notice when the sleep timer pauses the music.
+#: src/app.rs
+msgid "Sleep timer: playback paused"
+msgstr "Timer di spegnimento: riproduzione in pausa"
+
+#. Translators: The heading of the sleep timer's menu, above lengths such as "15 minutes".
+#: src/ui/player_bar.rs
+msgid "Pause playback after"
+msgstr "Metti in pausa dopo"
+
+#. Translators: A sleep timer choice: pause when the current song ends.
+#: src/ui/player_bar.rs
+msgid "End of song"
+msgstr "Fine del brano"
+
+#: src/ui/player_bar.rs
+msgid "Turn off sleep timer"
+msgstr "Disattiva il timer di spegnimento"
+
 #~ msgid "Otherwise it installs the next time Spotifast starts."
 #~ msgstr "Altrimenti si installa al prossimo avvio di Spotifast."
 
