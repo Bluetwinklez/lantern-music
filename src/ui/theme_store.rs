@@ -30,7 +30,7 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
     let window = ctx.content_rect().size();
     let width = (window.x - 96.0).clamp(320.0, 640.0);
     let height = (window.y - 260.0).clamp(160.0, 520.0);
-    let response = egui::Modal::new(egui::Id::new("theme-store"))
+    let response = egui::Modal::new(egui::Id::unique("theme-store"))
         .frame(frame)
         .backdrop_color(Color32::from_black_alpha(if palette.dark { 150 } else { 80 }))
         .show(ctx, |ui| {
