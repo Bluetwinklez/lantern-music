@@ -2846,7 +2846,7 @@ impl Worker {
                 Command::CheckForUpdates { manual, source } => {
                     self.check_for_updates(manual, source)
                 }
-                Command::DownloadUpdate { .. } if crate::updates::MANAGED_BY_CRAFT_HUB => {
+                Command::DownloadUpdate { .. } if crate::updates::MANAGED_BY_LANTERN => {
                     let _ = self.events.send(Event::UpdateDownloaded(Err(
                         crate::updates::MANAGED_MESSAGE.to_string(),
                     )));
@@ -2880,7 +2880,7 @@ impl Worker {
                         waker.wake();
                     });
                 }
-                Command::InstallUpdate { .. } if crate::updates::MANAGED_BY_CRAFT_HUB => {
+                Command::InstallUpdate { .. } if crate::updates::MANAGED_BY_LANTERN => {
                     let _ = self.events.send(Event::UpdateInstalling(Err(
                         crate::updates::MANAGED_MESSAGE.to_string(),
                     )));
@@ -4559,7 +4559,7 @@ impl Worker {
     }
 
     fn check_for_updates(&self, manual: bool, source: crate::updates::Source) {
-        if crate::updates::MANAGED_BY_CRAFT_HUB {
+        if crate::updates::MANAGED_BY_LANTERN {
             // A background check finds nothing; asking says who updates this copy.
             let result = if manual {
                 Err(crate::updates::MANAGED_MESSAGE.to_string())
