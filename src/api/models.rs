@@ -907,6 +907,9 @@ pub struct User {
     pub country: Option<String>,
     #[serde(default)]
     pub uri: Option<String>,
+    /// How many people follow the account; `/me` answers it.
+    #[serde(default)]
+    pub followers: Option<Followers>,
 }
 
 impl User {

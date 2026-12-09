@@ -361,6 +361,7 @@ pub fn populate(app: &mut App) {
         product: Some("premium".into()),
         country: Some("DE".into()),
         uri: Some("spotify:user:demo".into()),
+        followers: Some(crate::api::models::Followers { total: 42 }),
     });
 
     let playlists: Vec<Playlist> = (0..PLAYLISTS.len()).map(playlist).collect();
@@ -10535,6 +10536,7 @@ button = 88c0d0
             Page::Show("sh0".into()),
             Page::Queue,
             Page::Settings,
+            Page::Profile,
         ];
         for page in pages {
             app.open(page.clone());
