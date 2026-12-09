@@ -145,7 +145,7 @@ jobs:
         if: github.ref_type == 'tag'
         shell: bash
         run: |
-          notes="packaging/release-notes/fork/${GITHUB_REF_NAME}.md"
+          notes="packaging/release-notes/${GITHUB_REF_NAME}.md"
           if [ ! -f "$notes" ]; then
             notes="$RUNNER_TEMP/notes.md"
             echo "Spotifast ${GITHUB_REF_NAME} for Windows x64, built from Bluetwinklez/spotifast." > "$notes"
