@@ -7713,6 +7713,11 @@ button = 88c0d0
         ));
         app.actions.clear();
 
+        // Sleek's colours push Bloom's card below the dialog's fold, so the
+        // filter brings it to the top before it is clicked.
+        app.theme_store.filter = "bloom".into();
+        view_frame(&ctx, &mut app, vec![], theme_store_view);
+        let painted = view_frame(&ctx, &mut app, vec![], theme_store_view);
         let show = sidebar_text(&painted, "Show colours").center();
         view_frame(
             &ctx,
