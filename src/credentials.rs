@@ -599,7 +599,7 @@ impl Portal {
             .as_str()
             .trim_start_matches(':')
             .replace('.', "_");
-        let token = format!("lantern-music{}", rand::random::<u32>());
+        let token = format!("lantern_music{}", rand::random::<u32>());
         let handle = format!("{}/request/{sender}/{token}", Self::PATH);
         let request = zbus::Proxy::new(
             &connection,

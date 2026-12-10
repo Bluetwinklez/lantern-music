@@ -29582,7 +29582,7 @@ mod tests {
         // Where the app follows the system's word on reaching the internet.
         app.follows_reachability = true;
         app.update = Some(crate::updates::Release {
-            version: "0.999.0".into(),
+            version: "9.999.0".into(),
             url: "https://example.invalid/release".into(),
             published_at: None,
         });
@@ -29689,7 +29689,7 @@ mod tests {
         app.settings.update_automatically = true;
         app.settings.check_for_updates = false;
         app.update = Some(crate::updates::Release {
-            version: "0.999.0".into(),
+            version: "9.999.0".into(),
             url: "https://example.invalid/release".into(),
             published_at: None,
         });
@@ -38846,7 +38846,7 @@ mod tests {
             .unwrap();
         let call = |uri: &str| {
             client.call_method(
-                Some("org.mpris.MediaPlayer2.lantern_music"),
+                Some("org.mpris.MediaPlayer2.lantern-music"),
                 "/org/mpris/MediaPlayer2",
                 Some("org.mpris.MediaPlayer2.Player"),
                 "OpenUri",
@@ -38873,7 +38873,7 @@ mod tests {
         assert!(matches!(app.actions.as_slice(), [Action::OpenLink(_)]));
         let schemes: Vec<String> = zbus::blocking::Proxy::new(
             &client,
-            "org.mpris.MediaPlayer2.lantern_music",
+            "org.mpris.MediaPlayer2.lantern-music",
             "/org/mpris/MediaPlayer2",
             "org.mpris.MediaPlayer2",
         )

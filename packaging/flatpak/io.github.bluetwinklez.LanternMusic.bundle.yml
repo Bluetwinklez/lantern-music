@@ -16,7 +16,7 @@ finish-args:
   - --filesystem=xdg-run/pipewire-0
   - --share=network
   - --talk-name=org.kde.StatusNotifierWatcher
-  - --own-name=org.mpris.MediaPlayer2.lantern_music
+  - --own-name=org.mpris.MediaPlayer2.lantern-music
   - --persist=.local/state
 modules:
   - name: lantern-music
