@@ -4306,6 +4306,52 @@ msgstr "공개 플레이리스트"
 msgid "Artists you follow"
 msgstr "팔로우하는 아티스트"
 
+#. Translators: The player bar button that pauses playback after a while.
+#: src/ui/player_bar.rs
+msgid "Sleep timer"
+msgstr "취침 타이머"
+
+#. Translators: The sleep timer's button while it runs. {time} is how long is left, such as "25 minutes".
+#: src/sleep_timer.rs
+#, rust-format
+msgid "Sleep timer: pausing in {time}"
+msgstr "취침 타이머: {time} 후 일시 정지"
+
+#: src/sleep_timer.rs
+msgid "Sleep timer: pausing at the end of this song"
+msgstr "취침 타이머: 이 곡이 끝나면 일시 정지"
+
+#. Translators: A sleep timer length. Keep {count} exactly as written.
+#: src/sleep_timer.rs
+#, rust-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count}분"
+
+#. Translators: A short notice after the sleep timer is turned off.
+#: src/app.rs
+msgid "Sleep timer off"
+msgstr "취침 타이머 꺼짐"
+
+#. Translators: A short notice when the sleep timer pauses the music.
+#: src/app.rs
+msgid "Sleep timer: playback paused"
+msgstr "취침 타이머: 재생을 일시 정지했습니다"
+
+#. Translators: The heading of the sleep timer's menu, above lengths such as "15 minutes".
+#: src/ui/player_bar.rs
+msgid "Pause playback after"
+msgstr "일시 정지까지"
+
+#. Translators: A sleep timer choice: pause when the current song ends.
+#: src/ui/player_bar.rs
+msgid "End of song"
+msgstr "곡이 끝날 때"
+
+#: src/ui/player_bar.rs
+msgid "Turn off sleep timer"
+msgstr "취침 타이머 끄기"
+
 #~ msgid "Otherwise it installs the next time Spotifast starts."
 #~ msgstr "지금 다시 시작하지 않으면 다음에 Spotifast를 시작할 때 설치됩니다."
 

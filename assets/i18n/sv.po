@@ -4352,6 +4352,53 @@ msgstr "Offentliga spellistor"
 msgid "Artists you follow"
 msgstr "Artister du följer"
 
+#. Translators: The player bar button that pauses playback after a while.
+#: src/ui/player_bar.rs
+msgid "Sleep timer"
+msgstr "Insomningstimer"
+
+#. Translators: The sleep timer's button while it runs. {time} is how long is left, such as "25 minutes".
+#: src/sleep_timer.rs
+#, rust-format
+msgid "Sleep timer: pausing in {time}"
+msgstr "Insomningstimer: pausar om {time}"
+
+#: src/sleep_timer.rs
+msgid "Sleep timer: pausing at the end of this song"
+msgstr "Insomningstimer: pausar när låten är slut"
+
+#. Translators: A sleep timer length. Keep {count} exactly as written.
+#: src/sleep_timer.rs
+#, rust-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} minut"
+msgstr[1] "{count} minuter"
+
+#. Translators: A short notice after the sleep timer is turned off.
+#: src/app.rs
+msgid "Sleep timer off"
+msgstr "Insomningstimer av"
+
+#. Translators: A short notice when the sleep timer pauses the music.
+#: src/app.rs
+msgid "Sleep timer: playback paused"
+msgstr "Insomningstimer: uppspelningen pausad"
+
+#. Translators: The heading of the sleep timer's menu, above lengths such as "15 minutes".
+#: src/ui/player_bar.rs
+msgid "Pause playback after"
+msgstr "Pausa uppspelningen efter"
+
+#. Translators: A sleep timer choice: pause when the current song ends.
+#: src/ui/player_bar.rs
+msgid "End of song"
+msgstr "Slutet av låten"
+
+#: src/ui/player_bar.rs
+msgid "Turn off sleep timer"
+msgstr "Stäng av insomningstimer"
+
 #~ msgid "Otherwise it installs the next time Spotifast starts."
 #~ msgstr "Annars installeras den nästa gång Spotifast startar."
 

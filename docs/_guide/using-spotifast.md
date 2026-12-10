@@ -767,6 +767,21 @@ playing on another device, lets the computer sleep again. On Linux this asks
 the desktop (through the desktop portal, or else systemd-logind), so it
 depends on the desktop honouring the request; GNOME and KDE do.
 
+## Sleep timer
+
+The moon button in the player bar, left of **Listening activity**, pauses
+the music for you: choose a length from 5 minutes to an hour and a half, or
+**End of song** to stop when the current song finishes. It pauses whatever
+Spotifast is playing or controlling, here or on another device, as the pause
+button would. While it runs the button is green and its tooltip says how long
+is left; open the menu again to change it or choose **Turn off sleep
+timer**. The timer is not saved: quitting Spotifast stops it. In a narrow
+window the button gives way before **Listening activity** does.
+
+Spotify's own apps can also fade one song into the next (crossfade).
+Spotifast plays through librespot, which decodes one song at a time, so it
+cannot overlap two songs; it plays them gaplessly instead.
+
 ## Google Cast playback
 
 Google Cast speakers and speaker groups appear in the device picker. Enable

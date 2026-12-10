@@ -55,6 +55,7 @@ pub mod single_instance;
 pub mod sink;
 pub mod skin;
 pub mod skin_previews;
+pub mod sleep_timer;
 pub mod soloist;
 pub mod sonos;
 pub mod spicetify;
