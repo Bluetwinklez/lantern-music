@@ -2928,8 +2928,8 @@ msgid "Connecting…"
 msgstr "연결하는 중…"
 
 #: src/ui/devices.rs:209
-msgid "On your network, click to connect"
-msgstr "내 네트워크에 있음, 클릭하여 연결"
+msgid "On your network, click to sign it in to your account"
+msgstr "네트워크에 있음, 클릭하여 계정으로 로그인"
 
 #: src/ui/devices.rs:253
 msgid "System default"

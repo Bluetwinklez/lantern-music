@@ -2985,8 +2985,8 @@ msgid "Connecting…"
 msgstr "Bağlanıyor…"
 
 #: src/ui/devices.rs:209
-msgid "On your network, click to connect"
-msgstr "Ağınızda, bağlanmak için tıklayın"
+msgid "On your network, click to sign it in to your account"
+msgstr "Ağınızda, hesabınızla oturum açtırmak için tıklayın"
 
 #: src/ui/devices.rs:253
 msgid "System default"

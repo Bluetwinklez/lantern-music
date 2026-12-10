@@ -2964,8 +2964,8 @@ msgid "Connecting…"
 msgstr "接続中…"
 
 #: src/ui/devices.rs:209
-msgid "On your network, click to connect"
-msgstr "同じネットワーク上にあります。クリックして接続"
+msgid "On your network, click to sign it in to your account"
+msgstr "ネットワーク上にあります。クリックしてアカウントでサインイン"
 
 #: src/ui/devices.rs:253
 msgid "System default"
