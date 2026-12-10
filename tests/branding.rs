@@ -1,7 +1,7 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-const COMMAND: &str = env!("CARGO_BIN_EXE_lantern_music");
+const COMMAND: &str = env!("CARGO_BIN_EXE_lantern-music");
 
 struct Scratch(PathBuf);
 

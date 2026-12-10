@@ -23,7 +23,7 @@ fn folder(name: &str) -> PathBuf {
 /// Starts the child with no display to reach, as under a service or over
 /// SSH: it must not need one.
 fn child(dir: &Path, stdin: Stdio) -> Child {
-    Command::new(env!("CARGO_BIN_EXE_lantern_music"))
+    Command::new(env!("CARGO_BIN_EXE_lantern-music"))
         .env_remove("DISPLAY")
         .env_remove("WAYLAND_DISPLAY")
         .args(["--milkdrop-child", "--milkdrop-shm"])
