@@ -4362,6 +4362,21 @@ msgstr "Muito alta"
 msgid "Lossless"
 msgstr "Sem perdas"
 
+#. Translators: The account menu item and the heading of the signed-in account's profile page.
+#: src/ui/topbar.rs src/ui/profile.rs
+msgid "Profile"
+msgstr "Perfil"
+
+#. Translators: A shelf on the profile page: the account's own playlists that anyone can see.
+#: src/ui/profile.rs
+msgid "Public playlists"
+msgstr "Playlists públicas"
+
+#. Translators: A shelf on the profile page.
+#: src/ui/profile.rs
+msgid "Artists you follow"
+msgstr "Artistas que você segue"
+
 #~ msgid "Otherwise it installs the next time Spotifast starts."
 #~ msgstr "Se não, ela será instalada na próxima vez que o Spotifast abrir."
 

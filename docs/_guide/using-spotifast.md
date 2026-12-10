@@ -672,6 +672,15 @@ resume playback directly from the notch.
 To turn on the notch overlay, check **MacBook notch widget** in
 Settings under **Playback on this computer**.
 
+## Your profile
+
+Click your picture at the top right and choose **Profile** to see your
+account as others see it: your name and picture, your plan, how many people
+follow you, the playlists you have made public, the artists you follow, and
+your top artists and songs. It reads nothing Spotifast doesn't already read
+for Home and the Library, so it opens without spending Spotify's request
+quota. Playlists you keep private or only share by link are left out.
+
 ## Where the music is playing from
 
 Above the current song, the queue panel says what it is playing from: the

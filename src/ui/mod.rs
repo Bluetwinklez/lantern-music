@@ -16,6 +16,7 @@ mod lyrics;
 pub mod new_releases;
 pub mod player_bar;
 mod prerelease;
+pub mod profile;
 pub mod queue;
 pub mod radio;
 pub mod search;
@@ -325,7 +326,7 @@ fn central(app: &mut App, ui: &mut egui::Ui) {
             let page = app.page().clone();
             let overview = matches!(
                 page,
-                Page::Home | Page::Search | Page::Settings | Page::Queue
+                Page::Home | Page::Search | Page::Settings | Page::Queue | Page::Profile
             );
             // The wash belongs to the page's hero, so it scrolls away with
             // it. The page's offset is known once it has been laid out, so
@@ -395,6 +396,7 @@ fn central(app: &mut App, ui: &mut egui::Ui) {
                                 Page::Radio(seed) => radio::radio(app, ui, &seed),
                                 Page::Queue => queue::page(app, ui),
                                 Page::Settings => settings::show(app, ui),
+                                Page::Profile => profile::show(app, ui),
                             }
                         });
                     if app.dialog.is_none() && !app.show_devices {

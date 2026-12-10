@@ -3999,6 +3999,7 @@ impl App {
                 }
             }
             Page::Settings => {}
+            Page::Profile => self.load_profile(true),
         }
     }
 
@@ -7013,6 +7014,24 @@ impl App {
                 }
             }
             Page::Settings => self.refresh_autostart(),
+            Page::Profile => self.load_profile(false),
+        }
+    }
+
+    /// What the profile shows beyond `/me`: Home's top artists and songs,
+    /// and the followed artists. Each read is the one its own page makes, so
+    /// opening the profile after Home or the Library reads nothing again.
+    fn load_profile(&mut self, retry: bool) {
+        if !self.network_reachable {
+            return;
+        }
+        let incomplete =
+            self.home.top_artists.get().is_none() || self.home.top_tracks.get().is_none();
+        self.load_home(retry && incomplete);
+        let artists = &mut self.library.artists;
+        if !artists.loaded_once || (retry && artists.error.is_some()) {
+            artists.error = None;
+            self.load_more(Page::Artists);
         }
     }
 
