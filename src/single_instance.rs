@@ -524,7 +524,7 @@ mod tests {
     /// running on this machine is left alone.
     fn test_slot(name: &str) -> (fastframe_instance::Slot, std::path::PathBuf) {
         let dir = std::env::temp_dir().join(format!(
-            "lantern-music-instance-{name}-{}",
+            "lm-instance-{name}-{}",
             std::process::id()
         ));
         let _ = std::fs::remove_dir_all(&dir);

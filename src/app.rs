@@ -29582,7 +29582,7 @@ mod tests {
         // Where the app follows the system's word on reaching the internet.
         app.follows_reachability = true;
         app.update = Some(crate::updates::Release {
-            version: "9.999.0".into(),
+            version: "1.999.0".into(),
             url: "https://example.invalid/release".into(),
             published_at: None,
         });
@@ -29689,7 +29689,7 @@ mod tests {
         app.settings.update_automatically = true;
         app.settings.check_for_updates = false;
         app.update = Some(crate::updates::Release {
-            version: "9.999.0".into(),
+            version: "1.999.0".into(),
             url: "https://example.invalid/release".into(),
             published_at: None,
         });
