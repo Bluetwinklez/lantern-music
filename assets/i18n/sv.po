@@ -2957,8 +2957,8 @@ msgid "Connecting…"
 msgstr "Ansluter…"
 
 #: src/ui/devices.rs:209
-msgid "On your network, click to connect"
-msgstr "I ditt nätverk, klicka för att ansluta"
+msgid "On your network, click to sign it in to your account"
+msgstr "På ditt nätverk, klicka för att logga in det på ditt konto"
 
 #: src/ui/devices.rs:253
 msgid "System default"

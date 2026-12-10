@@ -2859,8 +2859,8 @@ msgid "Connecting…"
 msgstr "正在连接…"
 
 #: src/ui/devices.rs:209
-msgid "On your network, click to connect"
-msgstr "在你的网络中，点击即可连接"
+msgid "On your network, click to sign it in to your account"
+msgstr "在你的网络中，点击以使用你的账户登录"
 
 #: src/ui/devices.rs:253
 msgid "System default"

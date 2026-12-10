@@ -3000,8 +3000,8 @@ msgid "Connecting…"
 msgstr "Подключение…"
 
 #: src/ui/devices.rs:209
-msgid "On your network, click to connect"
-msgstr "В твоей сети, нажми для подключения"
+msgid "On your network, click to sign it in to your account"
+msgstr "В вашей сети, нажмите, чтобы войти в свой аккаунт"
 
 #: src/ui/devices.rs:253
 msgid "System default"
