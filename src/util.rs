@@ -209,28 +209,17 @@ pub fn open_spotify_url(uri: &str) -> Option<String> {
     Some(format!("https://open.spotify.com/{kind}/{id}"))
 }
 
-/// The menu-bar shape for macOS: the circle with the play triangle punched
-/// out. macOS template images use only the alpha channel and paint the
-/// shape themselves, black in a light menu bar and white in a dark one.
+/// The menu-bar shape for macOS: the two notes alone. macOS template
+/// images use only the alpha channel and paint the shape themselves, black
+/// in a light menu bar and white in a dark one.
 pub fn tray_template_rgba(size: usize) -> Vec<u8> {
-    let mut rgba = mark_rgba(size, false);
-    for pixel in rgba.as_chunks_mut::<4>().0 {
-        // The triangle is the dark colour; make it a hole instead.
-        if pixel[1] < 128 {
-            pixel[3] = 0;
-        }
-        pixel[0] = 0;
-        pixel[1] = 0;
-        pixel[2] = 0;
-    }
-    rgba
+    mark_rgba(size, false)
 }
 
 /// The mark rasterised to pixels: the window icon, the trays and the logo
 /// drawn in the app (`theme::logo`) all use this one picture.
 ///
-/// It is the polished disc of `packaging/icons` at every size: a darker rim
-/// around a lit face.
+/// It is the tile of `packaging/icons` at every size.
 pub fn app_icon_rgba(size: usize) -> Vec<u8> {
     mark_rgba(size, true)
 }
@@ -245,31 +234,71 @@ fn mix(a: [f32; 3], b: [f32; 3], t: f32) -> [f32; 3] {
     ]
 }
 
-/// How far `p` is from the triangle `a`, `b`, `c`: zero inside it.
-fn triangle_distance(p: (f32, f32), a: (f32, f32), b: (f32, f32), c: (f32, f32)) -> f32 {
-    let edge = |a: (f32, f32), b: (f32, f32)| {
-        let (ex, ey) = (b.0 - a.0, b.1 - a.1);
-        let (px, py) = (p.0 - a.0, p.1 - a.1);
-        let along = ((px * ex + py * ey) / (ex * ex + ey * ey)).clamp(0.0, 1.0);
-        let (dx, dy) = (px - ex * along, py - ey * along);
-        ((dx * dx + dy * dy).sqrt(), ex * py - ey * px)
-    };
-    let (d1, s1) = edge(a, b);
-    let (d2, s2) = edge(b, c);
-    let (d3, s3) = edge(c, a);
-    let inside = (s1 >= 0.0 && s2 >= 0.0 && s3 >= 0.0) || (s1 <= 0.0 && s2 <= 0.0 && s3 <= 0.0);
-    if inside { 0.0 } else { d1.min(d2).min(d3) }
+/// Signed distance from `p` to a box centred on `centre` with half sizes
+/// `half` and corners rounded by `radius`: negative inside.
+fn box_distance(p: (f32, f32), centre: (f32, f32), half: (f32, f32), radius: f32) -> f32 {
+    let qx = (p.0 - centre.0).abs() - (half.0 - radius);
+    let qy = (p.1 - centre.1).abs() - (half.1 - radius);
+    let outside = (qx.max(0.0).powi(2) + qy.max(0.0).powi(2)).sqrt();
+    outside + qx.max(qy).min(0.0) - radius
 }
 
-/// The mark on a 128-unit square, as `packaging/icons/spotifast.svg` draws
-/// it: a disc of radius 62 and a play triangle with corners rounded by 5,
-/// set a little left of its box so it looks centred. `polished` adds the
-/// darker rim, the lit face and the bright edge between them.
-fn mark_rgba(size: usize, polished: bool) -> Vec<u8> {
-    const GREEN: [f32; 3] = [30.0, 215.0, 96.0];
-    const INK: [f32; 3] = [11.0, 14.0, 12.0];
+/// Roughly the signed distance from `p` to an ellipse with radii `rx` and
+/// `ry`, turned by `angle` radians.
+fn ellipse_distance(p: (f32, f32), centre: (f32, f32), rx: f32, ry: f32, angle: f32) -> f32 {
+    let (sin, cos) = angle.sin_cos();
+    let (dx, dy) = (p.0 - centre.0, p.1 - centre.1);
+    let (x, y) = (dx * cos + dy * sin, -dx * sin + dy * cos);
+    (((x / rx).powi(2) + (y / ry).powi(2)).sqrt() - 1.0) * rx.min(ry)
+}
+
+/// Signed distance from `p` to the convex polygon `corners`, listed
+/// clockwise on screen: the farthest of its edges' half-planes.
+fn polygon_distance(p: (f32, f32), corners: &[(f32, f32)]) -> f32 {
+    let mut distance = f32::MIN;
+    for (index, a) in corners.iter().enumerate() {
+        let b = corners[(index + 1) % corners.len()];
+        let (ex, ey) = (b.0 - a.0, b.1 - a.1);
+        let length = (ex * ex + ey * ey).sqrt();
+        // The outward normal of a clockwise edge (y grows downwards).
+        let side = ((p.0 - a.0) * ey - (p.1 - a.1) * ex) / length;
+        distance = distance.max(side);
+    }
+    distance
+}
+
+/// The two beamed notes on the mark, in its 128 units: negative inside.
+fn notes_distance(p: (f32, f32)) -> f32 {
+    let tilt = -0.35;
+    let heads = ellipse_distance(p, (47.0, 90.0), 12.0, 9.0, tilt).min(ellipse_distance(
+        p,
+        (83.0, 82.0),
+        12.0,
+        9.0,
+        tilt,
+    ));
+    let stems = box_distance(p, (57.5, 65.0), (3.0, 25.0), 0.0).min(box_distance(
+        p,
+        (93.5, 57.0),
+        (3.0, 25.0),
+        0.0,
+    ));
+    let beam = polygon_distance(p, &[(54.5, 40.0), (96.5, 32.0), (96.5, 44.0), (54.5, 52.0)]);
+    heads.min(stems).min(beam)
+}
+
+/// The mark on a 128-unit square, as `packaging/icons/lantern-music.svg`
+/// draws it: a night-blue tile with rounded corners, the warm glow of a
+/// lantern inside it, and two beamed notes lit by that glow. `tile` leaves
+/// out the tile and glow, for the menu-bar template.
+fn mark_rgba(size: usize, tile: bool) -> Vec<u8> {
+    const TOP: [f32; 3] = [23.0, 57.0, 90.0];
+    const BOTTOM: [f32; 3] = [10.0, 24.0, 40.0];
+    const GLOW: [f32; 3] = [255.0, 200.0, 97.0];
+    const NOTE_TOP: [f32; 3] = [255.0, 246.0, 214.0];
+    const NOTE_BOTTOM: [f32; 3] = [255.0, 190.0, 80.0];
     let mut rgba = vec![0u8; size * size * 4];
-    // The disc keeps two pixels of margin, so its edge is never clipped.
+    // The tile keeps two pixels of margin, so its edge is never clipped.
     let unit = (size as f32 / 2.0 - 2.0) / 62.0;
     let origin = size as f32 / 2.0 - 64.0 * unit;
     for y in 0..size {
@@ -277,42 +306,25 @@ fn mark_rgba(size: usize, polished: bool) -> Vec<u8> {
             // The pixel's centre in the mark's own units.
             let u = (x as f32 + 0.5 - origin) / unit;
             let v = (y as f32 + 0.5 - origin) / unit;
-            let distance = ((u - 64.0).powi(2) + (v - 64.0).powi(2)).sqrt();
-            let coverage = ((62.0 - distance) * unit + 0.5).clamp(0.0, 1.0);
+            let note = (0.5 - notes_distance((u, v)) * unit).clamp(0.0, 1.0);
+            let index = (y * size + x) * 4;
+            if !tile {
+                rgba[index + 3] = (note * 255.0).round() as u8;
+                continue;
+            }
+            let coverage = (0.5 - box_distance((u, v), (64.0, 64.0), (60.0, 60.0), 28.0) * unit)
+                .clamp(0.0, 1.0);
             if coverage <= 0.0 {
                 continue;
             }
-            let mut colour = if polished {
-                let rim = mix([24.0, 192.0, 85.0], [12.0, 138.0, 58.0], (v - 2.0) / 124.0);
-                let lit = (v - 8.0) / 112.0;
-                let face = if lit < 0.55 {
-                    mix([92.0, 240.0, 149.0], GREEN, lit / 0.55)
-                } else {
-                    mix(GREEN, [21.0, 182.0, 80.0], (lit - 0.55) / 0.45)
-                };
-                let on_face = ((54.4 - distance) * unit + 0.5).clamp(0.0, 1.0);
-                let mut colour = mix(rim, face, on_face);
-                // The bright edge where the face meets the rim: light at
-                // the top, shaded at the bottom.
-                let edge = (1.0 - (distance - 55.0).abs() / 0.9).clamp(0.0, 1.0);
-                let (tone, strength) = if lit < 0.5 {
-                    ([217.0, 255.0, 232.0], 1.0 - 1.3 * lit)
-                } else {
-                    ([10.0, 110.0, 46.0], 0.35 + 1.1 * (lit - 0.5))
-                };
-                colour = mix(colour, tone, edge * strength.clamp(0.0, 1.0));
-                colour
-            } else {
-                GREEN
-            };
-            let triangle = triangle_distance((u, v), (49.2, 43.5), (49.2, 84.5), (86.1, 64.0));
-            let glyph = ((5.0 - triangle) * unit + 0.5).clamp(0.0, 1.0);
-            colour = mix(colour, INK, glyph);
-            let index = (y * size + x) * 4;
+            let mut colour = mix(TOP, BOTTOM, (v - 4.0) / 120.0);
+            let glow = (1.0 - ((u - 64.0).powi(2) + (v - 74.0).powi(2)).sqrt() / 52.0).max(0.0);
+            colour = mix(colour, GLOW, 0.5 * glow.powf(1.5));
+            colour = mix(colour, mix(NOTE_TOP, NOTE_BOTTOM, (v - 32.0) / 67.0), note);
             rgba[index] = colour[0].round() as u8;
             rgba[index + 1] = colour[1].round() as u8;
             rgba[index + 2] = colour[2].round() as u8;
-            rgba[index + 3] = (coverage * 255.0) as u8;
+            rgba[index + 3] = (coverage * 255.0).round() as u8;
         }
     }
     rgba
@@ -452,38 +464,42 @@ mod tests {
         ]
     }
 
-    /// The icon wears the polished disc at every size, and the tray
-    /// template keeps its punched-out triangle.
+    /// The icon is the night-blue tile with lit notes at every size, and
+    /// the tray template is the notes alone.
     #[test]
-    fn the_icon_is_polished_at_every_size() {
+    fn the_icon_is_the_lit_tile_at_every_size() {
         // #given the icon at a dock size and at a tray size
         let (large, small) = (app_icon_rgba(128), app_icon_rgba(32));
 
-        // #then both have a darker rim around a lighter face
-        let rim = pixel(&large, 128, 64, 6);
-        let face = pixel(&large, 128, 64, 20);
-        assert!(
-            face[1] > rim[1],
-            "face {face:?} should be lighter than rim {rim:?}"
-        );
-        assert!(pixel(&small, 32, 16, 6)[1] > pixel(&small, 32, 16, 2)[1]);
-        // #and a lit top fading to a deeper bottom
-        let low = pixel(&large, 128, 64, 108);
-        assert!(face[1] > low[1]);
-
-        // #and both carry the dark triangle, a little right of centre
-        for (icon, size) in [(&large, 128), (&small, 32)] {
-            let centre = pixel(icon, size, size / 2 + size / 16, size / 2);
-            assert!(centre[1] < 40, "triangle missing at {size}: {centre:?}");
+        // #then the tile is night blue, deeper at the bottom
+        let top = pixel(&large, 128, 20, 12);
+        let bottom = pixel(&large, 128, 20, 118);
+        assert!(top[2] > top[0] && top[3] == 255, "tile {top:?}");
+        assert!(top[2] > bottom[2], "top {top:?} bottom {bottom:?}");
+        // #and the notes are lit: a stem and the beam are warm and bright
+        for (x, y) in [(57, 62), (75, 42)] {
+            let note = pixel(&large, 128, x, y);
+            assert!(
+                note[0] > 230 && note[0] > note[2],
+                "note at {x},{y}: {note:?}"
+            );
+        }
+        assert!(pixel(&small, 32, 18, 11)[0] > 150);
+        // #and it uses no Spotify green anywhere
+        for chunk in large.as_chunks::<4>().0 {
+            assert!(
+                !(chunk[1] > 150 && chunk[0] < 80 && chunk[2] < 120),
+                "{chunk:?}"
+            );
         }
 
         // #and the corners stay clear
         assert_eq!(pixel(&large, 128, 1, 1)[3], 0);
 
-        // #and the menu-bar template is the disc with the triangle cut out
+        // #and the menu-bar template is the notes alone
         let template = tray_template_rgba(44);
-        assert_eq!(pixel(&template, 44, 24, 22)[3], 0);
-        assert_eq!(pixel(&template, 44, 8, 22), [0, 0, 0, 255]);
+        assert_eq!(pixel(&template, 44, 4, 4)[3], 0);
+        assert_eq!(pixel(&template, 44, 31, 20), [0, 0, 0, 255]);
     }
 
     #[test]

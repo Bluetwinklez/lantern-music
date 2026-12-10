@@ -1,0 +1,22 @@
+print_lantern_music_post_install() {
+  cat <<'EOF2'
+Lantern Music setup:
+
+  Launch it, press Sign in with Spotify, and approve in the browser.
+  Playing music on this computer is one more one-time approval from the
+  device menu (the speaker icon), and needs Spotify Premium.
+
+  Closing the window keeps the music playing in the system tray; quit from
+  the tray menu or with Ctrl+Q.
+
+Docs: https://github.com/Bluetwinklez/lantern-music
+EOF2
+}
+
+post_install() {
+  print_lantern_music_post_install
+}
+
+post_upgrade() {
+  print_lantern_music_post_install
+}

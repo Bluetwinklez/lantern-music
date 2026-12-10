@@ -1,0 +1,37 @@
+# The release workflow's Flatpak: the binary the Linux job built, packaged
+# into the same sandbox as io.github.bluetwinklez.LanternMusic.yml describes. The
+# job unpacks the release tarball into built/ beside this file first.
+id: io.github.bluetwinklez.LanternMusic
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: lantern-music
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  - --socket=pulseaudio
+  # Soloist's private audio route, for its equalizer and visualizers.
+  - --filesystem=xdg-run/pipewire-0
+  - --share=network
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --own-name=org.mpris.MediaPlayer2.lantern_music
+  - --persist=.local/state
+modules:
+  - name: lantern-music
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 lantern-music /app/bin/lantern-music
+      - install -Dm644 packaging/applications/*.desktop /app/share/applications/io.github.bluetwinklez.LanternMusic.desktop
+      - sed -i 's/^Icon=.*$/Icon=io.github.bluetwinklez.LanternMusic/;s/^StartupWMClass=lantern-music$/StartupWMClass=io.github.bluetwinklez.LanternMusic/' /app/share/applications/io.github.bluetwinklez.LanternMusic.desktop
+      - install -Dm644 packaging/icons/*.svg /app/share/icons/hicolor/scalable/apps/io.github.bluetwinklez.LanternMusic.svg
+      - install -Dm644 packaging/flatpak/io.github.bluetwinklez.LanternMusic.metainfo.xml /app/share/metainfo/io.github.bluetwinklez.LanternMusic.metainfo.xml
+      - install -Dm644 LICENSE /app/share/licenses/lantern-music/LICENSE
+    sources:
+      - type: dir
+        path: built
+      # Metainfo belongs to this packaging checkout, not the portable archive.
+      - type: file
+        path: io.github.bluetwinklez.LanternMusic.metainfo.xml
+        dest: packaging/flatpak

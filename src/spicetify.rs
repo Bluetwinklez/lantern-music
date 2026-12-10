@@ -1,10 +1,10 @@
-//! Spicetify colour schemes as Spotifast palettes.
+//! Spicetify colour schemes as Lantern Music palettes.
 //!
 //! A Spicetify theme keeps its colour schemes in a `color.ini`: one section
 //! per scheme, and `key = RRGGBB` lines that name the colours of Spotify's
-//! own client (`main`, `text`, `button`, …). Spotifast cannot run a theme's
+//! own client (`main`, `text`, `button`, …). Lantern Music cannot run a theme's
 //! CSS or extensions, but its colours map onto [`crate::theme::Palette`], so
-//! `spotifast import-spicetify color.ini` writes one palette file per scheme
+//! `lantern-music import-spicetify color.ini` writes one palette file per scheme
 //! into the themes folder, where the Theme setting lists it.
 //!
 //! The file is only read for colours: nothing in it is run, values that are
@@ -423,7 +423,8 @@ button = 1db954
 
     #[test]
     fn import_writes_one_palette_per_scheme_and_keeps_existing_ones() {
-        let root = std::env::temp_dir().join(format!("spotifast-spicetify-{}", std::process::id()));
+        let root =
+            std::env::temp_dir().join(format!("lantern-music-spicetify-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let theme_dir = root.join("Sleek");
         std::fs::create_dir_all(&theme_dir).unwrap();
@@ -459,8 +460,10 @@ button = 1db954
 
     #[test]
     fn oversized_or_empty_files_are_refused() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-spicetify-big-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "lantern-music-spicetify-big-{}",
+            std::process::id()
+        ));
         std::fs::create_dir_all(&root).unwrap();
         let big = root.join("color.ini");
         std::fs::write(&big, vec![b';'; MAX_INI_BYTES as usize + 1]).unwrap();

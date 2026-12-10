@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Make the source RPM Fedora COPR builds Spotifast from.
+# Make the source RPM Fedora COPR builds Lantern Music from.
 #
 #   packaging/rpm/build-srpm.sh VERSION OUTPUT_DIR
 #
 # Downloads the release's source archive, checks it against the release's
 # checksums.txt, vendors every crate Cargo.lock names (COPR builds offline),
-# renders spotifast.spec.in and packs both archives into
-# OUTPUT_DIR/spotifast-VERSION-1.src.rpm. Needs curl, cargo, xz and rpmbuild;
+# renders lantern-music.spec.in and packs both archives into
+# OUTPUT_DIR/lantern-music-VERSION-1.src.rpm. Needs curl, cargo, xz and rpmbuild;
 # on Fedora: dnf install cargo rpm-build xz curl.
 set -euo pipefail
 
@@ -19,8 +19,8 @@ version=${1#v}
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$2"
 out=$(cd "$2" && pwd)
-base="https://github.com/crmne/spotifast/releases/download/v${version}"
-archive="spotifast-v${version}-source.tar.gz"
+base="https://github.com/Bluetwinklez/lantern-music/releases/download/v${version}"
+archive="lantern-music-v${version}-source.tar.gz"
 
 work=$(mktemp -d "${out}/.srpm.XXXXXX")
 trap 'rm -rf "$work"' EXIT
@@ -36,7 +36,7 @@ line=$(grep -E "^[0-9a-f]{64}  ${archive//./\\.}\$" "$work/checksums.txt") || {
 (cd "$work" && sha256sum --check --quiet <<<"$line")
 
 tar -xzf "$work/$archive" -C "$work"
-src="$work/spotifast-${version}"
+src="$work/lantern-music-${version}"
 rust_version=$(sed -n 's/^rust-version = "\(.*\)"$/\1/p' "$src/Cargo.toml")
 if [[ -z "$rust_version" ]]; then
   echo "Cargo.toml has no rust-version" >&2
@@ -60,15 +60,15 @@ for crate in "$src"/vendor/windows-[0-9]* "$src"/vendor/windows_* \
   : >"$crate/src/lib.rs"
   printf '{"files":{},"package":"%s"}\n' "$package" >"$crate/.cargo-checksum.json"
 done
-XZ_OPT=-T0 tar -C "$src" -cJf "$work/spotifast-${version}-vendor.tar.xz" \
+XZ_OPT=-T0 tar -C "$src" -cJf "$work/lantern-music-${version}-vendor.tar.xz" \
   vendor vendor-config.toml
 
 sed -e "s/@VERSION@/${version}/g" \
   -e "s/@RUST_VERSION@/${rust_version}/g" \
   -e "s/@RPM_DATE@/$(LC_ALL=C date -u '+%a %b %d %Y')/g" \
-  "$here/spotifast.spec.in" >"$work/spotifast.spec"
-if grep -q '@[A-Z_]*@' "$work/spotifast.spec"; then
-  echo "spotifast.spec.in has a placeholder this script does not fill" >&2
+  "$here/lantern-music.spec.in" >"$work/lantern-music.spec"
+if grep -q '@[A-Z_]*@' "$work/lantern-music.spec"; then
+  echo "lantern-music.spec.in has a placeholder this script does not fill" >&2
   exit 1
 fi
 
@@ -77,6 +77,6 @@ rpmbuild -bs \
   --define "_sourcedir $work" \
   --define "_srcrpmdir $out" \
   --define "dist %{nil}" \
-  "$work/spotifast.spec" >/dev/null
-cp "$work/spotifast.spec" "$out/spotifast.spec"
-echo "$out/spotifast-${version}-1.src.rpm"
+  "$work/lantern-music.spec" >/dev/null
+cp "$work/lantern-music.spec" "$out/lantern-music.spec"
+echo "$out/lantern-music-${version}-1.src.rpm"

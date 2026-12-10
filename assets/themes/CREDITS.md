@@ -1,9 +1,9 @@
 # Bundled palettes
 
-Spotifast (the Bluetwinklez build) installs these palettes into the `themes`
+Lantern Music (the Bluetwinklez build) installs these palettes into the `themes`
 folder the first time it starts, beside the twelve palettes fastframe-theme
 shares. Each one takes its window, text, accent, error and warning colours
-from the colour scheme it is named after; Spotifast derives its other shades
+from the colour scheme it is named after; Lantern Music derives its other shades
 (panels, surfaces, outlines, dimmed text) from those. The schemes' authors
 published them under the MIT License; their names and colours belong to them,
 and these files are adaptations, not the original themes.

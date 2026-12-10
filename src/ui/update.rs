@@ -18,7 +18,7 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
     };
     let palette = app.palette;
     let locale = app.locale;
-    let title = gettext(locale, "Update Spotifast");
+    let title = gettext(locale, "Update Lantern Music");
     let mut close = ctx.input(|input| input.key_pressed(egui::Key::Escape));
     let frame = Frame::new()
         .fill(palette.overlay)
@@ -32,7 +32,7 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
             color: palette.shadow,
         });
     egui::Window::new(title.as_ref())
-        .id(egui::Id::unique("spotifast-update"))
+        .id(egui::Id::unique("lantern-music-update"))
         .title_bar(false)
         .resizable(false)
         .auto_sized()
@@ -115,7 +115,7 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
                         egui::Label::new(
                             RichText::new(gettext(
                                 locale,
-                                "Music playing on this computer will stop when Spotifast restarts.",
+                                "Music playing on this computer will stop when Lantern Music restarts.",
                             ))
                             .font(theme::regular(14.0))
                             .color(palette.secondary),
@@ -128,7 +128,7 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
                             egui::Label::new(
                                 RichText::new(gettext(
                                     locale,
-                                    "If you don't restart now, it installs the next time Spotifast starts.",
+                                    "If you don't restart now, it installs the next time Lantern Music starts.",
                                 ))
                                 .font(theme::regular(14.0))
                                 .color(palette.secondary),
@@ -186,7 +186,7 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
                                     ui,
                                     &palette,
                                     locale,
-                                    egui::Id::unique("spotifast-update-command"),
+                                    egui::Id::unique("lantern-music-update-command"),
                                     command,
                                     12.5,
                                     crate::ui::widgets::CopyFit::OneLine,

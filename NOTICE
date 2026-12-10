@@ -1,0 +1,18 @@
+Lantern Music
+Copyright (c) 2026 Bluetwinklez
+
+Lantern Music is a derivative of Spotifast (https://github.com/crmne/spotifast),
+Copyright (c) 2026 Carmine Paolino, used under the MIT License. The full licence
+text is in LICENSE. Lantern Music renames the application and changes its icon,
+installer identity, update channel and documentation, and adds a profile page,
+a sleep timer and bundled colour palettes.
+
+It uses Carmine Paolino's fastframe libraries (https://github.com/crmne/fastframe)
+and librespot (https://github.com/librespot-org/librespot) among the
+dependencies listed in Cargo.toml, each under its own licence.
+
+The bundled palettes in assets/themes adapt colour schemes by the authors
+credited in assets/themes/CREDITS.md, published under the MIT License.
+
+Lantern Music is not affiliated with or endorsed by Spotify AB. Spotify is a
+trademark of Spotify AB.

@@ -99,7 +99,7 @@ mod tests {
 
     fn scratch(name: &str) -> std::path::PathBuf {
         let root = std::env::temp_dir().join(format!(
-            "spotifast-bundled-themes-{name}-{}",
+            "lantern-music-bundled-themes-{name}-{}",
             std::process::id()
         ));
         let _ = std::fs::remove_dir_all(&root);
@@ -114,7 +114,7 @@ mod tests {
                 .unwrap_or_else(|error| panic!("{name}: {error}"));
             let json: serde_json::Value = serde_json::from_str(text).unwrap();
             let colors = json["colors"].as_object().unwrap();
-            // Every base colour is the palette's own, none Spotifast's.
+            // Every base colour is the palette's own, none Lantern Music's.
             for key in fastframe_theme::BASE_COLORS {
                 if key == "overlay" || key == "shadow" {
                     continue;

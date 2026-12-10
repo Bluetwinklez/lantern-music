@@ -2,7 +2,7 @@
 //! account's name and picture, its followers, its public playlists, the
 //! artists it follows, and its top artists and songs.
 //!
-//! Everything here comes from reads Spotifast already makes: `/me` for the
+//! Everything here comes from reads Lantern Music already makes: `/me` for the
 //! header, the Library's playlists and followed artists, and Home's top
 //! artists and songs (the `user-top-read` scope).
 

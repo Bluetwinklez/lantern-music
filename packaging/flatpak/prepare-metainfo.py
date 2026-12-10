@@ -7,7 +7,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-APP_ID = "rocks.spotifast.Spotifast"
+APP_ID = "io.github.bluetwinklez.LanternMusic"
 
 
 def check_metainfo(contents, version):

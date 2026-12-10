@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lantern Music
+GenericName=Music Player
+Comment=A native Spotify client
+Exec=lantern-music %u
+Terminal=false
+Categories=AudioVideo;Audio;Player;Music;
+Keywords=spotify;music;player;streaming;lantern-music;
+Icon=lantern-music
+StartupNotify=true
+StartupWMClass=lantern-music
+MimeType=x-scheme-handler/spotify;

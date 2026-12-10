@@ -35,62 +35,62 @@ docker run --rm \
     set -- /packages/*."$EXTENSION"
     test "$#" -eq 1
     test -f "$1"
-    mkdir -p /root/.config/spotifast
-    printf "%s\n" "preserve-existing-settings" > /root/.config/spotifast/settings-fixture
+    mkdir -p /root/.config/lantern-music
+    printf "%s\n" "preserve-existing-settings" > /root/.config/lantern-music/settings-fixture
     case "$MANAGER" in
       apt)
         apt-get update
         DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "$1"
-        dpkg-query -W spotifast ;;
+        dpkg-query -W lantern-music ;;
       dnf)
         dnf install -y --setopt=install_weak_deps=False "$1"
-        rpm -q spotifast ;;
+        rpm -q lantern-music ;;
       zypper)
         zypper --non-interactive install --no-recommends --allow-unsigned-rpm "$1"
-        rpm -q spotifast ;;
+        rpm -q lantern-music ;;
       pacman)
         pacman -Sy --noconfirm
         pacman -U --noconfirm "$1"
-        pacman -Q spotifast ;;
+        pacman -Q lantern-music ;;
     esac
     # --version exercises linked libraries; the probe checks dlopen libraries
     # without installing a desktop, compiler, interpreter or test dependencies.
     # Trace the isolated fixture assertions so a failed check identifies itself.
     set -x
-    spotifast --version
-    ldd /usr/bin/spotifast > /tmp/ldd
+    lantern-music --version
+    ldd /usr/bin/lantern-music > /tmp/ldd
     if grep -F "not found" /tmp/ldd; then exit 1; fi
-    test -f /usr/bin/spotifast
-    test ! -L /usr/bin/spotifast
-    test -f /usr/share/licenses/spotifast/LICENSE
+    test -f /usr/bin/lantern-music
+    test ! -L /usr/bin/lantern-music
+    test -f /usr/share/licenses/lantern-music/LICENSE
     if [ "$MANAGER" = apt ]; then
       # Slim Debian/Ubuntu images exclude /usr/share/doc at installation time.
       # Verify the regular file in the package, not the intentionally stripped root.
-      dpkg-deb --contents "$1" | grep -E "^-.* ./usr/share/doc/spotifast/README.md$"
+      dpkg-deb --contents "$1" | grep -E "^-.* ./usr/share/doc/lantern-music/README.md$"
     elif [ "$MANAGER" = pacman ]; then
       # So does the Arch image (NoExtract in pacman.conf).
-      pacman -Qlp "$1" | grep -qx "spotifast /usr/share/doc/spotifast/README.md"
+      pacman -Qlp "$1" | grep -qx "lantern-music /usr/share/doc/lantern-music/README.md"
     else
-      test -f /usr/share/doc/spotifast/README.md
+      test -f /usr/share/doc/lantern-music/README.md
     fi
     /checks/check-runtime-libs
-    test -s /usr/share/applications/spotifast.desktop
-    test -s /usr/share/icons/hicolor/scalable/apps/spotifast.svg
-    grep -qx "Icon=spotifast" /usr/share/applications/spotifast.desktop
-    grep -qx "StartupWMClass=spotifast" /usr/share/applications/spotifast.desktop
-    test -s /usr/share/spotifast/omarchy/spotifast.json.tpl
-    test -x /usr/share/spotifast/omarchy/spotifast-theme
-    test "$(cat /root/.config/spotifast/settings-fixture)" = preserve-existing-settings
+    test -s /usr/share/applications/lantern-music.desktop
+    test -s /usr/share/icons/hicolor/scalable/apps/lantern-music.svg
+    grep -qx "Icon=lantern-music" /usr/share/applications/lantern-music.desktop
+    grep -qx "StartupWMClass=lantern-music" /usr/share/applications/lantern-music.desktop
+    test -s /usr/share/lantern-music/omarchy/lantern-music.json.tpl
+    test -x /usr/share/lantern-music/omarchy/lantern-music-theme
+    test "$(cat /root/.config/lantern-music/settings-fixture)" = preserve-existing-settings
     case "$MANAGER" in
-      apt) apt-get remove -y spotifast ;;
-      dnf) dnf remove -y spotifast ;;
-      zypper) zypper --non-interactive remove spotifast ;;
-      pacman) pacman -R --noconfirm spotifast ;;
+      apt) apt-get remove -y lantern-music ;;
+      dnf) dnf remove -y lantern-music ;;
+      zypper) zypper --non-interactive remove lantern-music ;;
+      pacman) pacman -R --noconfirm lantern-music ;;
     esac
-    test ! -e /usr/bin/spotifast
-    test ! -e /usr/share/applications/spotifast.desktop
-    test ! -e /usr/share/icons/hicolor/scalable/apps/spotifast.svg
-    test ! -e /usr/share/spotifast/omarchy/spotifast.json.tpl
-    test ! -e /usr/share/spotifast/omarchy/spotifast-theme
-    test "$(cat /root/.config/spotifast/settings-fixture)" = preserve-existing-settings
+    test ! -e /usr/bin/lantern-music
+    test ! -e /usr/share/applications/lantern-music.desktop
+    test ! -e /usr/share/icons/hicolor/scalable/apps/lantern-music.svg
+    test ! -e /usr/share/lantern-music/omarchy/lantern-music.json.tpl
+    test ! -e /usr/share/lantern-music/omarchy/lantern-music-theme
+    test "$(cat /root/.config/lantern-music/settings-fixture)" = preserve-existing-settings
   '

@@ -473,7 +473,7 @@ pub fn menu_separator(ui: &mut MenuUi<'_>, _palette: &Palette) {
 pub fn open_menu<R>(ui: &mut Ui, add: impl FnOnce(&mut MenuUi<'_>) -> R) -> Option<R> {
     let trigger = ui.allocate_response(vec2(1.0, 1.0), Sense::click());
     fastframe_ui::Menu::new()
-        .id(egui::Id::unique("spotifast-test-menu"))
+        .id(egui::Id::unique("lantern-music-test-menu"))
         .default_open(true)
         .show(&trigger, add)
 }
@@ -3454,7 +3454,7 @@ pub fn chip_row(
 /// A text input with the native clipboard actions and a selection-aware menu.
 pub fn text_edit(ui: &mut Ui, locale: Locale, edit: egui::TextEdit<'_>) -> egui::Response {
     // Since 0.37 egui makes a text field at least a widget (`interact_size`)
-    // tall. Spotifast's fields take their height from their text and the
+    // tall. Lantern Music's fields take their height from their text and the
     // frame drawn around them, as before.
     let interact_height = ui.spacing().interact_size.y;
     ui.spacing_mut().interact_size.y = 0.0;
@@ -3643,9 +3643,9 @@ pub fn switch(ui: &mut Ui, _palette: &Palette, label: &str, on: &mut bool) -> eg
 }
 
 /// The author's website, linked from the credit line.
-pub const AUTHOR_URL: &str = "https://paolino.me";
+pub const AUTHOR_URL: &str = "https://github.com/Bluetwinklez";
 
-/// "Built with love by Carmine Paolino", with the name linking to
+/// "Built with love by Bluetwinklez", with the name linking to
 /// [`AUTHOR_URL`]. Returns whether the name was clicked.
 pub fn credit(ui: &mut Ui, palette: &Palette, locale: Locale) -> bool {
     // Translators: {name} is replaced by the author's name, shown as a link.
@@ -3656,7 +3656,7 @@ pub fn credit(ui: &mut Ui, palette: &Palette, locale: Locale) -> bool {
         ui.spacing_mut().item_spacing.x = 0.0;
         theme::text(ui, "\u{2665}  ", theme::regular(13.0), palette.danger);
         theme::text(ui, before, theme::regular(13.0), palette.secondary);
-        clicked = theme::link(ui, "Carmine Paolino", theme::medium(13.0), palette.text)
+        clicked = theme::link(ui, "Bluetwinklez", theme::medium(13.0), palette.text)
             .on_hover_text(AUTHOR_URL)
             .clicked();
         if !after.is_empty() {
@@ -3702,7 +3702,7 @@ pub fn setting_note(ui: &mut Ui, _palette: &Palette, label: &str, description: &
 /// its own line below the text.
 ///
 /// The control reserves its column, `control_width` and a margin but at
-/// least `SETTING_CONTROL_WIDTH`, as Spotifast's rows always kept, so
+/// least `SETTING_CONTROL_WIDTH`, as Lantern Music's rows always kept, so
 /// every row's text wraps at the same column whatever its control.
 pub fn setting_row_sized(
     ui: &mut Ui,
@@ -4320,7 +4320,7 @@ mod tests {
 
     fn test_app() -> App {
         let root = std::env::temp_dir().join(format!(
-            "spotifast-virtual-{}-{}",
+            "lantern-music-virtual-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

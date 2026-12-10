@@ -1,11 +1,11 @@
-# Spotifast agent guide
+# Lantern Music agent guide
 
 Follow `CONTRIBUTING.md`; it is the canonical product and contribution policy.
 These instructions add implementation constraints for coding agents.
 
 ## Product boundaries
 
-- Keep Spotifast a small native Spotify client. Do not add a browser engine,
+- Keep Lantern Music a small native Spotify client. Do not add a browser engine,
   telemetry, a hosted backend, or alternate sources for Spotify audio.
 - Built-in playback capabilities come from librespot. The explicitly approved
   optional Soloist integration uses Spotify's own player and documented API.
@@ -221,7 +221,7 @@ A release is not the tag alone. Do these in order:
    Commit and push this before the tag so the binaries report the right
    version. Include written notes in `packaging/release-notes/vVERSION.md`
    so the release publishes the real description immediately. For a stable
-   release, the same commit sets `docs/_config.yml` `spotifast_version` and
+   release, the same commit sets `docs/_config.yml` `lantern_music_version` and
    `docs/_data/versions.yml`: the selector carries only the latest stable
    version, so replace its version entry, make it `current`, and point it at
    `/download/`. Do not retain older version entries; they remain available
@@ -236,7 +236,7 @@ A release is not the tag alone. Do these in order:
    GitHub release is published: the site at `/` is built from the newest
    tag, whose docs now name the new version, so the download page never
    points at files that do not exist yet. Check that
-   https://spotifast.rocks/download/ names the new version. Push no docs
+   https://github.com/Bluetwinklez/lantern-music/blob/main/docs/_guide/download.md names the new version. Push no docs
    change to `main` between the tag and the published release, since that
    deploy would build `/` from the new tag early.
 5. Update the Homebrew cask in the maintainer's tap and the AUR package from

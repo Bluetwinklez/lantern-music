@@ -22,17 +22,17 @@ use crate::model::*;
 fn image(seed: u32) -> Vec<Image> {
     vec![
         Image {
-            url: format!("https://picsum.photos/seed/spotifast{seed}/640/640"),
+            url: format!("https://picsum.photos/seed/lantern-music{seed}/640/640"),
             width: Some(640),
             height: Some(640),
         },
         Image {
-            url: format!("https://picsum.photos/seed/spotifast{seed}/300/300"),
+            url: format!("https://picsum.photos/seed/lantern-music{seed}/300/300"),
             width: Some(300),
             height: Some(300),
         },
         Image {
-            url: format!("https://picsum.photos/seed/spotifast{seed}/64/64"),
+            url: format!("https://picsum.photos/seed/lantern-music{seed}/64/64"),
             width: Some(64),
             height: Some(64),
         },
@@ -720,7 +720,7 @@ pub fn populate(app: &mut App) {
     app.devices = vec![
         Device {
             id: Some("local-demo".into()),
-            name: "Spotifast".into(),
+            name: "Lantern Music".into(),
             is_active: false,
             is_restricted: false,
             volume_percent: Some(70),
@@ -1282,7 +1282,7 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
                         total: 14_000_000,
                     },
                     "soloist-pairing" => Status::Pairing {
-                        name: "Spotifast Soloist (12345678)".into(),
+                        name: "Lantern Music Soloist (12345678)".into(),
                         version: "1.3.10".into(),
                     },
                     "soloist-ready" | "soloist-playing" | "soloist-verifying" => {
@@ -1291,7 +1291,7 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
                         if surface == "soloist-playing" {
                             let device = Device {
                                 id: app.soloist_device_id.clone(),
-                                name: "Spotifast Soloist (12345678)".into(),
+                                name: "Lantern Music Soloist (12345678)".into(),
                                 kind: "speaker".into(),
                                 is_active: true,
                                 volume_percent: Some(62),
@@ -1308,7 +1308,7 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
                             }
                         }
                         Status::Ready {
-                            name: "Spotifast Soloist (12345678)".into(),
+                            name: "Lantern Music Soloist (12345678)".into(),
                             version: "1.3.10".into(),
                             expires: crate::soloist::install::now()
                                 + 75 * crate::soloist::install::DAY,
@@ -1600,19 +1600,20 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
             "update" => {
                 app.update = Some(crate::updates::Release {
                     version: "0.7.1".into(),
-                    url: "https://spotifast.rocks/download/".into(),
+                    url: "https://github.com/Bluetwinklez/lantern-music/blob/main/docs/_guide/download.md".into(),
                     published_at: None,
                 });
             }
             // The update window with a download ready to install.
             "update-ready" => {
                 let installation = crate::updates::Installation {
-                    executable: "/opt/spotifast/spotifast".into(),
+                    executable: "/opt/lantern-music/lantern-music".into(),
                     kind: crate::updates::Kind::Portable,
                 };
                 app.update = Some(crate::updates::Release {
                     version: "0.18.0".into(),
-                    url: "https://github.com/crmne/spotifast/releases/tag/v0.18.0".into(),
+                    url: "https://github.com/Bluetwinklez/lantern-music/releases/tag/v0.18.0"
+                        .into(),
                     published_at: None,
                 });
                 app.update_support = Some(Ok(installation.clone()));
@@ -1626,14 +1627,14 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
                 app.winamp.demo_settings_filter = Some("Update automatically".into());
             }
             // The update window of a copy that can't update itself, for
-            // each way Spotifast is installed.
+            // each way Lantern Music is installed.
             "update-aur" | "update-homebrew" | "update-copr" | "update-nixos" | "update-deb"
             | "update-rpm" | "update-flatpak" | "update-appimage" => {
                 use crate::updates::{Manager, Notice, Route};
                 let version = "0.18.0";
                 let file = |name: &str| {
                     format!(
-                        "https://github.com/crmne/spotifast/releases/download/v{version}/{name}"
+                        "https://github.com/Bluetwinklez/lantern-music/releases/download/v{version}/{name}"
                     )
                 };
                 let managed = |manager, command: Option<&str>| Route::Managed {
@@ -1641,29 +1642,29 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
                     command: command.map(str::to_owned),
                 };
                 let route = match surface {
-                    "update-aur" => Some(managed(Manager::Aur, Some("yay -Syu spotifast-bin"))),
+                    "update-aur" => Some(managed(Manager::Aur, Some("yay -Syu lantern-music-bin"))),
                     "update-homebrew" => Some(managed(
                         Manager::HomebrewCask,
-                        Some("brew upgrade --cask spotifast"),
+                        Some("brew upgrade --cask lantern-music"),
                     )),
                     "update-copr" => Some(Route::Copr {
-                        command: Some("sudo dnf upgrade --refresh spotifast".into()),
+                        command: Some("sudo dnf upgrade --refresh lantern-music".into()),
                     }),
                     "update-nixos" => Some(managed(Manager::Nix, None)),
                     "update-deb" => Some(Route::Deb {
-                        download: file("spotifast_0.18.0_amd64.deb"),
-                        command: "sudo apt install ~/Downloads/spotifast_0.18.0_amd64.deb".into(),
+                        download: file("lantern_music_0.18.0_amd64.deb"),
+                        command: "sudo apt install ~/Downloads/lantern_music_0.18.0_amd64.deb".into(),
                     }),
                     "update-rpm" => Some(Route::Rpm {
                         command: format!(
                             "sudo dnf install {}",
-                            file("spotifast-0.18.0-1.x86_64.rpm")
+                            file("lantern-music-0.18.0-1.x86_64.rpm")
                         ),
                     }),
                     "update-flatpak" => Some(Route::FlatpakBundle {
-                        download: file("spotifast-v0.18.0-x86_64.flatpak"),
+                        download: file("lantern-music-v0.18.0-x86_64.flatpak"),
                         command:
-                            "flatpak install --user ~/Downloads/spotifast-v0.18.0-x86_64.flatpak"
+                            "flatpak install --user ~/Downloads/lantern-music-v0.18.0-x86_64.flatpak"
                                 .into(),
                     }),
                     _ => None,
@@ -1675,7 +1676,9 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
                 };
                 app.update = Some(crate::updates::Release {
                     version: version.into(),
-                    url: format!("https://github.com/crmne/spotifast/releases/tag/v{version}"),
+                    url: format!(
+                        "https://github.com/Bluetwinklez/lantern-music/releases/tag/v{version}"
+                    ),
                     published_at: None,
                 });
                 app.update_support = Some(Err(Notice {
@@ -2116,7 +2119,7 @@ mod tests {
 
     fn accessible_app(name: &str) -> (egui::Context, App) {
         let root =
-            std::env::temp_dir().join(format!("spotifast-a11y-{name}-{}", std::process::id()));
+            std::env::temp_dir().join(format!("lantern-music-a11y-{name}-{}", std::process::id()));
         let ctx = egui::Context::default();
         ctx.enable_accesskit();
         let waker = crate::backend::Waker::default();
@@ -2381,7 +2384,7 @@ mod tests {
         use egui::accesskit::Role;
         // fastframe-ui names its menu rows menu items, its checked menu
         // rows menu item check boxes and its switches switches, where
-        // Spotifast's own widgets said button and check box.
+        // Lantern Music's own widgets said button and check box.
         let same = |found: Role| {
             found == role
                 || (role == Role::Button
@@ -3977,7 +3980,7 @@ mod tests {
             let button = accessible_node(
                 &tree,
                 if setup {
-                    "Register Spotifast"
+                    "Register Lantern Music"
                 } else {
                     "Close banner"
                 },
@@ -4064,7 +4067,7 @@ mod tests {
             let button = accessible_node(
                 &tree,
                 if setup {
-                    "Register Spotifast"
+                    "Register Lantern Music"
                 } else {
                     "Not now"
                 },
@@ -4119,7 +4122,7 @@ mod tests {
             published_at: None,
         });
         let installation = Installation {
-            executable: std::path::PathBuf::from("/test/spotifast"),
+            executable: std::path::PathBuf::from("/test/lantern-music"),
             kind: Kind::Portable,
         };
         app.update_support = Some(Ok(installation.clone()));
@@ -4421,7 +4424,7 @@ mod tests {
         app.dialog = Some(Dialog::PersonalAppIntro);
         accessible_frame(&ctx, &mut app, vec![]);
         let tree = accessible_frame(&ctx, &mut app, vec![]);
-        let setup = accessible_node(&tree, "Register Spotifast", Role::Button);
+        let setup = accessible_node(&tree, "Register Lantern Music", Role::Button);
         accessible_frame(
             &ctx,
             &mut app,
@@ -4539,7 +4542,8 @@ mod tests {
     #[test]
     fn placing_a_demo_skin_never_writes_through_a_link_or_onto_its_source() {
         use std::os::unix::fs::symlink;
-        let root = std::env::temp_dir().join(format!("spotifast-demo-skin-{}", std::process::id()));
+        let root =
+            std::env::temp_dir().join(format!("lantern-music-demo-skin-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let real = root.join("real");
         std::fs::create_dir_all(&real).unwrap();
@@ -4653,7 +4657,7 @@ mod tests {
         );
         let name = texts
             .iter()
-            .find(|(text, _)| text == "Carmine Paolino")
+            .find(|(text, _)| text == "Bluetwinklez")
             .map(|(_, rect)| rect.center())
             .expect("the author's name");
         app.actions.clear();
@@ -4732,13 +4736,13 @@ mod tests {
 
         app.settings.web_client_id = None;
         app.web_app = None;
-        let text = settings_text(&ctx, &mut app, "Spotifast registered");
+        let text = settings_text(&ctx, &mut app, "Lantern Music registered");
         assert!(!text.iter().any(|text| text == "Account"));
         assert!(text.iter().any(|text| text.starts_with("No settings for")));
         app.settings.web_client_id = Some("test-client".into());
         app.web_app = Some("test-client".into());
-        let text = settings_text(&ctx, &mut app, "Spotifast registered");
-        assert!(text.iter().any(|text| text == "Spotifast registered"));
+        let text = settings_text(&ctx, &mut app, "Lantern Music registered");
+        assert!(text.iter().any(|text| text == "Lantern Music registered"));
         app.backend.shutdown();
     }
 
@@ -4748,17 +4752,17 @@ mod tests {
         app.settings.web_client_id = None;
         app.web_app = None;
         let text = settings_text(&ctx, &mut app, "Account");
-        assert!(text.iter().any(|text| text == "Register Spotifast"));
+        assert!(text.iter().any(|text| text == "Register Lantern Music"));
 
         app.settings.web_client_id = Some("test-client".into());
         let text = settings_text(&ctx, &mut app, "Account");
-        assert!(text.iter().any(|text| text == "Register Spotifast"));
+        assert!(text.iter().any(|text| text == "Register Lantern Music"));
         assert!(text.iter().any(|text| text == "Authorize your Client ID"));
 
         app.web_app = Some("test-client".into());
         let text = settings_text(&ctx, &mut app, "Account");
-        assert!(text.iter().any(|text| text == "Spotifast registered"));
-        assert!(!text.iter().any(|text| text == "Register Spotifast"));
+        assert!(text.iter().any(|text| text == "Lantern Music registered"));
+        assert!(!text.iter().any(|text| text == "Register Lantern Music"));
         assert!(!text.iter().any(|text| text == "Setup guide"));
         app.backend.shutdown();
     }
@@ -6383,7 +6387,7 @@ mod tests {
         // A closed outer context menu no longer draws its submenu at all.
         draw(&mut app, false, vec![]);
         // Open the menu again (Escape closed it), measured first.
-        egui::Popup::open_id(&ctx, egui::Id::unique("spotifast-test-menu"));
+        egui::Popup::open_id(&ctx, egui::Id::unique("lantern-music-test-menu"));
         draw(&mut app, true, vec![]);
         draw(&mut app, true, vec![]);
         draw(&mut app, true, open());
@@ -7416,7 +7420,7 @@ mod tests {
             crate::ui::settings::show,
         );
         assert!(app.actions.iter().any(|action| matches!(action,
-            Action::OpenUrl(url) if url == "https://spotifast.rocks/settings-and-files/#custom-themes")));
+            Action::OpenUrl(url) if url == "https://github.com/Bluetwinklez/lantern-music/blob/main/docs/_reference/settings-and-files.md#custom-themes")));
         app.backend.shutdown();
     }
 
@@ -7575,7 +7579,7 @@ mod tests {
         let painted = view_frame(&ctx, &mut app, vec![], App::frame_ui);
         let title = sidebar_text(&painted, "Light mode theme");
         assert!(sidebar_text(&painted, "Dark mode theme").top() > title.top());
-        // The picker beside the title shows Spotifast's own Light.
+        // The picker beside the title shows Lantern Music's own Light.
         let picker = painted
             .iter()
             .find(|(text, rect)| {
@@ -8792,7 +8796,7 @@ button = 88c0d0
                             "{:?} is cut off at {size:?} in {state:?}",
                             text.galley.job.text
                         );
-                        if text.galley.job.text == "Spotifast" {
+                        if text.galley.job.text == "Lantern Music" {
                             title = Some(rect);
                         }
                     }
@@ -8837,7 +8841,7 @@ button = 88c0d0
     #[test]
     fn a_toast_is_wide_enough_to_read() {
         let root =
-            std::env::temp_dir().join(format!("spotifast-toast-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("lantern-music-toast-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -8911,8 +8915,10 @@ button = 88c0d0
     /// Done button somewhere past the edge of the screen.
     #[test]
     fn the_shortcuts_dialog_fits_a_small_window() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-shortcuts-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "lantern-music-shortcuts-test-{}",
+            std::process::id()
+        ));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -9026,8 +9032,10 @@ button = 88c0d0
     /// used to reverse the two buttons.
     #[test]
     fn interface_zoom_puts_minus_on_the_left() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-zoom-order-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "lantern-music-zoom-order-test-{}",
+            std::process::id()
+        ));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -9108,8 +9116,10 @@ button = 88c0d0
     #[cfg(feature = "milkdrop")]
     #[test]
     fn the_frame_rate_dial_steps_between_its_stops() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-fps-dial-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "lantern-music-fps-dial-test-{}",
+            std::process::id()
+        ));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -9195,8 +9205,10 @@ button = 88c0d0
     /// MilkDrop's until the window's screen has said.
     #[test]
     fn the_visualizer_dial_knows_the_screen_without_milkdrop() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-screen-dial-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "lantern-music-screen-dial-test-{}",
+            std::process::id()
+        ));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -9275,7 +9287,7 @@ button = 88c0d0
     #[test]
     fn the_narrowest_panels_keep_their_headers_on_one_row() {
         let root = std::env::temp_dir().join(format!(
-            "spotifast-queue-header-test-{}",
+            "lantern-music-queue-header-test-{}",
             std::process::id()
         ));
         let dirs = AppDirs {
@@ -9372,7 +9384,7 @@ button = 88c0d0
     #[test]
     fn the_queue_names_where_the_song_plays_from() {
         let root = std::env::temp_dir().join(format!(
-            "spotifast-playing-from-test-{}",
+            "lantern-music-playing-from-test-{}",
             std::process::id()
         ));
         let dirs = AppDirs {
@@ -9648,8 +9660,10 @@ button = 88c0d0
 
     #[test]
     fn fullscreen_lyrics_highlight_preserves_line_layout() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-lyrics-layout-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "lantern-music-lyrics-layout-{}",
+            std::process::id()
+        ));
         let ctx = egui::Context::default();
         let waker = crate::backend::Waker::default();
         waker.attach(&ctx);
@@ -9953,16 +9967,18 @@ button = 88c0d0
         // A matching name is not proof that a player belongs to this process.
         app.devices.push(Device {
             id: Some("someone-elses-soloist".into()),
-            name: "Spotifast Soloist (12345678)".into(),
+            name: "Lantern Music Soloist (12345678)".into(),
             kind: "speaker".into(),
             ..Default::default()
         });
         accessible_frame(&ctx, &mut app, vec![]);
         let tree = accessible_frame(&ctx, &mut app, vec![]);
         accessible_node(&tree, "This computer", Role::Button);
-        accessible_node(&tree, "Spotifast Soloist (12345678)", Role::Button);
+        accessible_node(&tree, "Lantern Music Soloist (12345678)", Role::Button);
         assert!(!tree.nodes.iter().any(|(_, n)| n.label().is_some_and(|s| {
-            s.starts_with("Playing on") || s == "Spotifast (this computer)" || s == "Audio output"
+            s.starts_with("Playing on")
+                || s == "Lantern Music (this computer)"
+                || s == "Audio output"
         })));
         assert!(app.targets_own_soloist());
         assert!(
@@ -9985,14 +10001,14 @@ button = 88c0d0
         assert!(!app.targets_own_soloist());
         accessible_node(
             &tree,
-            "Playing on Spotifast Soloist (12345678)",
+            "Playing on Lantern Music Soloist (12345678)",
             Role::Button,
         );
 
         app.apply(Action::SetSoloist(false), &ctx);
         accessible_frame(&ctx, &mut app, vec![]);
         let tree = accessible_frame(&ctx, &mut app, vec![]);
-        accessible_node(&tree, "Spotifast (this computer)", Role::Button);
+        accessible_node(&tree, "Lantern Music (this computer)", Role::Button);
         accessible_node(&tree, "Audio output", Role::Button);
         app.backend.shutdown();
     }
@@ -10193,7 +10209,7 @@ button = 88c0d0
                     };
                     let title = bounds(title);
                     let instruction = bounds(instruction);
-                    let device = bounds("Spotifast Soloist (12345678)");
+                    let device = bounds("Lantern Music Soloist (12345678)");
                     let status = bounds(waiting);
                     let fallback = bounds("Use the built-in player");
                     assert!(title.bottom() < instruction.top());
@@ -10239,7 +10255,7 @@ button = 88c0d0
         let (ctx, mut app) = accessible_app("soloist-long-device");
         app.backend.set_offline(true);
         apply_flags(&mut app, None, Some("soloist-onboarding,soloist-pairing"));
-        let name = "Spotifast Soloist on the living room computer (12345678)";
+        let name = "Lantern Music Soloist on the living room computer (12345678)";
         app.soloist_status = crate::soloist::Status::Pairing {
             name: name.into(),
             version: "test".into(),
@@ -10377,7 +10393,7 @@ button = 88c0d0
         app.backend.shutdown();
     }
 
-    /// While Spotifast restarts the player there is nothing to press.
+    /// While Lantern Music restarts the player there is nothing to press.
     #[cfg(feature = "demo")]
     #[test]
     fn a_reconnecting_soloist_asks_for_nothing() {
@@ -10480,11 +10496,11 @@ button = 88c0d0
                     total: 10,
                 },
                 crate::soloist::Status::Pairing {
-                    name: "Spotifast Soloist (12345678)".into(),
+                    name: "Lantern Music Soloist (12345678)".into(),
                     version: "1.3".into(),
                 },
                 crate::soloist::Status::Ready {
-                    name: "Spotifast Soloist (12345678)".into(),
+                    name: "Lantern Music Soloist (12345678)".into(),
                     version: "1.3".into(),
                     expires: crate::soloist::install::now() + 86400,
                 },
@@ -10500,7 +10516,7 @@ button = 88c0d0
     #[test]
     fn every_surface_renders_headless() {
         let root =
-            std::env::temp_dir().join(format!("spotifast-render-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("lantern-music-render-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -10620,7 +10636,7 @@ button = 88c0d0
     #[test]
     fn a_long_virtual_queue_and_library_still_draw() {
         let root =
-            std::env::temp_dir().join(format!("spotifast-virtual-long-{}", std::process::id()));
+            std::env::temp_dir().join(format!("lantern-music-virtual-long-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -10687,7 +10703,7 @@ button = 88c0d0
 
     fn drop_songs_on_sidebar(count: usize) {
         let root = std::env::temp_dir().join(format!(
-            "spotifast-drag-test-{}-{count}",
+            "lantern-music-drag-test-{}-{count}",
             std::process::id()
         ));
         let dirs = AppDirs {
@@ -11188,7 +11204,7 @@ button = 88c0d0
     #[test]
     fn dragging_the_now_playing_song_supplies_a_playlist_row() {
         let root = std::env::temp_dir().join(format!(
-            "spotifast-now-playing-drag-test-{}",
+            "lantern-music-now-playing-drag-test-{}",
             std::process::id()
         ));
         let dirs = AppDirs {
@@ -11701,7 +11717,7 @@ button = 88c0d0
         app.backend.shutdown();
     }
 
-    /// "Next up" plays from the current context, not from a list Spotifast
+    /// "Next up" plays from the current context, not from a list Lantern Music
     /// can rewrite, so it is never a drop target: dropping a queued row on
     /// it must not move or insert anything, even though the row sits inside
     /// the same scrollable list as "Playing next".
@@ -12207,7 +12223,7 @@ button = 88c0d0
     #[test]
     fn dragging_within_the_pinned_block_reorders_it() {
         let root =
-            std::env::temp_dir().join(format!("spotifast-reorder-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("lantern-music-reorder-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -12285,8 +12301,10 @@ button = 88c0d0
     /// Reordering unpinned playlists creates a custom sidebar order.
     #[test]
     fn dropping_between_unpinned_playlists_creates_the_custom_order() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-unpinned-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "lantern-music-unpinned-test-{}",
+            std::process::id()
+        ));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -13081,7 +13099,8 @@ button = 88c0d0
     /// before asking the server.
     #[test]
     fn dragging_a_row_within_a_playlist_reorders_it() {
-        let root = std::env::temp_dir().join(format!("spotifast-move-test-{}", std::process::id()));
+        let root =
+            std::env::temp_dir().join(format!("lantern-music-move-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -13297,7 +13316,7 @@ button = 88c0d0
             editable_playlist: None,
         };
         // The click closed the menu: open it again, measured first.
-        egui::Popup::open_id(&ctx, egui::Id::unique("spotifast-test-menu"));
+        egui::Popup::open_id(&ctx, egui::Id::unique("lantern-music-test-menu"));
         paint(&ctx, &mut app, &item, &readonly, vec![]);
         let painted = paint(&ctx, &mut app, &item, &readonly, vec![]);
         assert!(
@@ -13387,7 +13406,7 @@ button = 88c0d0
     #[test]
     fn clicking_search_in_library_shelf_focuses_search_field() {
         let root = std::env::temp_dir().join(format!(
-            "spotifast-sidebar-search-focus-test-{}",
+            "lantern-music-sidebar-search-focus-test-{}",
             std::process::id()
         ));
         let dirs = AppDirs {
@@ -13494,7 +13513,7 @@ button = 88c0d0
                     Some("Update ready"),
                     DownloadState::Ready(Box::new(Prepared::sample(
                         Installation {
-                            executable: "/test/spotifast".into(),
+                            executable: "/test/lantern-music".into(),
                             kind: Kind::Portable,
                         },
                         "9.9.9",

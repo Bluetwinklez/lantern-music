@@ -66,7 +66,7 @@ pub fn show(app: &mut App, ctx: &egui::Context) {
                 egui::Label::new(
                     egui::RichText::new(gettext(
                         locale,
-                        "Colour schemes from Spicetify themes on GitHub. Only their colours are used: their styles and extensions do not apply to Spotifast.",
+                        "Colour schemes from Spicetify themes on GitHub. Only their colours are used: their styles and extensions do not apply to Lantern Music.",
                     ))
                     .font(theme::regular(13.0))
                     .color(palette.secondary),

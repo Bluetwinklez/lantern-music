@@ -1,0 +1,21 @@
+cask "lantern-music" do
+  version "@VERSION@"
+  sha256 "@MACOS_SHA256@"
+
+  url "https://github.com/Bluetwinklez/lantern-music/releases/download/v#{version}/lantern-music-v#{version}-macos-universal.dmg"
+  name "Lantern Music"
+  desc "Native Spotify client"
+  homepage "https://github.com/Bluetwinklez/lantern-music"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  app "Lantern Music.app"
+
+  zap trash: [
+    "~/Library/Application Support/io.github.bluetwinklez.lantern-music",
+    "~/Library/Caches/io.github.bluetwinklez.lantern-music",
+  ]
+end

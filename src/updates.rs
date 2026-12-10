@@ -10,7 +10,7 @@
 //! AppImage someone else owns) still hears about each release, once its
 //! signed `checksums.txt` verifies ([`Updater::verify`]). The update window
 //! then says how it was installed and shows the command that updates it,
-//! with a Copy button ([`Notice`]); Spotifast never runs it.
+//! with a Copy button ([`Notice`]); Lantern Music never runs it.
 
 //!
 //! A copy that can replace itself updates on its own, by fastframe-update's
@@ -32,26 +32,26 @@ use std::sync::Mutex;
 /// The version this build is.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-/// This copy is the Lantern build (Bluetwinklez/spotifast). It updates itself from the
-/// fork's own signed releases, as Lantern does from its catalog: both install the same
-/// Windows Installer package, so either one keeps the copy current. Set this to true for
-/// a build that only Lantern may update.
+/// Lantern Music updates itself from Bluetwinklez/lantern-music's signed releases, as
+/// Lantern does from its catalog: both install the same Windows Installer package, so
+/// either one keeps the copy current. Set this to true for a build that only Lantern may
+/// update.
 pub const MANAGED_BY_LANTERN: bool = false;
 
 /// What a manual check says in the Lantern build.
 pub const MANAGED_MESSAGE: &str =
-    "Lantern updates this copy of Spotifast. Open Lantern to check for a newer version.";
+    "Lantern updates this copy of Lantern Music. Open Lantern to check for a newer version.";
 
 /// Where upstream publishes the Linux packages the routes below point at.
-const DOWNLOADS: &str = "https://github.com/crmne/spotifast/releases/download";
+const DOWNLOADS: &str = "https://github.com/Bluetwinklez/lantern-music/releases/download";
 
 type UpdaterCache = Mutex<Option<(crate::settings::ProxyConfig, Updater)>>;
 static UPDATER: UpdaterCache = Mutex::new(None);
 
 pub const CONFIG: UpdateConfig = UpdateConfig {
     macos: MacConfig {
-        bundle_ids: &["rocks.spotifast.Spotifast"],
-        executable_names: &["Spotifast"],
+        bundle_ids: &["io.github.bluetwinklez.LanternMusic"],
+        executable_names: &["LanternMusic"],
         legacy_bundle_names: &[],
     },
     // Releases publish an Ed25519 signature for checksums.txt. Require it
@@ -62,14 +62,14 @@ pub const CONFIG: UpdateConfig = UpdateConfig {
     // next one.
     appimage: true,
     ..UpdateConfig::new(
-        "Bluetwinklez/spotifast",
-        "Spotifast",
-        "spotifast",
+        "Bluetwinklez/lantern-music",
+        "Lantern Music",
+        "lantern-music",
         env!("CARGO_PKG_VERSION"),
     )
 };
 
-/// An updater on Spotifast's HTTP client, through the configured proxy.
+/// An updater on Lantern Music's HTTP client, through the configured proxy.
 pub fn updater(proxy: &crate::settings::ProxyConfig) -> anyhow::Result<Updater> {
     cached_updater(&UPDATER, proxy, || {
         let builder = crate::http::blocking_builder(proxy).map_err(anyhow::Error::msg)?;
@@ -115,7 +115,7 @@ pub fn offer(release: &str, automatic: bool, newest_run: Option<&str>) -> Offer 
 
 /// At a start, before anything opens: hands the update an earlier run
 /// downloaded to the helper when it installs on its own. `true` when the
-/// helper took it and this process must quit now; it relaunches Spotifast
+/// helper took it and this process must quit now; it relaunches Lantern Music
 /// with `arguments` once the new version is in place.
 pub fn install_kept(automatic: bool, newest_run: Option<&str>, arguments: Vec<String>) -> bool {
     let updater = Updater::new(CONFIG, NoNetwork);
@@ -189,12 +189,12 @@ pub enum Route {
     /// The release's DEB package: there is no APT repository to upgrade
     /// from, so the new one is downloaded and installed with apt.
     Deb { download: String, command: String },
-    /// Fedora COPR (paolino/spotifast), which dnf upgrades from. `command`
+    /// Fedora COPR (paolino/lantern-music), which dnf upgrades from. `command`
     /// is `None` when dnf can't tell the package (no `/etc/os-release`).
     Copr { command: Option<String> },
     /// The release's own RPM package, installed from its address.
     Rpm { command: String },
-    /// The release's Flatpak bundle: no Flatpak remote publishes Spotifast
+    /// The release's Flatpak bundle: no Flatpak remote publishes Lantern Music
     /// yet, so `flatpak update` would find nothing.
     FlatpakBundle { download: String, command: String },
 }
@@ -281,14 +281,14 @@ fn route(
     match managed.manager {
         Manager::Apt if release_file => {
             let arch = if arch == "aarch64" { "arm64" } else { "amd64" };
-            let name = format!("spotifast_{version}_{arch}.deb");
+            let name = format!("lantern_music_{version}_{arch}.deb");
             Some(Route::Deb {
                 command: format!("sudo apt install {}", saved(&name)),
                 download: file(&name),
             })
         }
         Manager::Flatpak if release_file && arch == "x86_64" => {
-            let name = format!("spotifast-v{version}-x86_64.flatpak");
+            let name = format!("lantern-music-v{version}-x86_64.flatpak");
             Some(Route::FlatpakBundle {
                 command: format!("flatpak install --user {}", saved(&name)),
                 download: file(&name),
@@ -306,7 +306,7 @@ fn route(
                 Route::Rpm {
                     command: format!(
                         "sudo dnf install {}",
-                        file(&format!("spotifast-{version}-1.{arch}.rpm"))
+                        file(&format!("lantern-music-{version}-1.{arch}.rpm"))
                     ),
                 }
             } else {
@@ -460,7 +460,7 @@ mod tests {
         assert!(!install_kept(true, Some(VERSION), Vec::new()));
     }
 
-    /// Spotifast's releases stay on major version 0, so every release
+    /// Lantern Music's releases stay on major version 0, so every release
     /// installs on its own until the person turns it off or goes back.
     #[test]
     fn a_newer_release_installs_on_its_own_unless_the_person_went_back() {
@@ -505,11 +505,11 @@ mod tests {
     #[test]
     fn a_package_manager_with_a_repository_gets_its_own_command() {
         for (manager, command) in [
-            (Manager::Aur, "yay -Syu spotifast-bin"),
-            (Manager::Pacman, "sudo pacman -Syu spotifast"),
-            (Manager::HomebrewCask, "brew upgrade --cask spotifast"),
-            (Manager::Nix, "nix profile upgrade spotifast"),
-            (Manager::Cargo, "cargo install spotifast"),
+            (Manager::Aur, "yay -Syu lantern-music-bin"),
+            (Manager::Pacman, "sudo pacman -Syu lantern-music"),
+            (Manager::HomebrewCask, "brew upgrade --cask lantern-music"),
+            (Manager::Nix, "nix profile upgrade lantern-music"),
+            (Manager::Cargo, "cargo install lantern-music"),
         ] {
             let route = route(
                 managed(manager, command),
@@ -545,7 +545,7 @@ mod tests {
     #[test]
     fn copr_upgrades_through_dnf_and_the_release_rpm_installs_the_new_file() {
         let copr = || Some("Fedora Copr - user paolino".to_owned());
-        let dnf = "sudo dnf upgrade --refresh spotifast";
+        let dnf = "sudo dnf upgrade --refresh lantern-music";
         assert_eq!(
             route(managed(Manager::Dnf, dnf), "0.18.0", "x86_64", copr, saved),
             Some(Route::Copr {
@@ -577,7 +577,7 @@ mod tests {
                     saved
                 ),
                 Some(Route::Rpm {
-                    command: "sudo dnf install https://github.com/crmne/spotifast/releases/download/v0.18.0/spotifast-0.18.0-1.aarch64.rpm".into()
+                    command: "sudo dnf install https://github.com/Bluetwinklez/lantern-music/releases/download/v0.18.0/lantern-music-0.18.0-1.aarch64.rpm".into()
                 }),
                 "{vendor:?}"
             );
@@ -589,7 +589,7 @@ mod tests {
         let deb = route(
             managed(
                 Manager::Apt,
-                "sudo apt update && sudo apt install --only-upgrade spotifast",
+                "sudo apt update && sudo apt install --only-upgrade lantern-music",
             ),
             "0.18.0",
             "aarch64",
@@ -601,13 +601,16 @@ mod tests {
             deb,
             Route::Deb {
                 download:
-                    "https://github.com/crmne/spotifast/releases/download/v0.18.0/spotifast_0.18.0_arm64.deb"
+                    "https://github.com/Bluetwinklez/lantern-music/releases/download/v0.18.0/lantern_music_0.18.0_arm64.deb"
                         .into(),
-                command: "sudo apt install ~/Downloads/spotifast_0.18.0_arm64.deb".into(),
+                command: "sudo apt install ~/Downloads/lantern_music_0.18.0_arm64.deb".into(),
             }
         );
         let flatpak = route(
-            managed(Manager::Flatpak, "flatpak update rocks.spotifast.Spotifast"),
+            managed(
+                Manager::Flatpak,
+                "flatpak update io.github.bluetwinklez.LanternMusic",
+            ),
             "0.18.0",
             "x86_64",
             no_vendor,
@@ -617,17 +620,20 @@ mod tests {
         assert_eq!(
             flatpak.download(),
             Some(
-                "https://github.com/crmne/spotifast/releases/download/v0.18.0/spotifast-v0.18.0-x86_64.flatpak"
+                "https://github.com/Bluetwinklez/lantern-music/releases/download/v0.18.0/lantern-music-v0.18.0-x86_64.flatpak"
             )
         );
         assert_eq!(
             flatpak.command(),
-            Some("flatpak install --user ~/Downloads/spotifast-v0.18.0-x86_64.flatpak")
+            Some("flatpak install --user ~/Downloads/lantern-music-v0.18.0-x86_64.flatpak")
         );
         // The release has no ARM Flatpak.
         assert_eq!(
             route(
-                managed(Manager::Flatpak, "flatpak update rocks.spotifast.Spotifast"),
+                managed(
+                    Manager::Flatpak,
+                    "flatpak update io.github.bluetwinklez.LanternMusic"
+                ),
                 "0.18.0",
                 "aarch64",
                 no_vendor,
@@ -657,7 +663,10 @@ mod tests {
         ] {
             assert!(!plain_version(bad), "{bad}");
             let deb = route(
-                managed(Manager::Apt, "sudo apt install --only-upgrade spotifast"),
+                managed(
+                    Manager::Apt,
+                    "sudo apt install --only-upgrade lantern-music",
+                ),
                 bad,
                 "x86_64",
                 no_vendor,

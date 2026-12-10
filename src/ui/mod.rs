@@ -417,9 +417,9 @@ fn central(app: &mut App, ui: &mut egui::Ui) {
 }
 
 /// Where the "Why?" link of the slow-app banner leads.
-const SLOW_BANNER_GUIDE: &str = "https://spotifast.rocks/troubleshooting/#rate-limits";
+const SLOW_BANNER_GUIDE: &str = "https://github.com/Bluetwinklez/lantern-music/blob/main/docs/_guide/troubleshooting.md#rate-limits";
 /// Where the "Why?" link of the audio-key banner leads.
-pub const AUDIO_KEY_GUIDE: &str = "https://spotifast.rocks/troubleshooting/#audio-key";
+pub const AUDIO_KEY_GUIDE: &str = "https://github.com/Bluetwinklez/lantern-music/blob/main/docs/_guide/troubleshooting.md#audio-key";
 
 /// A strip under the top bar suggesting a personal app, after Spotify
 /// told the shared app, which only listeners signed in before 0.14.2 still
@@ -434,12 +434,12 @@ fn slow_banner(app: &mut App, ui: &mut egui::Ui) {
         &gettext(locale, "Spotify is being slow on the shared sign-in."),
         &gettext(
             locale,
-            "Spotifast no longer offers the shared sign-in, and Spotify can stop accepting it at any time. Register Spotifast and you won't have to wait.",
+            "Lantern Music no longer offers the shared sign-in, and Spotify can stop accepting it at any time. Register Lantern Music and you won't have to wait.",
         ),
         false,
         vec![
             (
-                gettext(locale, "Register Spotifast"),
+                gettext(locale, "Register Lantern Music"),
                 Action::OpenPersonalAppSetup,
             ),
             (
@@ -468,7 +468,7 @@ fn audio_key_banner(app: &mut App, ui: &mut egui::Ui) {
         ),
         &gettext(
             locale,
-            "Spotify refused the key that unlocks the audio. Spotifast can't fix that, but it sometimes clears up on its own. You can still play on your phone or another Spotify device.",
+            "Spotify refused the key that unlocks the audio. Lantern Music can't fix that, but it sometimes clears up on its own. You can still play on your phone or another Spotify device.",
         ),
         false,
         vec![

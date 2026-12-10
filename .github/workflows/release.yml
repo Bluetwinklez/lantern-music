@@ -1,10 +1,8 @@
-name: Fork release
+name: Release
 
-# The fork's own release (Bluetwinklez/spotifast): one Windows x64 build,
-# unsigned by Authenticode, published for Lantern and for the app's own
-# updater. Upstream's release.yml needs upstream's signing environments, so it
-# stays disabled in the fork. A manual run builds the same files as an
-# artifact without publishing anything.
+# Lantern Music's release: one Windows x64 build from a v* tag, unsigned by
+# Authenticode, published for Lantern and for the app's own updater. A manual
+# run builds the same files as an artifact without publishing anything.
 
 on:
   push:
@@ -12,7 +10,7 @@ on:
   workflow_dispatch:
   # A change to the release itself builds the files once without publishing.
   pull_request:
-    paths: [.github/workflows/fork-release.yml, packaging/fork-release.py, packaging/windows/**, native-packages.yaml]
+    paths: [.github/workflows/release.yml, packaging/windows-release.py, packaging/windows/**, native-packages.yaml]
 
 permissions:
   contents: write
@@ -23,7 +21,7 @@ env:
 jobs:
   windows:
     name: Windows x64
-    if: github.repository == 'Bluetwinklez/spotifast'
+    if: github.repository == 'Bluetwinklez/lantern-music'
     runs-on: windows-latest
     timeout-minutes: 120
     env:
@@ -56,19 +54,19 @@ jobs:
       - name: Verify the binary
         shell: pwsh
         run: |
-          $binary = "target\$env:TARGET\release\spotifast.exe"
+          $binary = "target\$env:TARGET\release\lantern-music.exe"
           $imports = & dumpbin /dependents $binary | Out-String
           $runtime = $imports | Select-String -Pattern 'MSVCP[0-9_]*\.dll|VCRUNTIME[0-9_]*\.dll'
-          if ($runtime) { throw "Spotifast imports an MSVC runtime:`n$runtime" }
+          if ($runtime) { throw "Lantern Music imports an MSVC runtime:`n$runtime" }
           $version = (& $binary --version | Out-String).Trim()
-          if ($version -ne "spotifast ${{ steps.version.outputs.version }}") { throw "Unexpected --version output: $version" }
+          if ($version -ne "lantern-music ${{ steps.version.outputs.version }}") { throw "Unexpected --version output: $version" }
 
       - name: Portable archive
         shell: bash
         run: |
-          name="spotifast-v${{ steps.version.outputs.version }}-$TARGET"
+          name="lantern-music-v${{ steps.version.outputs.version }}-$TARGET"
           mkdir -p "dist/$name"
-          cp "target/$TARGET/release/spotifast.exe" README.md LICENSE packaging/spotifast-portable.txt "dist/$name/"
+          cp "target/$TARGET/release/lantern-music.exe" README.md LICENSE packaging/lantern-music-portable.txt "dist/$name/"
           cd dist
           7z a "$name.zip" "$name"
           rm -rf "$name"
@@ -87,13 +85,13 @@ jobs:
           $version = "${{ steps.version.outputs.version }}"
           $payload = "dist\msi-input-$env:TARGET"
           New-Item -ItemType Directory -Force $payload | Out-Null
-          Copy-Item "target\$env:TARGET\release\spotifast.exe", README.md, LICENSE, packaging\windows\spotifast-installer.txt $payload
+          Copy-Item "target\$env:TARGET\release\lantern-music.exe", README.md, LICENSE, packaging\windows\lantern-music-installer.txt $payload
           $packages = "$env:RUNNER_TEMP\windows-packages"
           native-packages build --version $version --target windows-amd64 --defer-recipes --output $packages
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $msi = Get-ChildItem "$packages\packages\windows-amd64\msi\*.msi" | Select-Object -First 1
           if (-not $msi) { throw "native-packages produced no MSI" }
-          Copy-Item $msi.FullName "dist\spotifast-v$version-$env:TARGET.msi"
+          Copy-Item $msi.FullName "dist\lantern-music-v$version-$env:TARGET.msi"
           Remove-Item -Recurse -Force $payload
 
       # Lantern compares these with its catalog entry: the product name,
@@ -101,7 +99,7 @@ jobs:
       - name: Check the installer's identity
         shell: pwsh
         run: |
-          $path = (Resolve-Path "dist\spotifast-v${{ steps.version.outputs.version }}-$env:TARGET.msi").Path
+          $path = (Resolve-Path "dist\lantern-music-v${{ steps.version.outputs.version }}-$env:TARGET.msi").Path
           $installer = New-Object -ComObject WindowsInstaller.Installer
           $database = $installer.GetType().InvokeMember("OpenDatabase", "InvokeMethod", $null, $installer, @($path, 0))
           function Get-Property($name) {
@@ -117,27 +115,27 @@ jobs:
             UpgradeCode = Get-Property UpgradeCode
           }
           $found | Format-Table | Out-String | Write-Host
-          if ($found.ProductName -ne "Spotifast") { throw "ProductName is $($found.ProductName)" }
-          if ($found.Manufacturer -ne "Carmine Paolino") { throw "Manufacturer is $($found.Manufacturer)" }
+          if ($found.ProductName -ne "Lantern Music") { throw "ProductName is $($found.ProductName)" }
+          if ($found.Manufacturer -ne "Bluetwinklez") { throw "Manufacturer is $($found.Manufacturer)" }
           if ($found.ProductVersion -ne "${{ steps.version.outputs.version }}") { throw "ProductVersion is $($found.ProductVersion)" }
-          if ($found.UpgradeCode.Trim('{', '}') -ne "3DFFED43-88FE-4A31-9461-50BE03094316") { throw "UpgradeCode is $($found.UpgradeCode)" }
+          if ($found.UpgradeCode.Trim('{', '}') -ne "D7E71626-9BF0-4BA8-A206-A2393611BF49") { throw "UpgradeCode is $($found.UpgradeCode)" }
 
       - name: Checksums and update signature
         shell: pwsh
         env:
-          SPOTIFAST_UPDATE_SIGNING_KEY: ${{ secrets.SPOTIFAST_UPDATE_SIGNING_KEY }}
+          LANTERN_MUSIC_UPDATE_SIGNING_KEY: ${{ secrets.LANTERN_MUSIC_UPDATE_SIGNING_KEY }}
         run: |
           python -m pip install --disable-pip-version-check --quiet cryptography
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $sign = if ($env:SPOTIFAST_UPDATE_SIGNING_KEY) { @() } else { @("--no-sign") }
-          python packaging/fork-release.py dist "${{ steps.version.outputs.version }}" @sign
+          $sign = if ($env:LANTERN_MUSIC_UPDATE_SIGNING_KEY) { @() } else { @("--no-sign") }
+          python packaging/windows-release.py dist "${{ steps.version.outputs.version }}" @sign
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-ChildItem dist | Format-Table Name, Length | Out-String | Write-Host
           Get-Content dist\SHA256SUMS.txt
 
       - uses: actions/upload-artifact@v7
         with:
-          name: spotifast-windows-x64
+          name: lantern-music-windows-x64
           path: dist/*
           if-no-files-found: error
 
@@ -148,14 +146,14 @@ jobs:
           notes="packaging/release-notes/${GITHUB_REF_NAME}.md"
           if [ ! -f "$notes" ]; then
             notes="$RUNNER_TEMP/notes.md"
-            echo "Spotifast ${GITHUB_REF_NAME} for Windows x64, built from Bluetwinklez/spotifast." > "$notes"
+            echo "Lantern Music ${GITHUB_REF_NAME} for Windows x64, built from Bluetwinklez/lantern-music." > "$notes"
           fi
           echo "NOTES=$notes" >> "$GITHUB_ENV"
       - uses: softprops/action-gh-release@v3
         if: github.ref_type == 'tag'
         with:
           files: dist/*
-          name: Spotifast ${{ github.ref_name }}
+          name: Lantern Music ${{ github.ref_name }}
           body_path: ${{ env.NOTES }}
           generate_release_notes: false
           prerelease: ${{ contains(github.ref_name, '-') }}

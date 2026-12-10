@@ -1,14 +1,14 @@
-# Russian translation of the Spotifast navigation pilot.
-# Distributed under the same MIT license as Spotifast.
+# Russian translation of the Lantern Music navigation pilot.
+# Distributed under the same MIT license as Lantern Music.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Spotifast\n"
-"Report-Msgid-Bugs-To: https://github.com/crmne/spotifast/issues/new?"
+"Project-Id-Version: Lantern Music\n"
+"Report-Msgid-Bugs-To: https://github.com/Bluetwinklez/lantern-music/issues/new?"
 "template=translation.yml\n"
 "POT-Creation-Date: 2026-11-29 16:57+0100\n"
 "PO-Revision-Date: 2026-09-23 20:00+0000\n"
-"Last-Translator: Spotifast contributors\n"
+"Last-Translator: Lantern Music contributors\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -312,8 +312,8 @@ msgid "Mute"
 msgstr "Выключить звук"
 
 #: src/ui/player_bar.rs:1034
-msgid "This device's volume can't be changed from Spotifast"
-msgstr "Громкость этого устройства нельзя изменить из Spotifast"
+msgid "This device's volume can't be changed from Lantern Music"
+msgstr "Громкость этого устройства нельзя изменить из Lantern Music"
 
 #: src/ui/player_bar.rs:1054 src/ui/devices.rs:401
 msgid "Connect to a device"
@@ -418,8 +418,8 @@ msgstr "Нет подключения к сети"
 #: src/ui/collection.rs:2272 src/ui/collection.rs:2531 src/ui/home.rs:34
 #: src/ui/library.rs:262 src/ui/show.rs:69 src/ui/show.rs:115
 #: src/ui/show.rs:145
-msgid "Spotifast will reconnect automatically when your connection returns."
-msgstr "Spotifast автоматически подключится, когда соединение восстановится."
+msgid "Lantern Music will reconnect automatically when your connection returns."
+msgstr "Lantern Music автоматически подключится, когда соединение восстановится."
 
 #. Translators: Keep {error} unchanged. It is the original failure detail.
 #: src/ui/lyrics.rs:215 src/ui/lyrics.rs:509 src/ui/lyrics.rs:912
@@ -742,8 +742,8 @@ msgid "Restoring proxy settings"
 msgstr "Восстановление настроек прокси"
 
 #: src/app.rs:1827
-msgid "Couldn't change how Spotifast starts with your computer."
-msgstr "Не удалось изменить запуск Spotifast вместе с компьютером."
+msgid "Couldn't change how Lantern Music starts with your computer."
+msgstr "Не удалось изменить запуск Lantern Music вместе с компьютером."
 
 #: src/app.rs:2125 src/ui/soloist.rs:884
 msgid "Starting Soloist…"
@@ -768,7 +768,7 @@ msgstr "Подключение к Spotify…"
 msgid "Cleared {size} of audio"
 msgstr "Удалено {size} аудиоданных"
 
-#. Translators: Files in the audio cache that Spotifast did not put there, such as .DS_Store. They were not deleted.
+#. Translators: Files in the audio cache that Lantern Music did not put there, such as .DS_Store. They were not deleted.
 #: src/app.rs:2996
 #, rust-format
 msgid "{count} unrecognized file was left in place."
@@ -811,12 +811,12 @@ msgstr ""
 #. Translators: {version} is a version number such as 1.4.0.
 #: src/app.rs:3322
 #, rust-format
-msgid "Spotifast {version} is available"
-msgstr "Доступен Spotifast {version}"
+msgid "Lantern Music {version} is available"
+msgstr "Доступен Lantern Music {version}"
 
 #: src/app.rs:3333
-msgid "Spotifast is up to date"
-msgstr "Установлена последняя версия Spotifast"
+msgid "Lantern Music is up to date"
+msgstr "Установлена последняя версия Lantern Music"
 
 #. Translators: {error} is an error message.
 #: src/app.rs:3341
@@ -834,19 +834,19 @@ msgstr ""
 
 #: src/app.rs:3416
 msgid ""
-"Spotify's new Soloist build kept crashing on this computer, so Spotifast "
+"Spotify's new Soloist build kept crashing on this computer, so Lantern Music "
 "went back to the previous one."
 msgstr ""
 "Новая сборка Soloist от Spotify постоянно аварийно завершалась на этом "
-"компьютере, поэтому Spotifast вернулся к предыдущей."
+"компьютере, поэтому Lantern Music вернулся к предыдущей."
 
 #: src/app.rs:3468
-msgid "Soloist will use this key until Spotifast quits, but can't save it: no Secret portal backend answered. Enable one, such as GNOME Keyring or KWallet, to keep the key."
-msgstr "Soloist будет использовать этот ключ до закрытия Spotifast, но не может его сохранить: ни один бэкенд портала Secret не ответил. Включите какой-нибудь, например GNOME Keyring или KWallet, чтобы сохранить ключ."
+msgid "Soloist will use this key until Lantern Music quits, but can't save it: no Secret portal backend answered. Enable one, such as GNOME Keyring or KWallet, to keep the key."
+msgstr "Soloist будет использовать этот ключ до закрытия Lantern Music, но не может его сохранить: ни один бэкенд портала Secret не ответил. Включите какой-нибудь, например GNOME Keyring или KWallet, чтобы сохранить ключ."
 
 #: src/app.rs:3470
-msgid "Soloist will use this key until Spotifast quits, but can't save it: the system credential store is unavailable. Unlock or enable it to keep the key."
-msgstr "Soloist будет использовать этот ключ до закрытия Spotifast, но не может его сохранить: системное хранилище учётных данных недоступно. Разблокируйте или включите его, чтобы сохранить ключ."
+msgid "Soloist will use this key until Lantern Music quits, but can't save it: the system credential store is unavailable. Unlock or enable it to keep the key."
+msgstr "Soloist будет использовать этот ключ до закрытия Lantern Music, но не может его сохранить: системное хранилище учётных данных недоступно. Разблокируйте или включите его, чтобы сохранить ключ."
 
 #: src/app.rs:3670
 #, rust-format
@@ -1091,8 +1091,8 @@ msgid "This song's album is not on Spotify"
 msgstr "Альбома этого трека нет в Spotify"
 
 #: src/app.rs:10368
-msgid "Spotifast cannot open this kind of Spotify link"
-msgstr "Spotifast не умеет открывать такие ссылки Spotify"
+msgid "Lantern Music cannot open this kind of Spotify link"
+msgstr "Lantern Music не умеет открывать такие ссылки Spotify"
 
 #: src/app.rs:10616
 msgid "Nothing is playing. Pick something first"
@@ -1396,30 +1396,30 @@ msgstr "Регистрация в Spotify"
 
 #: src/ui/settings.rs:541
 msgid ""
-"You're still on the shared sign-in Spotifast used before, which Spotify can "
-"stop accepting at any time. Register Spotifast to keep listening."
+"You're still on the shared sign-in Lantern Music used before, which Spotify can "
+"stop accepting at any time. Register Lantern Music to keep listening."
 msgstr ""
-"Ты всё ещё используешь общий вход, который Spotifast использовал раньше, а "
+"Ты всё ещё используешь общий вход, который Lantern Music использовал раньше, а "
 "Spotify может в любой момент перестать его принимать. Зарегистрируй "
-"Spotifast, чтобы продолжать слушать."
+"Lantern Music, чтобы продолжать слушать."
 
 #: src/ui/settings.rs:546
-msgid "Spotifast connects with the Client ID you registered with Spotify."
+msgid "Lantern Music connects with the Client ID you registered with Spotify."
 msgstr ""
-"Spotifast подключается с Client ID, который ты зарегистрировал в Spotify."
+"Lantern Music подключается с Client ID, который ты зарегистрировал в Spotify."
 
 #: src/ui/settings.rs:551 src/ui/dialogs.rs:50 src/ui/login.rs:456
 #: src/ui/mod.rs:417
-msgid "Register Spotifast"
-msgstr "Зарегистрировать Spotifast"
+msgid "Register Lantern Music"
+msgstr "Зарегистрировать Lantern Music"
 
 #: src/ui/settings.rs:554
 msgid "It takes about two minutes in Spotify's developer dashboard."
 msgstr "Это займёт около двух минут в панели разработчика Spotify."
 
 #: src/ui/settings.rs:559
-msgid "Spotifast registered"
-msgstr "Spotifast зарегистрирован"
+msgid "Lantern Music registered"
+msgstr "Lantern Music зарегистрирован"
 
 #: src/ui/settings.rs:563
 msgid ""
@@ -1429,8 +1429,8 @@ msgstr ""
 "используют общий вход."
 
 #: src/ui/settings.rs:568
-msgid "Spotifast uses your Client ID for Spotify's Web API."
-msgstr "Spotifast использует твой Client ID для Web API Spotify."
+msgid "Lantern Music uses your Client ID for Spotify's Web API."
+msgstr "Lantern Music использует твой Client ID для Web API Spotify."
 
 #: src/ui/settings.rs:574
 msgid "Authorize your Client ID"
@@ -1584,16 +1584,16 @@ msgstr "Треки воспроизводятся без тишины между
 
 #: src/ui/settings.rs:800
 msgid ""
-"Spotifast hides to the system tray. Quit from the tray menu or with Ctrl+Q."
+"Lantern Music hides to the system tray. Quit from the tray menu or with Ctrl+Q."
 msgstr ""
-"Spotifast сворачивается в системный трей. Выйти можно через меню трея или по "
+"Lantern Music сворачивается в системный трей. Выйти можно через меню трея или по "
 "Ctrl+Q."
 
 #: src/ui/settings.rs:805
 msgid ""
-"Spotifast hides to the menu bar. Quit from its menu-bar icon or with Cmd+Q."
+"Lantern Music hides to the menu bar. Quit from its menu-bar icon or with Cmd+Q."
 msgstr ""
-"Spotifast сворачивается в строку меню. Выйти можно через значок в строке "
+"Lantern Music сворачивается в строку меню. Выйти можно через значок в строке "
 "меню или по Cmd+Q."
 
 #: src/ui/settings.rs:811
@@ -1632,10 +1632,10 @@ msgstr "Локальные файлы"
 
 #: src/ui/settings.rs:837
 msgid ""
-"When off, Spotifast lives in the menu bar and leaves Cmd+Tab. Open it from "
+"When off, Lantern Music lives in the menu bar and leaves Cmd+Tab. Open it from "
 "its menu-bar icon."
 msgstr ""
-"Если выключено, Spotifast остаётся только в строке меню и не появляется в "
+"Если выключено, Lantern Music остаётся только в строке меню и не появляется в "
 "Cmd+Tab. Открывайте его через значок в строке меню."
 
 #: src/ui/settings.rs:843
@@ -1807,9 +1807,9 @@ msgstr ""
 
 #: src/ui/settings.rs:1298
 msgid ""
-"Draw Spotifast's own title bar and window buttons instead of the desktop's."
+"Draw Lantern Music's own title bar and window buttons instead of the desktop's."
 msgstr ""
-"Рисовать собственную строку заголовка и кнопки окна Spotifast вместо "
+"Рисовать собственную строку заголовка и кнопки окна Lantern Music вместо "
 "элементов окружения рабочего стола."
 
 #: src/ui/settings.rs:1306
@@ -2026,39 +2026,39 @@ msgstr "Пресеты"
 #: src/ui/settings.rs:2076
 #, rust-format
 msgid ""
-"None yet in {folder}. Add .milk files here. Spotifast downloads presets when "
+"None yet in {folder}. Add .milk files here. Lantern Music downloads presets when "
 "MilkDrop first opens with an empty folder."
 msgstr ""
-"В {folder} пока пусто. Добавь сюда файлы .milk. Spotifast загрузит пресеты, "
+"В {folder} пока пусто. Добавь сюда файлы .milk. Lantern Music загрузит пресеты, "
 "когда MilkDrop впервые откроется с пустой папкой."
 
 #. Translators: {folder} is the path of the MilkDrop presets folder.
 #: src/ui/settings.rs:2082
 #, rust-format
 msgid ""
-"One preset in {folder}. Add .milk files here. Spotifast downloads presets "
+"One preset in {folder}. Add .milk files here. Lantern Music downloads presets "
 "when MilkDrop first opens with an empty folder."
 msgstr ""
-"В {folder} один пресет. Добавь сюда файлы .milk. Spotifast загрузит пресеты, "
+"В {folder} один пресет. Добавь сюда файлы .milk. Lantern Music загрузит пресеты, "
 "когда MilkDrop впервые откроется с пустой папкой."
 
 #. Translators: {count} is the number of presets, {folder} the path of the MilkDrop presets folder.
 #: src/ui/settings.rs:2088
 #, rust-format
 msgid ""
-"{count} preset in {folder}. Add .milk files here. Spotifast downloads "
+"{count} preset in {folder}. Add .milk files here. Lantern Music downloads "
 "presets when MilkDrop first opens with an empty folder."
 msgid_plural ""
-"{count} presets in {folder}. Add .milk files here. Spotifast downloads "
+"{count} presets in {folder}. Add .milk files here. Lantern Music downloads "
 "presets when MilkDrop first opens with an empty folder."
 msgstr[0] ""
-"В {folder} {count} пресет. Добавь сюда файлы .milk. Spotifast загрузит "
+"В {folder} {count} пресет. Добавь сюда файлы .milk. Lantern Music загрузит "
 "пресеты, когда MilkDrop впервые откроется с пустой папкой."
 msgstr[1] ""
-"В {folder} {count} пресета. Добавь сюда файлы .milk. Spotifast загрузит "
+"В {folder} {count} пресета. Добавь сюда файлы .milk. Lantern Music загрузит "
 "пресеты, когда MilkDrop впервые откроется с пустой папкой."
 msgstr[2] ""
-"В {folder} {count} пресетов. Добавь сюда файлы .milk. Spotifast загрузит "
+"В {folder} {count} пресетов. Добавь сюда файлы .milk. Lantern Music загрузит "
 "пресеты, когда MilkDrop впервые откроется с пустой папкой."
 
 #: src/ui/settings.rs:2097
@@ -2232,10 +2232,10 @@ msgstr "Проверка на GitHub раз в день. Личные данны
 #: src/ui/settings.rs:2460
 msgid ""
 "Downloads new releases in the background and installs them the next time "
-"Spotifast starts."
+"Lantern Music starts."
 msgstr ""
 "Скачивает новые версии в фоне и устанавливает их при следующем запуске "
-"Spotifast."
+"Lantern Music."
 
 #: src/ui/settings.rs:2494 src/ui/show.rs:42
 msgid "About"
@@ -2290,8 +2290,8 @@ msgid "In the tray"
 msgstr "В трее"
 
 #: src/ui/settings.rs:2635
-msgid "Allow Spotifast in System Settings, General, Login Items."
-msgstr "Разрешите Spotifast в Системных настройках: Основные, Объекты входа."
+msgid "Allow Lantern Music in System Settings, General, Login Items."
+msgstr "Разрешите Lantern Music в Системных настройках: Основные, Объекты входа."
 
 #: src/ui/settings.rs:2641
 msgid ""
@@ -2310,12 +2310,12 @@ msgstr ""
 "закрытия окна». До тех пор открывается окно."
 
 #: src/ui/settings.rs:2652
-msgid "Open Spotifast when you log in, with its window or in the menu bar."
-msgstr "Открывать Spotifast при входе в систему: с окном или в строке меню."
+msgid "Open Lantern Music when you log in, with its window or in the menu bar."
+msgstr "Открывать Lantern Music при входе в систему: с окном или в строке меню."
 
 #: src/ui/settings.rs:2657
-msgid "Open Spotifast when you log in, with its window or in the tray."
-msgstr "Открывать Spotifast при входе в систему: с окном или в трее."
+msgid "Open Lantern Music when you log in, with its window or in the tray."
+msgstr "Открывать Lantern Music при входе в систему: с окном или в трее."
 
 #: src/ui/settings.rs:2763
 msgctxt "language"
@@ -2342,10 +2342,10 @@ msgstr "Слушайте через Spotify Soloist"
 
 #: src/ui/soloist.rs:320
 msgid ""
-"Spotify's own player, running on this computer. Spotifast sets it up and "
+"Spotify's own player, running on this computer. Lantern Music sets it up and "
 "keeps it updated."
 msgstr ""
-"Собственный проигрыватель Spotify, работающий на этом компьютере. Spotifast "
+"Собственный проигрыватель Spotify, работающий на этом компьютере. Lantern Music "
 "настраивает и обновляет его."
 
 #: src/ui/soloist.rs:326
@@ -2353,8 +2353,8 @@ msgid "Get your personal key from Spotify."
 msgstr "Получи личный ключ у Spotify."
 
 #: src/ui/soloist.rs:327
-msgid "Spotifast downloads the player."
-msgstr "Spotifast загрузит проигрыватель."
+msgid "Lantern Music downloads the player."
+msgstr "Lantern Music загрузит проигрыватель."
 
 #: src/ui/soloist.rs:328
 msgid "Choose it once in the Spotify app."
@@ -2378,10 +2378,10 @@ msgstr "Получи ключ Soloist"
 
 #: src/ui/soloist.rs:373
 msgid ""
-"Spotify gives each Premium account its own key. Spotifast keeps it in your "
+"Spotify gives each Premium account its own key. Lantern Music keeps it in your "
 "system's credential store."
 msgstr ""
-"Spotify выдаёт каждому аккаунту Premium собственный ключ. Spotifast хранит "
+"Spotify выдаёт каждому аккаунту Premium собственный ключ. Lantern Music хранит "
 "его в системном хранилище учётных данных."
 
 #: src/ui/soloist.rs:389
@@ -2539,8 +2539,8 @@ msgid "Soloist needs your key"
 msgstr "Для Soloist нужен твой ключ"
 
 #: src/ui/soloist.rs:777 src/ui/soloist.rs:891
-msgid "Spotifast can't find the key you saved."
-msgstr "Spotifast не может найти сохранённый ключ."
+msgid "Lantern Music can't find the key you saved."
+msgstr "Lantern Music не может найти сохранённый ключ."
 
 #: src/ui/soloist.rs:780 src/ui/soloist.rs:988
 msgid "Add your key"
@@ -2635,17 +2635,17 @@ msgstr "Это не похоже на ключ Soloist."
 
 #: src/soloist/mod.rs:87
 msgid ""
-"Spotifast couldn't reach your saved key. Unlock the system credential store "
+"Lantern Music couldn't reach your saved key. Unlock the system credential store "
 "and try again."
 msgstr ""
-"Spotifast не удалось получить сохранённый ключ. Разблокируй системное "
+"Lantern Music не удалось получить сохранённый ключ. Разблокируй системное "
 "хранилище учётных данных и попробуй ещё раз."
 
 #: src/soloist/mod.rs:91
 msgid ""
-"Spotifast couldn't download Soloist. Check your connection and try again."
+"Lantern Music couldn't download Soloist. Check your connection and try again."
 msgstr ""
-"Spotifast не удалось загрузить Soloist. Проверь соединение и попробуй ещё "
+"Lantern Music не удалось загрузить Soloist. Проверь соединение и попробуй ещё "
 "раз."
 
 #: src/soloist/mod.rs:95
@@ -2819,9 +2819,9 @@ msgstr ""
 
 #: src/theme.rs:231
 msgid ""
-"Custom themes could not be loaded. Run spotifast reload-themes to try again."
+"Custom themes could not be loaded. Run lantern-music reload-themes to try again."
 msgstr ""
-"Не удалось загрузить свои темы. Выполни spotifast reload-themes, чтобы "
+"Не удалось загрузить свои темы. Выполни lantern-music reload-themes, чтобы "
 "попробовать снова."
 
 #: src/ui/artist.rs:35
@@ -3041,18 +3041,18 @@ msgid "Play here"
 msgstr "Играть здесь"
 
 #: src/ui/dialogs.rs:44
-msgid "Register Spotifast with Spotify"
-msgstr "Зарегистрировать Spotifast в Spotify"
+msgid "Register Lantern Music with Spotify"
+msgstr "Зарегистрировать Lantern Music в Spotify"
 
 #: src/ui/dialogs.rs:46
 msgid ""
-"You're on the shared sign-in Spotifast used before. Spotifast no longer "
-"offers it, and Spotify can stop accepting it at any time. Register Spotifast "
+"You're on the shared sign-in Lantern Music used before. Lantern Music no longer "
+"offers it, and Spotify can stop accepting it at any time. Register Lantern Music "
 "so nothing stops your music. It takes about two minutes."
 msgstr ""
-"Ты используешь общий вход, который Spotifast использовал раньше. Spotifast "
+"Ты используешь общий вход, который Lantern Music использовал раньше. Lantern Music "
 "его больше не предлагает, а Spotify может в любой момент перестать его "
-"принимать. Зарегистрируй Spotifast, чтобы ничто не остановило музыку. Это "
+"принимать. Зарегистрируй Lantern Music, чтобы ничто не остановило музыку. Это "
 "займёт около двух минут."
 
 #: src/ui/dialogs.rs:64
@@ -3099,10 +3099,10 @@ msgstr "С этим аккаунтом здесь нельзя слушать м
 #: src/ui/dialogs.rs:213
 msgid ""
 "Playback needs Spotify Premium. Free accounts can browse and search, but "
-"cannot play music through Spotifast."
+"cannot play music through Lantern Music."
 msgstr ""
 "Для воспроизведения нужен Spotify Premium. С бесплатным аккаунтом можно "
-"просматривать и искать, но не слушать музыку в Spotifast."
+"просматривать и искать, но не слушать музыку в Lantern Music."
 
 #: src/ui/dialogs.rs:222
 msgid "OK"
@@ -3474,8 +3474,8 @@ msgstr ""
 
 #: src/ui/login.rs:156
 #, rust-format
-msgid "Spotifast {version} • not affiliated with Spotify"
-msgstr "Spotifast {version} • не связан со Spotify"
+msgid "Lantern Music {version} • not affiliated with Spotify"
+msgstr "Lantern Music {version} • не связан со Spotify"
 
 #: src/ui/login.rs:170
 msgid ""
@@ -3503,11 +3503,11 @@ msgstr ""
 
 #: src/ui/login.rs:182
 msgid ""
-"Spotify no longer accepts the shared sign-in Spotifast used before. Register "
-"Spotifast to keep listening."
+"Spotify no longer accepts the shared sign-in Lantern Music used before. Register "
+"Lantern Music to keep listening."
 msgstr ""
-"Spotify больше не принимает общий вход, который Spotifast использовал "
-"раньше. Зарегистрируй Spotifast, чтобы продолжать слушать."
+"Spotify больше не принимает общий вход, который Lantern Music использовал "
+"раньше. Зарегистрируй Lantern Music, чтобы продолжать слушать."
 
 #: src/ui/login.rs:219
 msgid "A native Spotify client."
@@ -3536,15 +3536,15 @@ msgstr "Войти через Spotify"
 
 #: src/ui/login.rs:321
 msgid ""
-"Sign in through your browser. Spotifast never sees your password. Local "
+"Sign in through your browser. Lantern Music never sees your password. Local "
 "playback needs Spotify Premium."
 msgstr ""
-"Вход выполняется в браузере. Spotifast никогда не видит твой пароль. Для "
+"Вход выполняется в браузере. Lantern Music никогда не видит твой пароль. Для "
 "локального воспроизведения нужен Spotify Premium."
 
 #: src/ui/login.rs:330
-msgid "How to register Spotifast"
-msgstr "Как зарегистрировать Spotifast"
+msgid "How to register Lantern Music"
+msgstr "Как зарегистрировать Lantern Music"
 
 #: src/ui/login.rs:354
 msgid "Proxy Settings"
@@ -3560,10 +3560,10 @@ msgstr ""
 
 #: src/ui/login.rs:464
 msgid ""
-"Spotify asks you to register Spotifast once, on an account with Premium. It "
+"Spotify asks you to register Lantern Music once, on an account with Premium. It "
 "takes about two minutes and gives you a Client ID."
 msgstr ""
-"Spotify просит один раз зарегистрировать Spotifast на аккаунте с Premium. "
+"Spotify просит один раз зарегистрировать Lantern Music на аккаунте с Premium. "
 "Это займёт около двух минут, и ты получишь Client ID."
 
 #: src/ui/login.rs:474
@@ -3595,11 +3595,11 @@ msgstr "Spotify медленно отвечает через общий вход
 
 #: src/ui/mod.rs:412
 msgid ""
-"Spotifast no longer offers the shared sign-in, and Spotify can stop "
-"accepting it at any time. Register Spotifast and you won't have to wait."
+"Lantern Music no longer offers the shared sign-in, and Spotify can stop "
+"accepting it at any time. Register Lantern Music and you won't have to wait."
 msgstr ""
-"Spotifast больше не предлагает общий вход, а Spotify может в любой момент "
-"перестать его принимать. Зарегистрируй Spotifast, и ждать не придётся."
+"Lantern Music больше не предлагает общий вход, а Spotify может в любой момент "
+"перестать его принимать. Зарегистрируй Lantern Music, и ждать не придётся."
 
 #. Translators: a button that opens a page explaining why
 #. the banner it sits in appeared.
@@ -3609,11 +3609,11 @@ msgstr "Почему?"
 
 #: src/ui/mod.rs:446
 msgid ""
-"Spotify refused the key that unlocks the audio. Spotifast can't fix that, "
+"Spotify refused the key that unlocks the audio. Lantern Music can't fix that, "
 "but it sometimes clears up on its own. You can still play on your phone or "
 "another Spotify device."
 msgstr ""
-"Spotify отказал в ключе, который открывает звук. Spotifast не может это "
+"Spotify отказал в ключе, который открывает звук. Lantern Music не может это "
 "исправить, но иногда это проходит само. Вы по-прежнему можете слушать на "
 "телефоне или другом устройстве Spotify."
 
@@ -3856,9 +3856,9 @@ msgstr "Что хочешь послушать?"
 
 #: src/ui/topbar.rs:561
 msgid ""
-"Spotifast is offline. Reconnecting automatically when connection returns."
+"Lantern Music is offline. Reconnecting automatically when connection returns."
 msgstr ""
-"Spotifast не в сети. Подключение восстановится автоматически, когда сеть "
+"Lantern Music не в сети. Подключение восстановится автоматически, когда сеть "
 "станет доступна."
 
 #: src/ui/topbar.rs:589
@@ -3892,8 +3892,8 @@ msgid "Version {version} is available."
 msgstr "Доступна версия {version}."
 
 #: src/ui/update.rs:21
-msgid "Update Spotifast"
-msgstr "Обновить Spotifast"
+msgid "Update Lantern Music"
+msgstr "Обновить Lantern Music"
 
 #: src/ui/update.rs:53
 msgid "Close update"
@@ -3908,14 +3908,14 @@ msgid "Ready to install"
 msgstr "Готово к установке"
 
 #: src/ui/update.rs:118
-msgid "Music playing on this computer will stop when Spotifast restarts."
-msgstr "Музыка на этом компьютере остановится при перезапуске Spotifast."
+msgid "Music playing on this computer will stop when Lantern Music restarts."
+msgstr "Музыка на этом компьютере остановится при перезапуске Lantern Music."
 
 #: src/ui/update.rs:131
-msgid "If you don't restart now, it installs the next time Spotifast starts."
+msgid "If you don't restart now, it installs the next time Lantern Music starts."
 msgstr ""
 "Если не перезапустить сейчас, оно установится при следующем запуске "
-"Spotifast."
+"Lantern Music."
 
 #: src/ui/update.rs:139
 msgid "Restart to update"
@@ -4291,8 +4291,8 @@ msgstr ""
 "своего окружения."
 
 #: src/window.rs:31
-msgid "Spotifast cannot open its window"
-msgstr "Spotifast не может открыть окно"
+msgid "Lantern Music cannot open its window"
+msgstr "Lantern Music не может открыть окно"
 
 #: src/window.rs:34
 msgid "Open page"
@@ -4300,24 +4300,24 @@ msgstr "Открыть страницу"
 
 #: src/window.rs:51
 msgid ""
-"On Windows on ARM, the OpenGL that Spotifast draws with comes from "
+"On Windows on ARM, the OpenGL that Lantern Music draws with comes from "
 "Microsoft's OpenCL, OpenGL & Vulkan Compatibility Pack. Open its Microsoft "
 "Store page to install or repair it?"
 msgstr ""
-"В Windows на ARM OpenGL, с помощью которого рисует Spotifast, предоставляет "
+"В Windows на ARM OpenGL, с помощью которого рисует Lantern Music, предоставляет "
 "пакет Microsoft OpenCL, OpenGL & Vulkan Compatibility Pack. Открыть его "
 "страницу в Microsoft Store, чтобы установить или восстановить его?"
 
 #. Translators: Keep {url} exactly as written. It becomes the address
-#. of the Spotifast download page.
+#. of the Lantern Music download page.
 #: src/window.rs:58
 #, rust-format
 msgid ""
-"Spotifast needs a graphics driver with OpenGL 2.0 or newer, and this PC or "
+"Lantern Music needs a graphics driver with OpenGL 2.0 or newer, and this PC or "
 "virtual machine does not provide one. Install the graphics driver, or turn "
 "on GPU acceleration for the virtual machine. Open {url} to read more?"
 msgstr ""
-"Spotifast нужен графический драйвер с OpenGL 2.0 или новее, а этот компьютер "
+"Lantern Music нужен графический драйвер с OpenGL 2.0 или новее, а этот компьютер "
 "или эта виртуальная машина его не предоставляет. Установите графический "
 "драйвер или включите GPU-ускорение для виртуальной машины. Открыть {url}, "
 "чтобы узнать больше?"
@@ -4453,8 +4453,8 @@ msgstr "Конец трека"
 msgid "Turn off sleep timer"
 msgstr "Выключить таймер сна"
 
-#~ msgid "Otherwise it installs the next time Spotifast starts."
-#~ msgstr "Иначе оно установится при следующем запуске Spotifast."
+#~ msgid "Otherwise it installs the next time Lantern Music starts."
+#~ msgstr "Иначе оно установится при следующем запуске Lantern Music."
 
 #~ msgid "Downloads in the background. You choose when to restart."
 #~ msgstr "Загружается в фоне. Когда перезапустить, решаешь ты."
@@ -4484,8 +4484,8 @@ msgstr "Выключить таймер сна"
 #~ msgstr ""
 #~ "Официальный плеер Spotify для прослушивания музыки вне приложения Spotify."
 
-#~ msgid "Requires Spotify Premium. Spotifast handles downloads and updates."
-#~ msgstr "Нужен Spotify Premium. Spotifast выполняет загрузку и обновления."
+#~ msgid "Requires Spotify Premium. Lantern Music handles downloads and updates."
+#~ msgstr "Нужен Spotify Premium. Lantern Music выполняет загрузку и обновления."
 
 #~ msgid ""
 #~ "Open Spotify with the same account and network.\n"
@@ -4555,17 +4555,17 @@ msgstr "Выключить таймер сна"
 #~ msgstr "Личное приложение Spotify"
 
 #~ msgid ""
-#~ "You're still signed in through the shared app Spotifast used before, "
+#~ "You're still signed in through the shared app Lantern Music used before, "
 #~ "which Spotify can stop accepting at any time. Set up your own app to keep "
 #~ "listening."
 #~ msgstr ""
-#~ "Вход всё ещё выполнен через общее приложение, которое Spotifast "
+#~ "Вход всё ещё выполнен через общее приложение, которое Lantern Music "
 #~ "использовал раньше, а Spotify может в любой момент перестать его "
 #~ "принимать. Настрой своё приложение, чтобы продолжать слушать."
 
-#~ msgid "Spotifast signs in through your own free Spotify app."
+#~ msgid "Lantern Music signs in through your own free Spotify app."
 #~ msgstr ""
-#~ "Spotifast входит через твоё собственное бесплатное приложение Spotify."
+#~ "Lantern Music входит через твоё собственное бесплатное приложение Spotify."
 
 #~ msgid "Create an app"
 #~ msgstr "Создать приложение"
@@ -4580,8 +4580,8 @@ msgstr "Выключить таймер сна"
 #~ msgstr ""
 #~ "Поддерживаемые запросы идут через твоё приложение, остальные через общее."
 
-#~ msgid "Spotifast uses your app for Spotify's Web API."
-#~ msgstr "Spotifast использует твоё приложение для Web API Spotify."
+#~ msgid "Lantern Music uses your app for Spotify's Web API."
+#~ msgstr "Lantern Music использует твоё приложение для Web API Spotify."
 
 #~ msgid "Authorize your personal app"
 #~ msgstr "Авторизуй личное приложение"
@@ -4590,13 +4590,13 @@ msgstr "Выключить таймер сна"
 #~ msgstr "Переход на своё приложение Spotify"
 
 #~ msgid ""
-#~ "You're signed in through the shared app Spotifast used before. Spotifast "
+#~ "You're signed in through the shared app Lantern Music used before. Lantern Music "
 #~ "no longer offers it, and Spotify can stop accepting it at any time. Set "
 #~ "up your own free Spotify app so nothing stops your music. It takes a few "
 #~ "minutes."
 #~ msgstr ""
-#~ "Вход выполнен через общее приложение, которое Spotifast использовал "
-#~ "раньше. Spotifast его больше не предлагает, а Spotify может в любой "
+#~ "Вход выполнен через общее приложение, которое Lantern Music использовал "
+#~ "раньше. Lantern Music его больше не предлагает, а Spotify может в любой "
 #~ "момент перестать его принимать. Настрой своё бесплатное приложение "
 #~ "Spotify, чтобы ничто не остановило музыку. Это займёт несколько минут."
 
@@ -4625,10 +4625,10 @@ msgstr "Выключить таймер сна"
 #~ "аккаунт Spotify, который его создал. Этому аккаунту нужен Premium."
 
 #~ msgid ""
-#~ "Spotify no longer accepts the shared sign-in Spotifast used before. Set "
+#~ "Spotify no longer accepts the shared sign-in Lantern Music used before. Set "
 #~ "up your own Spotify app to keep listening."
 #~ msgstr ""
-#~ "Spotify больше не принимает общий вход, который Spotifast использовал "
+#~ "Spotify больше не принимает общий вход, который Lantern Music использовал "
 #~ "раньше. Настрой своё приложение Spotify, чтобы продолжать слушать."
 
 #~ msgid "How to set up your Spotify app"
@@ -4643,10 +4643,10 @@ msgstr "Выключить таймер сна"
 #~ msgstr "Настрой своё приложение Spotify"
 
 #~ msgid ""
-#~ "Spotifast signs in through your own free Spotify app. Spotify requires "
+#~ "Lantern Music signs in through your own free Spotify app. Spotify requires "
 #~ "its owner to have Premium."
 #~ msgstr ""
-#~ "Spotifast входит через твоё собственное бесплатное приложение Spotify. "
+#~ "Lantern Music входит через твоё собственное бесплатное приложение Spotify. "
 #~ "Spotify требует, чтобы у его владельца был Premium."
 
 #~ msgid "Click Create app. Any name will do."
@@ -4659,11 +4659,11 @@ msgstr "Выключить таймер сна"
 #~ msgstr "Spotify медленно отвечает общему приложению."
 
 #~ msgid ""
-#~ "Spotifast no longer offers the shared app, and Spotify can stop accepting "
+#~ "Lantern Music no longer offers the shared app, and Spotify can stop accepting "
 #~ "it at any time. Set up your own free Spotify app and you won't have to "
 #~ "wait."
 #~ msgstr ""
-#~ "Spotifast больше не предлагает общее приложение, а Spotify может в любой "
+#~ "Lantern Music больше не предлагает общее приложение, а Spotify может в любой "
 #~ "момент перестать его принимать. Настрой своё бесплатное приложение "
 #~ "Spotify, и ждать не придётся."
 
@@ -4704,10 +4704,10 @@ msgstr "Выключить таймер сна"
 
 #~ msgid ""
 #~ "You'll need Spotify Premium, your personal Soloist key and one pairing in "
-#~ "Spotify. Spotifast handles the download and updates."
+#~ "Spotify. Lantern Music handles the download and updates."
 #~ msgstr ""
 #~ "Вам понадобятся Spotify Premium, личный ключ Soloist и однократное "
-#~ "сопряжение в Spotify. Spotifast выполнит загрузку и обновления."
+#~ "сопряжение в Spotify. Lantern Music выполнит загрузку и обновления."
 
 #~ msgid ""
 #~ "For local files and full queue editing, use the built-in player. You can "
@@ -4724,10 +4724,10 @@ msgstr "Выключить таймер сна"
 #~ "Client ID вашего приложения Web API."
 
 #~ msgid ""
-#~ "Soloist makes its own Spotify connections. Spotifast's proxy settings do "
+#~ "Soloist makes its own Spotify connections. Lantern Music's proxy settings do "
 #~ "not route its audio traffic."
 #~ msgstr ""
-#~ "Soloist самостоятельно подключается к Spotify. Настройки прокси Spotifast "
+#~ "Soloist самостоятельно подключается к Spotify. Настройки прокси Lantern Music "
 #~ "не распространяются на его аудиотрафик."
 
 #~ msgid ""
@@ -4747,17 +4747,17 @@ msgstr "Выключить таймер сна"
 #~ "списке устройств выберите:"
 
 #~ msgid ""
-#~ "Spotifast will notice when pairing finishes. Future starts reconnect "
+#~ "Lantern Music will notice when pairing finishes. Future starts reconnect "
 #~ "automatically."
 #~ msgstr ""
-#~ "Spotifast обнаружит завершение сопряжения. При следующих запусках "
+#~ "Lantern Music обнаружит завершение сопряжения. При следующих запусках "
 #~ "подключение будет автоматическим."
 
 #~ msgid ""
 #~ "If this takes a while, make sure Spotify is signed in to the same account "
-#~ "as Spotifast, then select this device there."
+#~ "as Lantern Music, then select this device there."
 #~ msgstr ""
-#~ "Если это занимает много времени, убедитесь, что Spotify и Spotifast "
+#~ "Если это занимает много времени, убедитесь, что Spotify и Lantern Music "
 #~ "используют одну учётную запись, и выберите это устройство в Spotify."
 
 #~ msgid ""
@@ -4781,10 +4781,10 @@ msgstr "Выключить таймер сна"
 #~ msgstr "Подробности"
 
 #~ msgid ""
-#~ "Spotifast checks daily for a replacement during the last 30 days of each "
+#~ "Lantern Music checks daily for a replacement during the last 30 days of each "
 #~ "build. Updates wait until Soloist is inactive."
 #~ msgstr ""
-#~ "В последние 30 дней действия каждой версии Spotifast ежедневно ищет "
+#~ "В последние 30 дней действия каждой версии Lantern Music ежедневно ищет "
 #~ "замену. Обновления ждут, пока Soloist станет неактивным."
 
 #~ msgid ""
@@ -4818,12 +4818,12 @@ msgstr "Выключить таймер сна"
 #~ "Spotify."
 
 #~ msgid ""
-#~ "Soloist plays through your system audio output. Spotifast's EQ, "
+#~ "Soloist plays through your system audio output. Lantern Music's EQ, "
 #~ "visualizers, local files, and full queue editing are available with the "
 #~ "built-in player."
 #~ msgstr ""
 #~ "Soloist использует системный аудиовыход. Эквалайзер, визуализации, "
-#~ "локальные файлы и полное редактирование очереди Spotifast доступны во "
+#~ "локальные файлы и полное редактирование очереди Lantern Music доступны во "
 #~ "встроенном проигрывателе."
 
 #~ msgid "Soloist is ready"
@@ -4831,10 +4831,10 @@ msgstr "Выключить таймер сна"
 
 #~ msgid ""
 #~ "A fresh build is downloaded. It will be applied when Soloist is inactive "
-#~ "or Spotifast restarts."
+#~ "or Lantern Music restarts."
 #~ msgstr ""
 #~ "Новая версия скачана. Она будет применена, когда Soloist станет "
-#~ "неактивным или Spotifast перезапустится."
+#~ "неактивным или Lantern Music перезапустится."
 
 #~ msgid "Soloist setup, privacy and limitations"
 #~ msgstr "Настройка, конфиденциальность и ограничения Soloist"
@@ -4856,11 +4856,11 @@ msgstr "Выключить таймер сна"
 #~ msgstr "Через общее приложение Spotify может работать медленно"
 
 #~ msgid ""
-#~ "Everyone using Spotifast shares one app, and Spotify slows it down when "
+#~ "Everyone using Lantern Music shares one app, and Spotify slows it down when "
 #~ "it's busy. Set up your own personal Spotify app and you won't have to "
 #~ "wait. It's free and takes a few minutes."
 #~ msgstr ""
-#~ "Все пользователи Spotifast используют одно общее приложение, и Spotify "
+#~ "Все пользователи Lantern Music используют одно общее приложение, и Spotify "
 #~ "замедляет его, когда нагрузка высокая. Настройте собственное личное "
 #~ "приложение Spotify, и ждать не придётся. Это бесплатно и займёт несколько "
 #~ "минут."
@@ -4876,9 +4876,9 @@ msgstr "Выключить таймер сна"
 #~ "бесплатно и займёт несколько минут."
 
 #~ msgid ""
-#~ "Spotifast hides to the system tray. Quit from the tray menu or with Cmd+Q."
+#~ "Lantern Music hides to the system tray. Quit from the tray menu or with Cmd+Q."
 #~ msgstr ""
-#~ "Spotifast сворачивается в системный трей. Выйти можно через меню трея или "
+#~ "Lantern Music сворачивается в системный трей. Выйти можно через меню трея или "
 #~ "по Cmd+Q."
 
 #~ msgid "Your most-played tracks from the last four weeks."
@@ -4888,11 +4888,11 @@ msgstr "Выключить таймер сна"
 #~ msgstr "Меньше ждать Spotify"
 
 #~ msgid ""
-#~ "Spotifast's default connection shares Spotify's request limit with other "
+#~ "Lantern Music's default connection shares Spotify's request limit with other "
 #~ "listeners. When it gets busy, loading music and using playback controls "
 #~ "can take longer."
 #~ msgstr ""
-#~ "Стандартное подключение Spotifast делит лимит запросов Spotify с другими "
+#~ "Стандартное подключение Lantern Music делит лимит запросов Spotify с другими "
 #~ "слушателями. При высокой нагрузке музыка загружается, а кнопки управления "
 #~ "срабатывают медленнее."
 

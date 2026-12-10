@@ -1,28 +1,28 @@
 #!/bin/sh
-# Install Spotifast from Plenty's signed package repository.
+# Install Lantern Music from Plenty's signed package repository.
 #
-#   curl -fsSL https://spotifast.rocks/install | sh
-#   curl -fsSL https://spotifast.rocks/install | sh -s -- --dry-run   # print the commands, run none
+#   curl -fsSL https://raw.githubusercontent.com/Bluetwinklez/lantern-music/main/docs/install | sh
+#   curl -fsSL https://raw.githubusercontent.com/Bluetwinklez/lantern-music/main/docs/install | sh -s -- --dry-run   # print the commands, run none
 #
 # Linux: adds the "plenty" repository at pkgs.plenty.is to apt (Debian,
 # Ubuntu and their derivatives), dnf (Fedora, RHEL and its rebuilds),
 # zypper (openSUSE) or pacman (Arch, Manjaro, Omarchy), checks its signing
-# key, and installs the spotifast package. Updates then come with the
+# key, and installs the lantern-music package. Updates then come with the
 # system's. Other distributions are pointed at the download page.
 #
-# macOS: brew install --cask crmne/tap/spotifast where Homebrew is, else
+# macOS: brew install --cask crmne/tap/lantern-music where Homebrew is, else
 # the address of the disk image.
 #
 # Everything runs from main, called on the last line, so a download cut
 # short runs nothing, and a step that fails stops the installer.
 set -eu
 
-PKGS_URL="${SPOTIFAST_PKGS_URL:-https://pkgs.plenty.is}"
+PKGS_URL="${LANTERN_MUSIC_PKGS_URL:-https://pkgs.plenty.is}"
 REPO_NAME=plenty
 KEY_FINGERPRINT=B0B95BF2B3E883399AD408210F7B5D50F63E25E8
-PACKAGE=spotifast
-DOWNLOADS=https://spotifast.rocks/download/
-ISSUES=https://github.com/crmne/spotifast/issues
+PACKAGE=lantern-music
+DOWNLOADS=https://github.com/Bluetwinklez/lantern-music/blob/main/docs/_guide/download.md
+ISSUES=https://github.com/Bluetwinklez/lantern-music/issues
 
 DRY_RUN=""
 SUDO=""
@@ -35,7 +35,7 @@ say() { printf '%s\n' "$*"; }
 ok() { say "$(paint 32 ✓) $*"; }
 show() { say "$(paint 2 "+ $*")"; }
 die() {
-  say "$(paint 31 "spotifast install: $1")" >&2
+  say "$(paint 31 "lantern-music install: $1")" >&2
   shift
   for line in "$@"; do say "$line" >&2; done
   exit 1
@@ -74,7 +74,7 @@ check_key() {
   fprs=$(gpg --homedir "$WORK/gnupg" --batch --show-keys --with-colons "$1" 2>/dev/null |
     sed -n '/^pub:/{n;s/^fpr:\{9\}\([0-9A-F]*\):.*/\1/p;}')
   [ "$fprs" = "$KEY_FINGERPRINT" ] ||
-    die "the signing key at $2 isn't the one Spotifast expects." \
+    die "the signing key at $2 isn't the one Lantern Music expects." \
       "Expected $KEY_FINGERPRINT, got ${fprs:-no key}. Nothing was trusted or installed." \
       "Report it at $ISSUES."
 }
@@ -118,7 +118,7 @@ package_manager() {
 }
 
 other_linux() {
-  die "there's no Spotifast package for ${PRETTY_NAME:-${ID:-this Linux}} in the repository, so nothing was installed." \
+  die "there's no Lantern Music package for ${PRETTY_NAME:-${ID:-this Linux}} in the repository, so nothing was installed." \
     "Packages are for Debian, Ubuntu, Fedora, openSUSE and Arch Linux, and the distributions built on them." \
     "The Flatpak, the AppImage and the archive work everywhere: $DOWNLOADS"
 }
@@ -204,7 +204,7 @@ install_pacman() {
   fi
 }
 
-# Spotifast's Linux build needs glibc 2.39 or newer (Debian 13, Ubuntu
+# Lantern Music's Linux build needs glibc 2.39 or newer (Debian 13, Ubuntu
 # 24.04, Fedora 40, openSUSE Tumbleweed and Arch have it); the packages
 # say so too, but this gives a clear message first.
 check_glibc() {
@@ -214,7 +214,7 @@ check_glibc() {
   minor=${have#*.}
   minor=${minor%%.*}
   if [ "$major" -lt 2 ] || { [ "$major" -eq 2 ] && [ "$minor" -lt 39 ]; }; then
-    die "Spotifast needs glibc 2.39 or newer, and ${PRETTY_NAME:-this system} has $have, so nothing was installed." \
+    die "Lantern Music needs glibc 2.39 or newer, and ${PRETTY_NAME:-this system} has $have, so nothing was installed." \
       "Newer releases, such as Debian 13 or Ubuntu 24.04, have it. The Flatpak brings its own: $DOWNLOADS"
   fi
 }
@@ -231,22 +231,22 @@ install_linux() {
   [ "$PM" = apt ] && tool=apt-get
   command -v "$tool" >/dev/null 2>&1 || other_linux
   need_root
-  say "Installing Spotifast on ${PRETTY_NAME:-$ID}, with $PM"
+  say "Installing Lantern Music on ${PRETTY_NAME:-$ID}, with $PM"
   case "$PM" in
     apt) install_apt ;;
     dnf) install_dnf ;;
     pacman) install_pacman ;;
     zypper) install_zypper ;;
   esac
-  [ -n "$DRY_RUN" ] || ok "Spotifast installed. It's in your app launcher, and updates with the rest of your system."
+  [ -n "$DRY_RUN" ] || ok "Lantern Music installed. It's in your app launcher, and updates with the rest of your system."
 }
 
 install_macos() {
   if command -v brew >/dev/null 2>&1; then
-    run brew install --cask crmne/tap/spotifast
-    [ -n "$DRY_RUN" ] || ok "Spotifast installed in Applications. Homebrew updates it."
+    run brew install --cask crmne/tap/lantern-music
+    [ -n "$DRY_RUN" ] || ok "Lantern Music installed in Applications. Homebrew updates it."
   else
-    say "Download Spotifast for Mac, one disk image for Apple Silicon and Intel: $DOWNLOADS#macos"
+    say "Download Lantern Music for Mac, one disk image for Apple Silicon and Intel: $DOWNLOADS#macos"
   fi
 }
 

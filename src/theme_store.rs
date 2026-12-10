@@ -1,5 +1,5 @@
 //! The theme store: Spicetify themes' colour schemes, browsed and installed
-//! from inside Spotifast.
+//! from inside Lantern Music.
 //!
 //! The themes come from where Spicetify's Marketplace finds them: the
 //! official `spicetify/spicetify-themes` collection, and GitHub repositories
@@ -7,7 +7,7 @@
 //! less the repositories on the Marketplace's blacklist. Each manifest names
 //! a theme's `color.ini`; that file is the only one fetched. A theme's CSS
 //! and JavaScript (`usercss`, `include`) are never downloaded, since they
-//! cannot apply to Spotifast and would be code from strangers.
+//! cannot apply to Lantern Music and would be code from strangers.
 //!
 //! Everything read from the network is bounded and checked:
 //! - only HTTPS, from `raw.githubusercontent.com` under the theme's own
@@ -417,7 +417,7 @@ pub async fn fetch_schemes(
     let text = get_text(client, url.as_str(), spicetify::MAX_INI_BYTES as usize).await?;
     let schemes = spicetify::parse_color_ini(&text);
     if schemes.is_empty() {
-        return Err("the theme has no colour schemes Spotifast can use".into());
+        return Err("the theme has no colour schemes Lantern Music can use".into());
     }
     Ok(schemes)
 }

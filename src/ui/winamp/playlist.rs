@@ -871,8 +871,10 @@ mod tests {
         use crate::settings::Settings;
         use egui::accesskit::{Action as Access, ActionRequest, Role, TreeId};
 
-        let root =
-            std::env::temp_dir().join(format!("spotifast-winamp-remove-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "lantern-music-winamp-remove-{}",
+            std::process::id()
+        ));
         let ctx = egui::Context::default();
         ctx.enable_accesskit();
         let waker = crate::backend::Waker::default();

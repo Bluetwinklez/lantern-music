@@ -461,7 +461,7 @@ pub struct App {
     /// at login can beat the desktop's tray host, and without one by then
     /// the window opens, since nothing else could bring it back.
     tray_wait: Option<Instant>,
-    /// What the system has registered to start Spotifast at login, as last
+    /// What the system has registered to start Lantern Music at login, as last
     /// read; `None` until the first answer.
     pub autostart: Option<fastframe_autostart::State>,
     /// The person's latest choice of how to start at login, shown until the
@@ -501,7 +501,7 @@ pub struct App {
     pub screen_hz: u32,
     /// Whether the desktop asks for less motion.
     pub motion: crate::motion::Motion,
-    /// macOS: whether the Dock shows Spotifast as this window last made it,
+    /// macOS: whether the Dock shows Lantern Music as this window last made it,
     /// or `None` until the window applies it (winit puts an unbundled run
     /// back in the Dock as it launches).
     #[cfg(target_os = "macos")]
@@ -514,7 +514,7 @@ pub struct App {
     /// The window should close and reopen at once as the other kind: the
     /// big window or the Winamp mini player.
     pub switch_intent: bool,
-    /// Commands from control clients (a second `spotifast <verb>` launch,
+    /// Commands from control clients (a second `lantern-music <verb>` launch,
     /// a Raycast script, a link the desktop opens). Drained every frame.
     control_commands: Option<std::sync::Arc<std::sync::Mutex<Vec<ControlCommand>>>>,
     /// Now-playing snapshot for the control channel.
@@ -572,7 +572,7 @@ pub struct App {
     pub(crate) soloist_status_at: Instant,
     /// The app has opened since sign-in, so the loading screen stays away.
     pub(crate) soloist_settled: bool,
-    /// When Spotifast next starts a stopped player by itself.
+    /// When Lantern Music next starts a stopped player by itself.
     pub(crate) soloist_retry_at: Option<Instant>,
     soloist_retries: usize,
     soloist_bound_at: Option<Instant>,
@@ -1043,9 +1043,9 @@ const HOME_PODCAST_SHOWS: usize = 8;
 const RECENTS_PAGE: u32 = 50;
 
 /// Who the desktop's media controls belong to. Links to Spotify, as
-/// `spotify:` URIs or web addresses, are what they may ask Spotifast to open.
+/// `spotify:` URIs or web addresses, are what they may ask Lantern Music to open.
 fn media_app() -> fastframe_now_playing::App {
-    let mut app = fastframe_now_playing::App::new("spotifast", "Spotifast");
+    let mut app = fastframe_now_playing::App::new("lantern-music", "Lantern Music");
     app.uri_schemes = vec!["spotify".into(), "https".into(), "http".into()];
     app
 }
@@ -1107,7 +1107,7 @@ impl fastframe_shell::Resident for App {
     /// window opens instead.
     fn start_hidden(&mut self) -> bool {
         if self.tray.is_none() || !self.settings.keep_playing_in_background {
-            log::info!("starting with the window: nothing would keep Spotifast in the tray");
+            log::info!("starting with the window: nothing would keep Lantern Music in the tray");
             return false;
         }
         self.begin_hidden_start(Instant::now());
@@ -1139,7 +1139,7 @@ const SOLOIST_DEVICE_RETRY: Duration = Duration::from_secs(1);
 /// Every start reports pairing until Soloist answers, and a dropped session
 /// usually comes back. Only past this does it need the listener.
 pub(crate) const SOLOIST_PAIRING_GRACE: Duration = Duration::from_secs(20);
-/// The waits before Spotifast starts a stopped player again by itself.
+/// The waits before Lantern Music starts a stopped player again by itself.
 const SOLOIST_RETRIES: [Duration; 3] = [
     Duration::from_secs(2),
     Duration::from_secs(10),
@@ -1168,7 +1168,7 @@ fn play_pause_label(playing: bool) -> &'static str {
     if playing { "Pause" } else { "Play" }
 }
 
-/// macOS: whether the Dock shows Spotifast. Settings can take it out, but
+/// macOS: whether the Dock shows Lantern Music. Settings can take it out, but
 /// only while the menu-bar item exists, which is then the way back to a
 /// closed window (#837). There is no setting to hide that item, so in
 /// practice only a capture run, which has no item, keeps the icon anyway.
@@ -1192,18 +1192,18 @@ fn tray_icon_colour(choice: crate::settings::TrayIcon) -> fastframe_tray::IconCo
     }
 }
 
-/// The tray item: Spotifast's icon, and a menu that shows or hides the
+/// The tray item: Lantern Music's icon, and a menu that shows or hides the
 /// window, controls playback and quits.
 fn tray_config() -> fastframe_tray::Config {
     use fastframe_tray::MenuItem;
     fastframe_tray::Config {
-        id: "spotifast",
-        title: "Spotifast".into(),
+        id: "lantern-music",
+        title: "Lantern Music".into(),
         icon: util::app_icon_rgba,
         template_icon: Some(util::tray_template_rgba),
         themed_icon: true,
         menu: vec![
-            MenuItem::action(TRAY_SHOW, "Show or hide Spotifast"),
+            MenuItem::action(TRAY_SHOW, "Show or hide Lantern Music"),
             MenuItem::action(TRAY_MAIN_WINDOW, "Open main window"),
             MenuItem::Separator,
             MenuItem::action(TRAY_PLAY_PAUSE, play_pause_label(false)),
@@ -1672,7 +1672,7 @@ impl App {
         // What was played here is on disk and needs nothing from the
         // network, so the tab has rows before Spotify has answered.
         app.rebuild_recents();
-        // Whether Spotifast starts at login, for its Settings row; the
+        // Whether Lantern Music starts at login, for its Settings row; the
         // answer comes from the backend's thread.
         if app.autostart_live {
             app.send_autostart(crate::backend::AutostartRequest::Read);
@@ -1714,7 +1714,7 @@ impl App {
         self.winamp_level_reassert = 0;
         // egui's memory went with the last window, the scroll position with it.
         self.restore_scroll = self.page_scroll.clone();
-        // A new window starts titled "Spotifast"; name the playing song
+        // A new window starts titled "Lantern Music"; name the playing song
         // again rather than trust what the replaced window was told.
         self.window_title.clear();
         // An unbundled run is put back in the Dock as AppKit finishes
@@ -1876,10 +1876,10 @@ impl App {
                 }
             }
             Err(error) => {
-                log::warn!("couldn't change how Spotifast starts at login: {error}");
+                log::warn!("couldn't change how Lantern Music starts at login: {error}");
                 self.toast_error(gettext(
                     self.locale,
-                    "Couldn't change how Spotifast starts with your computer.",
+                    "Couldn't change how Lantern Music starts with your computer.",
                 ));
                 // Show what the system really has.
                 self.autostart_wanted = None;
@@ -1930,7 +1930,7 @@ impl App {
         }
     }
 
-    /// Spotifast is bringing the player back and needs nothing from the
+    /// Lantern Music is bringing the player back and needs nothing from the
     /// listener, so a song chosen now waits for it.
     pub fn soloist_recovering(&self) -> bool {
         use crate::soloist::Status;
@@ -3080,7 +3080,7 @@ impl App {
                                 self.toast(
                                     ngettext(
                                         self.locale,
-                                        // Translators: Files in the audio cache that Spotifast did not put there, such as .DS_Store. They were not deleted.
+                                        // Translators: Files in the audio cache that Lantern Music did not put there, such as .DS_Store. They were not deleted.
                                         "{count} unrecognized file was left in place.",
                                         "{count} unrecognized files were left in place.",
                                         cleared.skipped as u32,
@@ -3421,7 +3421,7 @@ impl App {
                             if manual || self.update.as_ref() != Some(&notice) {
                                 self.toast(
                                     // Translators: {version} is a version number such as 1.4.0.
-                                    gettext(self.locale, "Spotifast {version} is available")
+                                    gettext(self.locale, "Lantern Music {version} is available")
                                         .replace("{version}", &notice.version.to_string()),
                                 );
                             }
@@ -3432,7 +3432,7 @@ impl App {
                         Ok(None) => {
                             self.update = None;
                             if manual {
-                                self.toast(gettext(self.locale, "Spotifast is up to date"));
+                                self.toast(gettext(self.locale, "Lantern Music is up to date"));
                             } else {
                                 log::debug!("this is the newest release");
                             }
@@ -3515,7 +3515,7 @@ impl App {
             }
             Update::UpdateReady(version) => self.soloist_update = Some(version),
             Update::UpdateFailed => self.toast_error(gettext(self.locale, "Soloist could not download its renewal. It will retry tomorrow; the current build is still installed.")),
-            Update::RolledBack => self.toast(gettext(self.locale, "Spotify's new Soloist build kept crashing on this computer, so Spotifast went back to the previous one.")),
+            Update::RolledBack => self.toast(gettext(self.locale, "Spotify's new Soloist build kept crashing on this computer, so Lantern Music went back to the previous one.")),
             Update::Stream(Some(stream)) => {
                 self.soloist_streams.retain(|kept| kept.uri != stream.uri);
                 self.soloist_streams.push(stream);
@@ -3526,9 +3526,9 @@ impl App {
             Update::Stream(None) => self.soloist_streams.clear(),
             Update::KeyNotKept => {
                 let message = if crate::credentials::sealed_by_portal() {
-                    gettext(self.locale, "Soloist will use this key until Spotifast quits, but can't save it: no Secret portal backend answered. Enable one, such as GNOME Keyring or KWallet, to keep the key.")
+                    gettext(self.locale, "Soloist will use this key until Lantern Music quits, but can't save it: no Secret portal backend answered. Enable one, such as GNOME Keyring or KWallet, to keep the key.")
                 } else {
-                    gettext(self.locale, "Soloist will use this key until Spotifast quits, but can't save it: the system credential store is unavailable. Unlock or enable it to keep the key.")
+                    gettext(self.locale, "Soloist will use this key until Lantern Music quits, but can't save it: the system credential store is unavailable. Unlock or enable it to keep the key.")
                 };
                 self.toast_error(message);
             }
@@ -5969,7 +5969,7 @@ impl App {
     }
 
     /// The palette file's colours to show while the system is `dark` or
-    /// light, `None` for Spotifast's own Light or Dark.
+    /// light, `None` for Lantern Music's own Light or Dark.
     fn custom_palette(&self, dark: bool) -> Option<Palette> {
         self.settings.cached_palette(dark)
     }
@@ -6093,7 +6093,7 @@ impl App {
     }
 
     /// The menu bar's picks, read with or without a window, so an item
-    /// chosen while Spotifast runs in the tray is not held until a window
+    /// chosen while Lantern Music runs in the tray is not held until a window
     /// opens. Without a window, the items that go somewhere in it (a page,
     /// a panel, a dialog) open it, and editing, which belongs to a text
     /// field, has nothing to act on.
@@ -6119,7 +6119,7 @@ impl App {
                 MenuCommand::ToggleMute => (Action::ToggleMute, false),
                 MenuCommand::CheckForUpdates => (Action::CheckForUpdates, false),
                 MenuCommand::OpenRepo => (
-                    Action::OpenUrl("https://github.com/crmne/spotifast".into()),
+                    Action::OpenUrl("https://github.com/Bluetwinklez/lantern-music".into()),
                     false,
                 ),
                 MenuCommand::Home => (Action::Open(Page::Home), true),
@@ -6506,7 +6506,7 @@ impl App {
         self.backend.send(Command::Rootlist);
     }
 
-    /// Spotify's own apps can reorder playlists and folders while Spotifast
+    /// Spotify's own apps can reorder playlists and folders while Lantern Music
     /// waits behind them, so coming back reads the tree again. The read
     /// goes over the playback session and spends no Web API quota. A return
     /// soon after the last read waits out the rest of `ROOTLIST_REFRESH`,
@@ -10743,7 +10743,7 @@ impl App {
                 self.pending_link = None;
                 self.toast_error(gettext(
                     self.locale,
-                    "Spotifast cannot open this kind of Spotify link",
+                    "Lantern Music cannot open this kind of Spotify link",
                 ));
             }
         }
@@ -11947,7 +11947,7 @@ impl App {
 
     /// `settle` is false while the slider is still moving: the level is heard
     /// at once, and Spotify is told where it ended up on release.
-    /// Whether the playing device takes volume changes from Spotifast.
+    /// Whether the playing device takes volume changes from Lantern Music.
     /// Spotify refuses them for some remote devices, so the controls are
     /// disabled for those rather than failing when used.
     pub fn can_set_volume(&self) -> bool {
@@ -15790,7 +15790,7 @@ impl App {
         self.rebuild_recents();
     }
 
-    /// Puts Spotifast in the Dock or takes it out, as Settings asks, on a
+    /// Puts Lantern Music in the Dock or takes it out, as Settings asks, on a
     /// window's first pass and whenever the setting changes (#837).
     #[cfg(target_os = "macos")]
     fn sync_dock_icon(&mut self, ctx: &egui::Context) {
@@ -15861,9 +15861,9 @@ impl App {
     /// Keeps the current track in the window and taskbar title (#94).
     fn sync_window_title(&mut self, ctx: &egui::Context) {
         let title = match self.now_playing().filter(|now| now.playing) {
-            Some(now) if now.subtitle.is_empty() => format!("{} - Spotifast", now.title),
+            Some(now) if now.subtitle.is_empty() => format!("{} - Lantern Music", now.title),
             Some(now) => format!("{} - {}", now.subtitle, now.title),
-            None => "Spotifast".to_string(),
+            None => "Lantern Music".to_string(),
         };
         if title != self.window_title {
             ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
@@ -20846,7 +20846,7 @@ mod tests {
     #[test]
     fn a_saved_window_below_its_minimum_opens_at_the_default_size() {
         let root = std::env::temp_dir().join(format!(
-            "spotifast-undersized-window-test-{}",
+            "lantern-music-undersized-window-test-{}",
             std::process::id()
         ));
         let dirs = || AppDirs {
@@ -20999,7 +20999,7 @@ mod tests {
     #[should_panic(expected = "UI thread")]
     fn a_save_that_waits_for_the_disk_is_refused_on_the_ui_thread() {
         let dir = std::env::temp_dir().join(format!(
-            "spotifast-ui-thread-save-{:016x}",
+            "lantern-music-ui-thread-save-{:016x}",
             rand::random::<u64>()
         ));
         fastframe_file::mark_ui_thread();
@@ -21963,7 +21963,7 @@ mod tests {
     #[test]
     fn a_saved_queue_comes_back_without_spotifys_padding() {
         let root = std::env::temp_dir().join(format!(
-            "spotifast-queue-padding-test-{}",
+            "lantern-music-queue-padding-test-{}",
             std::process::id()
         ));
         let dirs = || AppDirs {
@@ -24044,7 +24044,7 @@ mod tests {
         );
     }
 
-    /// If Spotify returns an unchanged queue order after shuffle, Spotifast
+    /// If Spotify returns an unchanged queue order after shuffle, Lantern Music
     /// retries up to the limit and then accepts the result as a bounded fallback.
     #[test]
     fn unchanged_shuffle_result_has_bounded_fallback() {
@@ -24084,7 +24084,7 @@ mod tests {
             assert!(app.queue_recheck_at.is_some());
         }
 
-        // The next response exceeds the retry limit, so Spotifast accepts it.
+        // The next response exceeds the retry limit, so Lantern Music accepts it.
         app.handle_api(ApiResponse::Queue {
             seq,
             result: Ok(unchanged_response),
@@ -25527,7 +25527,7 @@ mod tests {
         assert!(app.liked_play_wait.is_some());
         assert!(app.library.liked.loading);
 
-        // No cache: Spotifast asks Spotify, and the play still waits.
+        // No cache: Lantern Music asks Spotify, and the play still waits.
         app.receive_liked_cache("listener", app.liked_songs.generation, None);
         assert!(app.backend.take_remote_play_requests().is_empty());
         assert!(app.liked_play_wait.is_some());
@@ -25717,7 +25717,7 @@ mod tests {
         let toast = app.toasts.last().expect("a notice");
         assert_eq!(toast.kind, ToastKind::Error);
         assert!(
-            toast.message.contains("until Spotifast quits"),
+            toast.message.contains("until Lantern Music quits"),
             "{}",
             toast.message
         );
@@ -25818,20 +25818,20 @@ mod tests {
     fn soloist_binding_requires_one_exact_device_in_the_signed_in_account() {
         let mut app = test_app("soloist-bind");
         app.soloist_status = crate::soloist::Status::Ready {
-            name: "Spotifast Soloist (specific)".into(),
+            name: "Lantern Music Soloist (specific)".into(),
             version: "test".into(),
             expires: u64::MAX,
         };
         app.devices = vec![Device {
             id: Some("unrelated".into()),
-            name: "Spotifast Soloist".into(),
+            name: "Lantern Music Soloist".into(),
             ..Default::default()
         }];
         app.bind_soloist_device();
         assert!(app.soloist_device_id.is_none());
         let own = Device {
             id: Some("own".into()),
-            name: "Spotifast Soloist (specific)".into(),
+            name: "Lantern Music Soloist (specific)".into(),
             ..Default::default()
         };
         app.devices.push(own.clone());
@@ -26009,7 +26009,7 @@ mod tests {
 
     fn test_app(name: &str) -> App {
         let root =
-            std::env::temp_dir().join(format!("spotifast-{name}-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("lantern-music-{name}-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let mut app = App::new(
             &Waker::default(),
@@ -27134,7 +27134,7 @@ mod tests {
         );
     }
 
-    /// A menu-bar pick made while Spotifast runs in the tray is applied by
+    /// A menu-bar pick made while Lantern Music runs in the tray is applied by
     /// the headless tick, not held until a window opens: playback items act
     /// at once, an item that goes somewhere in the window opens it there,
     /// and editing, with no text field to act on, is dropped.
@@ -27314,7 +27314,7 @@ mod tests {
         assert_eq!(ctx.theme(), egui::Theme::Dark);
         assert_eq!(app.palette, mocha.palette);
 
-        // Spotifast's own Light for light mode again.
+        // Lantern Music's own Light for light mode again.
         app.apply(Action::SetPairTheme(light, None), &ctx);
         system(&mut app, egui::Theme::Light);
         assert_eq!(app.palette, Palette::light());
@@ -28341,7 +28341,7 @@ mod tests {
     #[test]
     fn the_queue_comes_back_after_a_restart() {
         let root = std::env::temp_dir().join(format!(
-            "spotifast-queue-restart-test-{}",
+            "lantern-music-queue-restart-test-{}",
             std::process::id()
         ));
         let _ = std::fs::remove_dir_all(&root);
@@ -28602,7 +28602,7 @@ mod tests {
 
     /// A replaced window, as when the mini player's taskbar setting
     /// changes, is titled with the playing song again, not left as
-    /// "Spotifast".
+    /// "Lantern Music".
     #[test]
     fn a_new_window_is_titled_with_the_playing_song() {
         let ctx = egui::Context::default();
@@ -29427,7 +29427,7 @@ mod tests {
         assert!(!app.window_hidden, "a window this app still owns");
 
         // #when something asks for the window: the Dock, the tray, or
-        // `spotifast show`
+        // `lantern-music show`
         let mut output = ctx.run_ui(Default::default(), |ui| {
             app.apply(Action::ShowWindow, ui.ctx());
         });
@@ -29588,7 +29588,7 @@ mod tests {
         });
         change_power(&app, |conditions| conditions.metered = true);
         app.handle_backend_events(vec![Event::UpdateSupport(Ok(Installation {
-            executable: "/test/spotifast".into(),
+            executable: "/test/lantern-music".into(),
             kind: Kind::Portable,
         }))]);
         let ctx = egui::Context::default();
@@ -29652,7 +29652,7 @@ mod tests {
                 published_at: None,
             });
             app.handle_backend_events(vec![Event::UpdateSupport(Ok(Installation {
-                executable: "/test/spotifast".into(),
+                executable: "/test/lantern-music".into(),
                 kind: Kind::Portable,
             }))]);
             app.apply_actions(&egui::Context::default());
@@ -29695,7 +29695,7 @@ mod tests {
         });
         change_power(&app, |conditions| conditions.metered = true);
         app.handle_backend_events(vec![Event::UpdateSupport(Ok(Installation {
-            executable: "/test/spotifast".into(),
+            executable: "/test/lantern-music".into(),
             kind: Kind::Portable,
         }))]);
         let ctx = egui::Context::default();
@@ -30185,7 +30185,7 @@ mod tests {
 
     fn headless_app() -> App {
         let root =
-            std::env::temp_dir().join(format!("spotifast-volume-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("lantern-music-volume-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -30206,7 +30206,7 @@ mod tests {
         app
     }
 
-    /// Settings takes Spotifast out of the Dock only while its menu-bar
+    /// Settings takes Lantern Music out of the Dock only while its menu-bar
     /// item is there to bring a closed window back (#837).
     #[test]
     fn the_dock_icon_goes_only_while_the_menu_bar_item_stays() {
@@ -31636,7 +31636,7 @@ mod tests {
                 manual,
                 result: Ok(Some(crate::updates::Release {
                     version: "1.2.3".into(),
-                    url: "https://github.com/crmne/spotifast/releases/tag/v1.2.3".into(),
+                    url: "https://github.com/Bluetwinklez/lantern-music/releases/tag/v1.2.3".into(),
                     published_at: None,
                 })),
             }]);
@@ -31657,7 +31657,7 @@ mod tests {
         let mut app = headless_app();
         app.update = Some(crate::updates::Release {
             version: "1.2.3".into(),
-            url: "https://github.com/crmne/spotifast/releases/tag/v1.2.3".into(),
+            url: "https://github.com/Bluetwinklez/lantern-music/releases/tag/v1.2.3".into(),
             published_at: None,
         });
         app.update_download = DownloadState::Downloading {
@@ -31668,7 +31668,7 @@ mod tests {
             reason: "The release has no signed download".into(),
             route: Some(Route::Managed {
                 manager: Manager::Aur,
-                command: Some("yay -Syu spotifast-bin".into()),
+                command: Some("yay -Syu lantern-music-bin".into()),
             }),
         };
         app.handle_backend_events(vec![
@@ -31692,7 +31692,7 @@ mod tests {
         let mut app = headless_app();
         app.update = Some(crate::updates::Release {
             version: "1.2.3".into(),
-            url: "https://github.com/crmne/spotifast/releases/tag/v1.2.3".into(),
+            url: "https://github.com/Bluetwinklez/lantern-music/releases/tag/v1.2.3".into(),
             published_at: None,
         });
         app.update_checking = true;
@@ -31705,7 +31705,7 @@ mod tests {
         assert_eq!(app.update, None);
         assert_eq!(
             app.toasts.last().map(|toast| toast.message.as_str()),
-            Some("Spotifast is up to date")
+            Some("Lantern Music is up to date")
         );
 
         app.toasts.clear();
@@ -31917,7 +31917,7 @@ mod tests {
             manual: false,
             result: Ok(Some(crate::updates::Release {
                 version: "1.2.3".into(),
-                url: "https://github.com/crmne/spotifast/releases/tag/v1.2.3".into(),
+                url: "https://github.com/Bluetwinklez/lantern-music/releases/tag/v1.2.3".into(),
                 published_at: None,
             })),
         }]);
@@ -31928,7 +31928,7 @@ mod tests {
         );
         assert_eq!(
             app.toasts.last().map(|toast| toast.message.as_str()),
-            Some("Spotifast 1.2.3 is available")
+            Some("Lantern Music 1.2.3 is available")
         );
     }
 
@@ -36934,8 +36934,10 @@ mod tests {
         app.remote = None;
         app.selected_device = None;
         app.plays = crate::history::History::default();
-        let state_dir =
-            std::env::temp_dir().join(format!("spotifast-repeat-history-{}", std::process::id()));
+        let state_dir = std::env::temp_dir().join(format!(
+            "lantern-music-repeat-history-{}",
+            std::process::id()
+        ));
         app.dirs.state = state_dir.clone();
         for sequence in [1, 2] {
             app.handle_local(LocalState {
@@ -38344,7 +38346,7 @@ mod tests {
                 "unknown",
                 // Local playback is this computer, which Spotify has not
                 // named because it is not a remote device.
-                "Spotifast",
+                "Lantern Music",
             ]
         );
         // No devices seen yet is an empty array, not an empty string, so a
@@ -38800,10 +38802,10 @@ mod tests {
     #[test]
     fn mpris_search_links_open_search_on_a_private_bus() {
         use std::time::{Duration, Instant};
-        const CHILD: &str = "SPOTIFAST_SEARCH_PRIVATE_BUS";
+        const CHILD: &str = "LANTERN_MUSIC_SEARCH_PRIVATE_BUS";
         if std::env::var_os(CHILD).is_none() {
             let root = std::env::temp_dir().join(format!(
-                "spotifast-search-bus-{:016x}",
+                "lantern-music-search-bus-{:016x}",
                 rand::random::<u64>()
             ));
             std::fs::create_dir(&root).unwrap();
@@ -38844,7 +38846,7 @@ mod tests {
             .unwrap();
         let call = |uri: &str| {
             client.call_method(
-                Some("org.mpris.MediaPlayer2.spotifast"),
+                Some("org.mpris.MediaPlayer2.lantern_music"),
                 "/org/mpris/MediaPlayer2",
                 Some("org.mpris.MediaPlayer2.Player"),
                 "OpenUri",
@@ -38871,7 +38873,7 @@ mod tests {
         assert!(matches!(app.actions.as_slice(), [Action::OpenLink(_)]));
         let schemes: Vec<String> = zbus::blocking::Proxy::new(
             &client,
-            "org.mpris.MediaPlayer2.spotifast",
+            "org.mpris.MediaPlayer2.lantern_music",
             "/org/mpris/MediaPlayer2",
             "org.mpris.MediaPlayer2",
         )
@@ -39043,7 +39045,7 @@ mod tests {
         assert_eq!(app.editable_context_playlist(), None, "no context");
     }
 
-    /// Spotify's own apps reorder playlists while Spotifast is in the
+    /// Spotify's own apps reorder playlists while Lantern Music is in the
     /// background (#683); coming back reads the tree again, at most every
     /// `ROOTLIST_REFRESH`, once every playlist has arrived.
     #[test]
@@ -39112,7 +39114,7 @@ mod tests {
     #[test]
     fn the_last_playlist_tree_stays_visible_for_its_account() {
         let root = std::env::temp_dir().join(format!(
-            "spotifast-rootlist-restart-test-{}",
+            "lantern-music-rootlist-restart-test-{}",
             std::process::id()
         ));
         let _ = std::fs::remove_dir_all(&root);

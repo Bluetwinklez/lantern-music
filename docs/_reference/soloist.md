@@ -5,11 +5,11 @@ nav_order: 5
 permalink: /soloist/
 ---
 
-Available since Spotifast 0.15.
+Available since Lantern Music 0.15.
 
 ![Soloist setup, asking you to choose Soloist in the Spotify desktop app](/assets/images/soloist-setup.png)
 
-Spotifast can run [Spotify Soloist](https://developer.spotify.com/documentation/soloist)
+Lantern Music can run [Spotify Soloist](https://developer.spotify.com/documentation/soloist)
 as its first setup choice. New listeners and people updating see **Set up
 Soloist** after sign-in on supported platforms with a Premium account.
 Setup shows the key, download and pairing steps; this guide holds the details
@@ -24,18 +24,18 @@ badge in the player bar shows what Soloist reports for the playing song.
 
 ## Setup
 
-1. Sign in to Spotify in Spotifast. Spotify Premium is required.
+1. Sign in to Spotify in Lantern Music. Spotify Premium is required.
 2. Choose **Set up Soloist**, and follow the three steps. You can also start
    from **Settings → Spotify Soloist** later.
 3. Copy your personal key from
    [Spotify's Soloist page](https://developer.spotify.com/dashboard/soloist).
    It is separate from the Client ID of your Web API app. Paste it and choose
-   **Download Soloist**. Spotifast saves the key in the system credential store
+   **Download Soloist**. Lantern Music saves the key in the system credential store
    and downloads Spotify's build for this computer, showing its progress. No
    administrator account is needed.
 4. Open the Spotify desktop app on the same network, signed into the same
-   account, and play a song. Choose the exact **Spotifast Soloist (…)** name
-   shown in setup from Spotify's list of devices. Spotifast checks that this
+   account, and play a song. Choose the exact **Lantern Music Soloist (…)** name
+   shown in setup from Spotify's list of devices. Lantern Music checks that this
    player appears in your signed-in account's device list before controlling
    it. Choose **Start listening** once setup confirms the account.
 
@@ -60,12 +60,12 @@ started it. The built-in player's separate browser approval is requested only
 if it is not already connected. Setup does not stop existing playback merely
 because its screen is shown. It does not download Soloist until you supply a key.
 The remembered setup step lives in `session.json`, separately from playback
-preferences. The headphones badge is Spotifast's playback icon, not a Soloist
+preferences. The headphones badge is Lantern Music's playback icon, not a Soloist
 brand mark.
 
 Pairing is normally needed only once. Soloist restores its own saved session
-when Spotifast starts. You can still choose another Spotify Connect device.
-Spotifast shows its managed player as **This computer**, with a small Soloist
+when Lantern Music starts. You can still choose another Spotify Connect device.
+Lantern Music shows its managed player as **This computer**, with a small Soloist
 label in the device picker. It does not show a remote-playback badge for it.
 Once Soloist is ready, the inactive built-in player's duplicate entry is hidden.
 Choose **Turn off Soloist** in Settings to stop it and restore the built-in
@@ -73,7 +73,7 @@ player's entry and settings. Saved built-in preferences are kept.
 While Soloist is enabled, built-in playback preferences are hidden. On Linux
 with PipeWire, EQ and visualization settings appear once the private Soloist
 audio route is established, even while paused. This is automatic and separate
-from account verification. Shared controls for the tray, startup and Spotifast updates remain
+from account verification. Shared controls for the tray, startup and Lantern Music updates remain
 under **Application**. **Settings → Spotify Soloist** holds its rows: status,
 with the one action that helps when it needs you, version and expiry, audio
 quality, **Normalize volume**, **Spotify access** and **Turn off Soloist**, with
@@ -90,7 +90,7 @@ fallback.
 Setup is for setting up. Once you have finished it, nothing Soloist does takes
 the app away, and it is never reopened except by your own choice. If Soloist
 stops while you listen, your library stays open and a banner says so.
-Spotifast starts it again by itself, up to three times, after 2, 10 and 30
+Lantern Music starts it again by itself, up to three times, after 2, 10 and 30
 seconds, and picks up what was playing unless something else is playing by
 then. A song you choose meanwhile waits and starts when Soloist is back. After
 that, or for a problem restarting cannot fix, such as a locked credential
@@ -102,15 +102,15 @@ sign-in Spotify has not finished verifying is retried by itself.
 One short device list from Spotify does not unbind a running, signed-in Soloist.
 
 **Use the built-in player** stays available as a small link below each setup card.
-The saved key and pairing are retained for next time; signing out of Spotifast
-removes them. Closing Spotifast completely stops the child player. Closing to
-the tray leaves both running. A polite request to end Spotifast (SIGTERM from
+The saved key and pairing are retained for next time; signing out of Lantern Music
+removes them. Closing Lantern Music completely stops the child player. Closing to
+the tray leaves both running. A polite request to end Lantern Music (SIGTERM from
 `kill`, a logout or systemd, Ctrl+C in a terminal, or the terminal closing)
 quits it the same way, saving its state; a second request ends it at once.
-The player also ends with Spotifast when Spotifast is killed outright or
+The player also ends with Lantern Music when Lantern Music is killed outright or
 crashes: on Linux the kernel stops it when its parent dies, on Windows it runs
-in a job object that closes with Spotifast, and on macOS a small watcher
-process stops it once Spotifast is gone. If an earlier Spotifast still left
+in a job object that closes with Lantern Music, and on macOS a small watcher
+process stops it once Lantern Music is gone. If an earlier Lantern Music still left
 its player running, the next start stops that player first, so it cannot
 block the new one.
 
@@ -122,33 +122,33 @@ may prevent the downloaded program from running or reaching the audio service.
 ## Updates
 
 Soloist builds expire **90 days after their build date**, rather than after
-installation. Spotifast reads the build date from the executable. During its
+installation. Lantern Music reads the build date from the executable. During its
 last 30 days it checks daily, while running, for a fresh download. It stages
 the replacement without interrupting music, then applies it when the player
-is inactive or Spotifast restarts. A paused active session also waits, to
+is inactive or Lantern Music restarts. A paused active session also waits, to
 preserve its queue. If Spotify has not published a usable replacement, the
 error is shown in the banner and in Settings; the built-in player remains
 available.
 
-A build Spotifast has not run here before is on trial until it plays or keeps
+A build Lantern Music has not run here before is on trial until it plays or keeps
 running for five minutes. If it crashes twice in a row before then, after it
-has started, Spotifast stops using it on this computer and goes back to the
+has started, Lantern Music stops using it on this computer and goes back to the
 build it replaced, which stays installed. A build that has worked here gets
 one more chance: if it later crashes soon after starting three times in a row,
 before it plays, without a good run between, it is treated the same way. A
-clean exit, an expired build or a stop Spotifast asked for never counts. When
-there is no earlier build to go back to, as on a new installation, Spotifast
+clean exit, an expired build or a stop Lantern Music asked for never counts. When
+there is no earlier build to go back to, as on a new installation, Lantern Music
 first checks Spotify's server for a different build and tries it; if there is
 none, Soloist's status asks you to use the built-in player until Spotify
-publishes a new build. Spotifast never starts the crashing build again: while
+publishes a new build. Lantern Music never starts the crashing build again: while
 it runs an earlier build it checks daily for a newer one, and each time
 Soloist starts without a working build it checks Spotify's server, then tries
 any build other than the one that crashed. Besides an update waiting to be
-applied, Spotifast keeps two builds installed: the one it runs and the one
+applied, Lantern Music keeps two builds installed: the one it runs and the one
 before it.
 
 Downloads come directly from `soloist-builds.spotifycdn.com` over HTTPS.
-Spotifast does not bundle or mirror Spotify's executable. Archive extraction
+Lantern Music does not bundle or mirror Spotify's executable. Archive extraction
 is bounded and rejects links and unsafe paths. A local SHA-256 digest detects
 changes to an installed build; it is not a Spotify signature. Spotify does
 not currently publish a checksum manifest for independent verification.
@@ -158,7 +158,7 @@ not currently publish a checksum manifest for independent verification.
 Volume, shuffle and repeat use the normal player controls. Soloist's
 [public API](https://developer.spotify.com/documentation/soloist/reference/websocket-api)
 does not expose playback preferences, but at startup Soloist reads the Spotify
-client's preference keys from its data folder. Before each start Spotifast writes
+client's preference keys from its data folder. Before each start Lantern Music writes
 `audio.play_bitrate_enumeration` and
 `audio.play_bitrate_non_metered_enumeration` for **Audio quality** (Normal,
 High, Very high or Lossless; **Spotify's default** writes neither), and
@@ -179,29 +179,29 @@ Soloist on this computer plays, and gives way first in a narrow window.
 
 Its
 [startup options](https://developer.spotify.com/documentation/soloist/reference/command-line)
-include a cache-size limit and a PipeWire output on Linux; Spotifast does not
+include a cache-size limit and a PipeWire output on Linux; Lantern Music does not
 yet expose those as Soloist preferences.
 
-Library browsing, search and playlist management keep using Spotifast's
+Library browsing, search and playlist management keep using Lantern Music's
 existing Spotify connections. Soloist's loopback API handles basic playback
 controls, state and queue reads. If its event connection drops while Soloist
-is still available, Spotifast reconnects it. A second drop within 30 seconds
+is still available, Lantern Music reconnects it. A second drop within 30 seconds
 restarts the player, as described under Setup.
 Starting a collection at a chosen row goes
 through the existing Spotify playback request, retaining its context and
 position; it does not skip through earlier songs or shorten the playlist.
 Liked Songs is the exception: Soloist cannot load it as a context, so
-Spotifast hands it the loaded Liked Songs as a list of up to 500 songs from
+Lantern Music hands it the loaded Liked Songs as a list of up to 500 songs from
 the chosen one, starting on that song even with shuffle on. Spotify then
 reports no context for that play, and the list stops at its end. Liked
 Songs started before its page has loaded, from the sidebar or Home, starts
 once its songs arrive, unless you pause, skip or choose a device first.
-When none can be loaded, Spotifast says why instead of playing.
+When none can be loaded, Lantern Music says why instead of playing.
 A song played on its own, such as one from a search or the `play-uri` and
 `play-search` commands, goes to Soloist's
 documented `play` command with that song's URI while **Autoplay** is on, so
 Spotify loads it as a context of its own and continues with similar songs
-when it ends, as local playback does. With Shuffle Play, Spotifast turns
+when it ends, as local playback does. With Shuffle Play, Lantern Music turns
 shuffle on first. With Autoplay off, or a song resumed partway through, the
 play keeps the Spotify playback request, and the song stops at its end.
 
@@ -219,25 +219,25 @@ outage; a failed request is never saved as "no lyrics".
 
 Soloist names only the first songs of its queue and sends the rest as bare
 song links. While the separate librespot session is signed in to the same
-account, Spotifast looks those songs up there in one batched read and keeps
+account, Lantern Music looks those songs up there in one batched read and keeps
 them for later reads, so every queued song shows its title, artist and
 length. Without that session, the unnamed songs show as they arrive.
 
 Soloist exposes queue additions and reads, but no public command to remove,
 reorder, clear or insert at the front of its queue. Those editing controls
-remain available with the built-in player. Spotifast does not pretend to
+remain available with the built-in player. Lantern Music does not pretend to
 edit a Soloist queue by replacing the playing playlist. Spotify's Connect
 queue-write mechanisms may offer a future route, but have not been verified
 for Soloist's queue identities and concurrent updates.
 
-On Linux with PipeWire, Spotifast routes its own Soloist process through a
+On Linux with PipeWire, Lantern Music routes its own Soloist process through a
 private audio input, using Soloist's documented `--pipewire-device` option.
 The existing equalizer, spectrum, oscilloscope and MilkDrop work on this route.
 The equalizer runs at the output's negotiated sample rate; the visualization
 copy is converted to 44.1 kHz. Visualizers receive audio after EQ and before
 volume, so zero volume still animates. Spotify's reported volume controls the
 final output gain, including changes made from another Spotify client. A slider
-moved in Spotifast or a skin is heard at once, and Soloist is told behind it.
+moved in Lantern Music or a skin is heard at once, and Soloist is told behind it.
 Soloist takes the volume of each audio stream it opens as its own, usually
 full, so a level it reports in the first two seconds of a song is answered
 with the level you left it at rather than kept.
@@ -248,19 +248,19 @@ low it is rebuilt by playing up to 0.5% slow, too little to hear, and repeated
 dropouts raise it to at most 250 ms until things stay clean again. The clock
 and lyrics follow the delay as it changes.
 
-While Soloist plays, Spotifast asks rtkit to run its three audio threads
+While Soloist plays, Lantern Music asks rtkit to run its three audio threads
 realtime, at SCHED_RR priority 15. That puts them above the realtime threads
 browsers and other audio libraries ask rtkit for, at priority 10, and below
-PipeWire's own data loops, which rtkit runs at its maximum of 20. Spotifast
+PipeWire's own data loops, which rtkit runs at its maximum of 20. Lantern Music
 starts Soloist with a 200 ms realtime CPU limit (`RLIMIT_RTTIME`), which rtkit
 requires: an audio thread that ran that long without sleeping would be stopped
-by the kernel, and Spotifast would start Soloist again, rather than let it hold
-a CPU. `spotifast.log` says when that happens. A computer that already allows
+by the kernel, and Lantern Music would start Soloist again, rather than let it hold
+a CPU. `lantern-music.log` says when that happens. A computer that already allows
 realtime threads less than that keeps its own limit, because only an
 administrator could raise it. Where it allows none at all, Soloist still
 starts, its audio threads stay out of realtime, and playback carries on.
 
-Spotifast checks what each thread really runs at rather than trusting rtkit's
+Lantern Music checks what each thread really runs at rather than trusting rtkit's
 answer. rtkit allows only so many requests in a burst, and a browser starting
 up can use them all, so a thread that is refused is asked again, every 2
 seconds at first and then less often, up to every 30 seconds, until it runs
@@ -269,7 +269,7 @@ it gets nice -11 where that is allowed. The log says once why a thread was
 refused, and again when all of them are raised.
 
 Anything that goes wrong on the route is counted and goes to
-`spotifast.log` at most every 10 seconds.
+`lantern-music.log` at most every 10 seconds.
 
 The route uses native PipeWire streams and the system's default output. It
 needs no extra command-line tools, virtual audio driver, or persistent audio
@@ -279,13 +279,13 @@ to disk. Pausing clears buffered samples; closing Soloist removes the route.
 If PipeWire is unavailable at startup, or runs without any sound card or
 output of its own (beside PulseAudio, for screen sharing and cameras), Soloist
 uses its ordinary output and EQ and visualizer controls stay hidden. In the
-second case Spotifast keeps Soloist off PipeWire, which would otherwise take
+second case Lantern Music keeps Soloist off PipeWire, which would otherwise take
 its audio where nothing plays it. A route that fails during playback
-does not stop the player: Spotifast rebuilds the route up to three times while
+does not stop the player: Lantern Music rebuilds the route up to three times while
 Soloist keeps running, and restarts the player as described under Setup only
 if that does not work. Only Soloist's own audio reaches the EQ, the visualizers
 and the output: if PipeWire links anything else into the private input
-and the link is still there a second later, Spotifast removes it, and the
+and the link is still there a second later, Lantern Music removes it, and the
 input is silent until it has gone. The second lets programs that try every
 output at startup, as Wine and Proton games do, finish their test.
 
@@ -302,8 +302,8 @@ bit-perfect or as a DRM workaround.
 
 Regular builds include native process capture on macOS 14.2 or newer and
 Windows build 20348 or newer (including Windows 11). On Mac, allow **System Audio
-Recording** for Spotifast, then play a song: a private Core Audio tap passes
-only Spotifast's Soloist child through its EQ, limiter and visualizers,
+Recording** for Lantern Music, then play a song: a private Core Audio tap passes
+only Lantern Music's Soloist child through its EQ, limiter and visualizers,
 including MilkDrop. The tap reads Soloist on the default output's stream that
 holds the pair of channels the device plays stereo on, and keeps that pair. A
 stereo mixdown would fold every channel of a multichannel interface into two at
@@ -311,7 +311,7 @@ a fraction of their level, about 22 dB down on a 24-output interface. A mono
 output, or a stereo pair split across two streams, still uses the mixdown.
 Until capture receives audio, Soloist's ordinary output continues. Denying
 permission leaves ordinary playback available. Once routed, an output-device,
-sample-rate or speaker-configuration change stops the player, and Spotifast
+sample-rate or speaker-configuration change stops the player, and Lantern Music
 restarts it.
 
 On Windows, WASAPI captures only the owned Soloist process and its children
@@ -321,44 +321,44 @@ running. No virtual driver is installed on either platform and no captured
 audio is saved. The Mac playback path keeps the tap's sample rate; only the
 visualization copy is resampled.
 
-On Mac, once capture is ready and Soloist's direct output is muted, Spotifast
-sets Soloist's source volume to 100%. Spotifast's slider controls the redirected
-output after EQ and the visualizers. **Zero in Spotifast keeps the visualizers
+On Mac, once capture is ready and Soloist's direct output is muted, Lantern Music
+sets Soloist's source volume to 100%. Lantern Music's slider controls the redirected
+output after EQ and the visualizers. **Zero in Lantern Music keeps the visualizers
 moving.** Its output level is remembered in the session file and defaults to
 100%, so a low source level no longer limits the slider's maximum.
 
-A volume-change event from Spotify or your phone updates Spotifast's output
-level, then Spotifast restores Soloist to 100%. Spotify's volume indicator
+A volume-change event from Spotify or your phone updates Lantern Music's output
+level, then Lantern Music restores Soloist to 100%. Spotify's volume indicator
 therefore returns to 100%; it does not show the listening level. Moving a
-control already at 100% may produce no change event, so use Spotifast's slider
+control already at 100% may produce no change event, so use Lantern Music's slider
 for predictable control, including restoring full volume. A phone change can
 briefly affect capture before Soloist accepts the reset. Confirmations and
 repeated events from that reset never turn the output up or unmute it.
 
 Before capture is ready, including briefly after reconnecting, Soloist keeps
-its ordinary output and source volume. Spotifast raises the source only after
+its ordinary output and source volume. Lantern Music raises the source only after
 its private Mac route has taken over the audible output. If Soloist does not
 confirm the full source level within five seconds, the player stops, and
-Spotifast restarts it.
+Lantern Music restarts it.
 
-Spotify's player starts at a level of its own every launch, so Spotifast keeps
+Spotify's player starts at a level of its own every launch, so Lantern Music keeps
 the level you left it at and gives it back once the player is signed in. This
-is saved in the session file. On Mac, Spotifast's slider keeps that level and
+is saved in the session file. On Mac, Lantern Music's slider keeps that level and
 the output level together, so the handover to capture plays what the slider
 shows whichever side of it the slider moved.
 
-Windows capture comes after Soloist's volume, so Spotifast undoes Soloist's
+Windows capture comes after Soloist's volume, so Lantern Music undoes Soloist's
 volume curve for the visualizers: they keep their level as the volume falls.
 A muted source sends no signal, so **zero still stops the visualizers**.
 Lowering Soloist in the Windows volume mixer also shrinks them, because
 Soloist does not report that level. The tested WASAPI session and stream
 controls affect capture too, so they cannot supply a separate output fader. Windows 11's
 [pre-volume loopback option](https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/ksproperty-audioloopback)
-refers to endpoint volume, which affects other apps as well. Spotifast leaves
+refers to endpoint volume, which affects other apps as well. Lantern Music leaves
 that system control alone.
 
 Spotify lists capabilities such as Smart Shuffle, Jam and crossfade for its
-player. Spotifast only offers controls exposed by the documented Soloist API;
+player. Lantern Music only offers controls exposed by the documented Soloist API;
 those names alone do not establish an integration.
 
 ## Credentials, privacy and terms
@@ -366,17 +366,17 @@ those names alone do not establish an integration.
 Soloist runs with `--verbose`, which names each file it opens. What it prints
 goes to `soloist-output.log` in its private folder for your account, with your
 key, your account name, your home folder, long identifiers and URL queries
-replaced, and each start replaces the file. On Linux Spotifast reads it through
+replaced, and each start replaces the file. On Linux Lantern Music reads it through
 a terminal, which makes Soloist write each line as it happens. It is not
-part of `spotifast.log`. Read it before sharing it: it comes from Spotify's
-program, and Spotifast cannot say what else it contains.
+part of `lantern-music.log`. Read it before sharing it: it comes from Spotify's
+program, and Lantern Music cannot say what else it contains.
 
-The key belongs to your Spotify account and is stored with Spotifast's other
+The key belongs to your Spotify account and is stored with Lantern Music's other
 protected credentials. Soloist currently accepts it only as a command-line
 argument, so software permitted to inspect your processes can read it while
-Soloist runs. Spotifast never logs the key, command line or child output.
+Soloist runs. Lantern Music never logs the key, command line or child output.
 Soloist's pairing state and cache live under the private `soloist/accounts/`
-folder in Spotifast's state directory. Its binaries and notices live under
+folder in Lantern Music's state directory. Its binaries and notices live under
 `soloist/builds/`; the `soloist_enabled` setting contains no key.
 
 The local control socket binds only to `127.0.0.1`, on an operating-system
@@ -384,14 +384,14 @@ assigned port. Spotify's socket has no client authentication or browser
 origin protection. Do not forward its port or expose it to a network.
 
 Soloist makes its own Spotify connections and follows Spotify's privacy
-policy. Spotifast's proxy setting applies to the download and Spotifast's
+policy. Lantern Music's proxy setting applies to the download and Lantern Music's
 requests, but does not configure Soloist's streaming connections. Spotify's
 binary can have different diagnostics and reporting behaviour from librespot.
-Spotifast adds no telemetry of its own.
+Lantern Music adds no telemetry of its own.
 
 Soloist remains subject to [Spotify's terms](https://developer.spotify.com/terms)
 and [Developer Policy](https://developer.spotify.com/policy). Availability of
 this optional integration is not a claim of Spotify endorsement or permission
-to redistribute its binaries. Spotifast downloads them for the listener from
+to redistribute its binaries. Lantern Music downloads them for the listener from
 Spotify's server instead of redistributing them. This integration does not
 bypass Spotify's authentication, subscription checks, expiry or DRM.

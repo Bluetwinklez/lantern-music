@@ -1,14 +1,14 @@
-# Simplified Chinese translation of the Spotifast navigation pilot.
-# Distributed under the same MIT license as Spotifast.
+# Simplified Chinese translation of the Lantern Music navigation pilot.
+# Distributed under the same MIT license as Lantern Music.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Spotifast\n"
-"Report-Msgid-Bugs-To: https://github.com/crmne/spotifast/issues/new?"
+"Project-Id-Version: Lantern Music\n"
+"Report-Msgid-Bugs-To: https://github.com/Bluetwinklez/lantern-music/issues/new?"
 "template=translation.yml\n"
 "POT-Creation-Date: 2026-11-29 16:57+0100\n"
 "PO-Revision-Date: 2026-09-09 13:30+0000\n"
-"Last-Translator: Spotifast contributors\n"
+"Last-Translator: Lantern Music contributors\n"
 "Language-Team: Simplified Chinese\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
@@ -303,8 +303,8 @@ msgid "Mute"
 msgstr "静音"
 
 #: src/ui/player_bar.rs:1034
-msgid "This device's volume can't be changed from Spotifast"
-msgstr "无法从 Spotifast 更改此设备的音量"
+msgid "This device's volume can't be changed from Lantern Music"
+msgstr "无法从 Lantern Music 更改此设备的音量"
 
 #: src/ui/player_bar.rs:1054 src/ui/devices.rs:401
 msgid "Connect to a device"
@@ -409,8 +409,8 @@ msgstr "当前处于离线状态"
 #: src/ui/collection.rs:2272 src/ui/collection.rs:2531 src/ui/home.rs:34
 #: src/ui/library.rs:262 src/ui/show.rs:69 src/ui/show.rs:115
 #: src/ui/show.rs:145
-msgid "Spotifast will reconnect automatically when your connection returns."
-msgstr "连接恢复后，Spotifast 将自动重新连接。"
+msgid "Lantern Music will reconnect automatically when your connection returns."
+msgstr "连接恢复后，Lantern Music 将自动重新连接。"
 
 #. Translators: Keep {error} unchanged. It is the original failure detail.
 #: src/ui/lyrics.rs:215 src/ui/lyrics.rs:509 src/ui/lyrics.rs:912
@@ -726,8 +726,8 @@ msgid "Restoring proxy settings"
 msgstr "正在恢复代理设置"
 
 #: src/app.rs:1827
-msgid "Couldn't change how Spotifast starts with your computer."
-msgstr "无法更改 Spotifast 随电脑启动的方式。"
+msgid "Couldn't change how Lantern Music starts with your computer."
+msgstr "无法更改 Lantern Music 随电脑启动的方式。"
 
 #: src/app.rs:2125 src/ui/soloist.rs:884
 msgid "Starting Soloist…"
@@ -752,7 +752,7 @@ msgstr "正在连接 Spotify…"
 msgid "Cleared {size} of audio"
 msgstr "已清除 {size} 的音频缓存"
 
-#. Translators: Files in the audio cache that Spotifast did not put there, such as .DS_Store. They were not deleted.
+#. Translators: Files in the audio cache that Lantern Music did not put there, such as .DS_Store. They were not deleted.
 #: src/app.rs:2996
 #, rust-format
 msgid "{count} unrecognized file was left in place."
@@ -790,12 +790,12 @@ msgstr "{error}原始设置文件保持不变，更改的偏好设置尚未保�
 #. Translators: {version} is a version number such as 1.4.0.
 #: src/app.rs:3322
 #, rust-format
-msgid "Spotifast {version} is available"
-msgstr "Spotifast {version} 已推出"
+msgid "Lantern Music {version} is available"
+msgstr "Lantern Music {version} 已推出"
 
 #: src/app.rs:3333
-msgid "Spotifast is up to date"
-msgstr "Spotifast 已是最新版本"
+msgid "Lantern Music is up to date"
+msgstr "Lantern Music 已是最新版本"
 
 #. Translators: {error} is an error message.
 #: src/app.rs:3341
@@ -811,19 +811,19 @@ msgstr "Soloist 无法下载新版本。明天会重试，当前版本仍保留�
 
 #: src/app.rs:3416
 msgid ""
-"Spotify's new Soloist build kept crashing on this computer, so Spotifast "
+"Spotify's new Soloist build kept crashing on this computer, so Lantern Music "
 "went back to the previous one."
 msgstr ""
-"Spotify 新的 Soloist 版本在这台电脑上反复崩溃，因此 Spotifast 已恢复为之前的"
+"Spotify 新的 Soloist 版本在这台电脑上反复崩溃，因此 Lantern Music 已恢复为之前的"
 "版本。"
 
 #: src/app.rs:3468
-msgid "Soloist will use this key until Spotifast quits, but can't save it: no Secret portal backend answered. Enable one, such as GNOME Keyring or KWallet, to keep the key."
-msgstr "在退出 Spotifast 之前，Soloist 会使用此密钥，但无法保存它：没有 Secret 门户后端响应。请启用一个后端（例如 GNOME Keyring 或 KWallet）以保留密钥。"
+msgid "Soloist will use this key until Lantern Music quits, but can't save it: no Secret portal backend answered. Enable one, such as GNOME Keyring or KWallet, to keep the key."
+msgstr "在退出 Lantern Music 之前，Soloist 会使用此密钥，但无法保存它：没有 Secret 门户后端响应。请启用一个后端（例如 GNOME Keyring 或 KWallet）以保留密钥。"
 
 #: src/app.rs:3470
-msgid "Soloist will use this key until Spotifast quits, but can't save it: the system credential store is unavailable. Unlock or enable it to keep the key."
-msgstr "在退出 Spotifast 之前，Soloist 会使用此密钥，但无法保存它：系统凭据存储不可用。请解锁或启用它以保留密钥。"
+msgid "Soloist will use this key until Lantern Music quits, but can't save it: the system credential store is unavailable. Unlock or enable it to keep the key."
+msgstr "在退出 Lantern Music 之前，Soloist 会使用此密钥，但无法保存它：系统凭据存储不可用。请解锁或启用它以保留密钥。"
 
 #: src/app.rs:3670
 #, rust-format
@@ -1061,8 +1061,8 @@ msgid "This song's album is not on Spotify"
 msgstr "这首歌曲所属的专辑不在 Spotify 上"
 
 #: src/app.rs:10368
-msgid "Spotifast cannot open this kind of Spotify link"
-msgstr "Spotifast 无法打开这类 Spotify 链接"
+msgid "Lantern Music cannot open this kind of Spotify link"
+msgstr "Lantern Music 无法打开这类 Spotify 链接"
 
 #: src/app.rs:10616
 msgid "Nothing is playing. Pick something first"
@@ -1347,28 +1347,28 @@ msgstr "Spotify 注册"
 
 #: src/ui/settings.rs:541
 msgid ""
-"You're still on the shared sign-in Spotifast used before, which Spotify can "
-"stop accepting at any time. Register Spotifast to keep listening."
+"You're still on the shared sign-in Lantern Music used before, which Spotify can "
+"stop accepting at any time. Register Lantern Music to keep listening."
 msgstr ""
-"你仍在使用 Spotifast 以前使用的共享登录，Spotify 随时可能停止接受它。请注册 "
-"Spotifast 以继续收听。"
+"你仍在使用 Lantern Music 以前使用的共享登录，Spotify 随时可能停止接受它。请注册 "
+"Lantern Music 以继续收听。"
 
 #: src/ui/settings.rs:546
-msgid "Spotifast connects with the Client ID you registered with Spotify."
-msgstr "Spotifast 使用你在 Spotify 注册的 Client ID 进行连接。"
+msgid "Lantern Music connects with the Client ID you registered with Spotify."
+msgstr "Lantern Music 使用你在 Spotify 注册的 Client ID 进行连接。"
 
 #: src/ui/settings.rs:551 src/ui/dialogs.rs:50 src/ui/login.rs:456
 #: src/ui/mod.rs:417
-msgid "Register Spotifast"
-msgstr "注册 Spotifast"
+msgid "Register Lantern Music"
+msgstr "注册 Lantern Music"
 
 #: src/ui/settings.rs:554
 msgid "It takes about two minutes in Spotify's developer dashboard."
 msgstr "在 Spotify 开发者控制台中大约需要两分钟。"
 
 #: src/ui/settings.rs:559
-msgid "Spotifast registered"
-msgstr "Spotifast 已注册"
+msgid "Lantern Music registered"
+msgstr "Lantern Music 已注册"
 
 #: src/ui/settings.rs:563
 msgid ""
@@ -1376,8 +1376,8 @@ msgid ""
 msgstr "受支持的请求使用你的 Client ID。其他请求使用共享登录。"
 
 #: src/ui/settings.rs:568
-msgid "Spotifast uses your Client ID for Spotify's Web API."
-msgstr "Spotifast 将你的 Client ID 用于 Spotify 的 Web API。"
+msgid "Lantern Music uses your Client ID for Spotify's Web API."
+msgstr "Lantern Music 将你的 Client ID 用于 Spotify 的 Web API。"
 
 #: src/ui/settings.rs:574
 msgid "Authorize your Client ID"
@@ -1531,13 +1531,13 @@ msgstr "歌曲之间不插入静音。"
 
 #: src/ui/settings.rs:800
 msgid ""
-"Spotifast hides to the system tray. Quit from the tray menu or with Ctrl+Q."
-msgstr "Spotifast 会隐藏到系统托盘。可通过托盘菜单或 Ctrl+Q 退出。"
+"Lantern Music hides to the system tray. Quit from the tray menu or with Ctrl+Q."
+msgstr "Lantern Music 会隐藏到系统托盘。可通过托盘菜单或 Ctrl+Q 退出。"
 
 #: src/ui/settings.rs:805
 msgid ""
-"Spotifast hides to the menu bar. Quit from its menu-bar icon or with Cmd+Q."
-msgstr "Spotifast 会隐藏到菜单栏。可通过菜单栏图标或 Cmd+Q 退出。"
+"Lantern Music hides to the menu bar. Quit from its menu-bar icon or with Cmd+Q."
+msgstr "Lantern Music 会隐藏到菜单栏。可通过菜单栏图标或 Cmd+Q 退出。"
 
 #: src/ui/settings.rs:811
 msgid "Output buffer"
@@ -1571,10 +1571,10 @@ msgstr "本地文件"
 
 #: src/ui/settings.rs:837
 msgid ""
-"When off, Spotifast lives in the menu bar and leaves Cmd+Tab. Open it from "
+"When off, Lantern Music lives in the menu bar and leaves Cmd+Tab. Open it from "
 "its menu-bar icon."
 msgstr ""
-"关闭后，Spotifast 只留在菜单栏，也不会出现在 Cmd+Tab 中。请从菜单栏图标打开"
+"关闭后，Lantern Music 只留在菜单栏，也不会出现在 Cmd+Tab 中。请从菜单栏图标打开"
 "它。"
 
 #: src/ui/settings.rs:843
@@ -1740,8 +1740,8 @@ msgstr ""
 
 #: src/ui/settings.rs:1298
 msgid ""
-"Draw Spotifast's own title bar and window buttons instead of the desktop's."
-msgstr "使用 Spotifast 自己的标题栏和窗口按钮，而不是桌面环境提供的。"
+"Draw Lantern Music's own title bar and window buttons instead of the desktop's."
+msgstr "使用 Lantern Music 自己的标题栏和窗口按钮，而不是桌面环境提供的。"
 
 #: src/ui/settings.rs:1306
 msgid ""
@@ -1949,34 +1949,34 @@ msgstr "预设"
 #: src/ui/settings.rs:2076
 #, rust-format
 msgid ""
-"None yet in {folder}. Add .milk files here. Spotifast downloads presets when "
+"None yet in {folder}. Add .milk files here. Lantern Music downloads presets when "
 "MilkDrop first opens with an empty folder."
 msgstr ""
 "{folder} 中还没有预设。请将 .milk 文件添加到此处。首次打开 MilkDrop 时如果文"
-"件夹为空，Spotifast 会下载预设。"
+"件夹为空，Lantern Music 会下载预设。"
 
 #. Translators: {folder} is the path of the MilkDrop presets folder.
 #: src/ui/settings.rs:2082
 #, rust-format
 msgid ""
-"One preset in {folder}. Add .milk files here. Spotifast downloads presets "
+"One preset in {folder}. Add .milk files here. Lantern Music downloads presets "
 "when MilkDrop first opens with an empty folder."
 msgstr ""
 "{folder} 中有 1 个预设。请将 .milk 文件添加到此处。首次打开 MilkDrop 时如果文"
-"件夹为空，Spotifast 会下载预设。"
+"件夹为空，Lantern Music 会下载预设。"
 
 #. Translators: {count} is the number of presets, {folder} the path of the MilkDrop presets folder.
 #: src/ui/settings.rs:2088
 #, rust-format
 msgid ""
-"{count} preset in {folder}. Add .milk files here. Spotifast downloads "
+"{count} preset in {folder}. Add .milk files here. Lantern Music downloads "
 "presets when MilkDrop first opens with an empty folder."
 msgid_plural ""
-"{count} presets in {folder}. Add .milk files here. Spotifast downloads "
+"{count} presets in {folder}. Add .milk files here. Lantern Music downloads "
 "presets when MilkDrop first opens with an empty folder."
 msgstr[0] ""
 "{folder} 中有 {count} 个预设。请将 .milk 文件添加到此处。首次打开 MilkDrop 时"
-"如果文件夹为空，Spotifast 会下载预设。"
+"如果文件夹为空，Lantern Music 会下载预设。"
 
 #: src/ui/settings.rs:2097
 msgid "Time per preset"
@@ -2139,8 +2139,8 @@ msgstr "每天检查一次 GitHub，不会发送任何个人数据。"
 #: src/ui/settings.rs:2460
 msgid ""
 "Downloads new releases in the background and installs them the next time "
-"Spotifast starts."
-msgstr "在后台下载新版本，并在下次启动 Spotifast 时安装。"
+"Lantern Music starts."
+msgstr "在后台下载新版本，并在下次启动 Lantern Music 时安装。"
 
 #: src/ui/settings.rs:2494 src/ui/show.rs:42
 msgid "About"
@@ -2195,8 +2195,8 @@ msgid "In the tray"
 msgstr "在托盘中"
 
 #: src/ui/settings.rs:2635
-msgid "Allow Spotifast in System Settings, General, Login Items."
-msgstr "请在“系统设置”>“通用”>“登录项”中允许 Spotifast。"
+msgid "Allow Lantern Music in System Settings, General, Login Items."
+msgstr "请在“系统设置”>“通用”>“登录项”中允许 Lantern Music。"
 
 #: src/ui/settings.rs:2641
 msgid ""
@@ -2212,12 +2212,12 @@ msgid ""
 msgstr "要在托盘中启动，需要开启“关闭窗口后继续播放音乐”。在此之前会打开窗口。"
 
 #: src/ui/settings.rs:2652
-msgid "Open Spotifast when you log in, with its window or in the menu bar."
-msgstr "登录时打开 Spotifast，显示窗口或留在菜单栏中。"
+msgid "Open Lantern Music when you log in, with its window or in the menu bar."
+msgstr "登录时打开 Lantern Music，显示窗口或留在菜单栏中。"
 
 #: src/ui/settings.rs:2657
-msgid "Open Spotifast when you log in, with its window or in the tray."
-msgstr "登录时打开 Spotifast，显示窗口或留在托盘中。"
+msgid "Open Lantern Music when you log in, with its window or in the tray."
+msgstr "登录时打开 Lantern Music，显示窗口或留在托盘中。"
 
 #: src/ui/settings.rs:2763
 msgctxt "language"
@@ -2244,17 +2244,17 @@ msgstr "用 Spotify Soloist 聆听"
 
 #: src/ui/soloist.rs:320
 msgid ""
-"Spotify's own player, running on this computer. Spotifast sets it up and "
+"Spotify's own player, running on this computer. Lantern Music sets it up and "
 "keeps it updated."
-msgstr "Spotify 官方播放器，在这台电脑上运行。Spotifast 负责设置和更新。"
+msgstr "Spotify 官方播放器，在这台电脑上运行。Lantern Music 负责设置和更新。"
 
 #: src/ui/soloist.rs:326
 msgid "Get your personal key from Spotify."
 msgstr "从 Spotify 获取你的个人密钥。"
 
 #: src/ui/soloist.rs:327
-msgid "Spotifast downloads the player."
-msgstr "Spotifast 下载播放器。"
+msgid "Lantern Music downloads the player."
+msgstr "Lantern Music 下载播放器。"
 
 #: src/ui/soloist.rs:328
 msgid "Choose it once in the Spotify app."
@@ -2278,10 +2278,10 @@ msgstr "获取 Soloist 密钥"
 
 #: src/ui/soloist.rs:373
 msgid ""
-"Spotify gives each Premium account its own key. Spotifast keeps it in your "
+"Spotify gives each Premium account its own key. Lantern Music keeps it in your "
 "system's credential store."
 msgstr ""
-"Spotify 为每个 Premium 账户提供专属密钥。Spotifast 将其保存在系统凭据存储中。"
+"Spotify 为每个 Premium 账户提供专属密钥。Lantern Music 将其保存在系统凭据存储中。"
 
 #: src/ui/soloist.rs:389
 msgid "Copy your key from Spotify's Soloist page."
@@ -2431,8 +2431,8 @@ msgid "Soloist needs your key"
 msgstr "Soloist 需要你的密钥"
 
 #: src/ui/soloist.rs:777 src/ui/soloist.rs:891
-msgid "Spotifast can't find the key you saved."
-msgstr "Spotifast 找不到你保存的密钥。"
+msgid "Lantern Music can't find the key you saved."
+msgstr "Lantern Music 找不到你保存的密钥。"
 
 #: src/ui/soloist.rs:780 src/ui/soloist.rs:988
 msgid "Add your key"
@@ -2520,14 +2520,14 @@ msgstr "这看起来不是 Soloist 密钥。"
 
 #: src/soloist/mod.rs:87
 msgid ""
-"Spotifast couldn't reach your saved key. Unlock the system credential store "
+"Lantern Music couldn't reach your saved key. Unlock the system credential store "
 "and try again."
-msgstr "Spotifast 无法读取你保存的密钥。请解锁系统凭据存储后重试。"
+msgstr "Lantern Music 无法读取你保存的密钥。请解锁系统凭据存储后重试。"
 
 #: src/soloist/mod.rs:91
 msgid ""
-"Spotifast couldn't download Soloist. Check your connection and try again."
-msgstr "Spotifast 无法下载 Soloist。请检查连接后重试。"
+"Lantern Music couldn't download Soloist. Check your connection and try again."
+msgstr "Lantern Music 无法下载 Soloist。请检查连接后重试。"
 
 #: src/soloist/mod.rs:95
 msgid ""
@@ -2690,8 +2690,8 @@ msgstr "无法加载 Omarchy 调色板，将保留上次可用的外观。详情
 
 #: src/theme.rs:231
 msgid ""
-"Custom themes could not be loaded. Run spotifast reload-themes to try again."
-msgstr "无法加载自定义主题。请运行 spotifast reload-themes 重试。"
+"Custom themes could not be loaded. Run lantern-music reload-themes to try again."
+msgstr "无法加载自定义主题。请运行 lantern-music reload-themes 重试。"
 
 #: src/ui/artist.rs:35
 msgid "Popular"
@@ -2899,17 +2899,17 @@ msgid "Play here"
 msgstr "在此播放"
 
 #: src/ui/dialogs.rs:44
-msgid "Register Spotifast with Spotify"
-msgstr "向 Spotify 注册 Spotifast"
+msgid "Register Lantern Music with Spotify"
+msgstr "向 Spotify 注册 Lantern Music"
 
 #: src/ui/dialogs.rs:46
 msgid ""
-"You're on the shared sign-in Spotifast used before. Spotifast no longer "
-"offers it, and Spotify can stop accepting it at any time. Register Spotifast "
+"You're on the shared sign-in Lantern Music used before. Lantern Music no longer "
+"offers it, and Spotify can stop accepting it at any time. Register Lantern Music "
 "so nothing stops your music. It takes about two minutes."
 msgstr ""
-"你正在使用 Spotifast 以前使用的共享登录。Spotifast 已不再提供它，Spotify 也随"
-"时可能停止接受它。请注册 Spotifast，让音乐不会中断。大约需要两分钟。"
+"你正在使用 Lantern Music 以前使用的共享登录。Lantern Music 已不再提供它，Spotify 也随"
+"时可能停止接受它。请注册 Lantern Music，让音乐不会中断。大约需要两分钟。"
 
 #: src/ui/dialogs.rs:64
 msgid "Delete playlist?"
@@ -2955,9 +2955,9 @@ msgstr "此账户无法在此播放音乐"
 #: src/ui/dialogs.rs:213
 msgid ""
 "Playback needs Spotify Premium. Free accounts can browse and search, but "
-"cannot play music through Spotifast."
+"cannot play music through Lantern Music."
 msgstr ""
-"播放需要 Spotify Premium。免费账户可以浏览和搜索，但无法通过 Spotifast 播放音"
+"播放需要 Spotify Premium。免费账户可以浏览和搜索，但无法通过 Lantern Music 播放音"
 "乐。"
 
 #: src/ui/dialogs.rs:222
@@ -3320,8 +3320,8 @@ msgstr "你关注的艺人的新专辑和单曲会显示在这里。"
 
 #: src/ui/login.rs:156
 #, rust-format
-msgid "Spotifast {version} • not affiliated with Spotify"
-msgstr "Spotifast {version} • 与 Spotify 无关"
+msgid "Lantern Music {version} • not affiliated with Spotify"
+msgstr "Lantern Music {version} • 与 Spotify 无关"
 
 #: src/ui/login.rs:170
 msgid ""
@@ -3347,10 +3347,10 @@ msgstr ""
 
 #: src/ui/login.rs:182
 msgid ""
-"Spotify no longer accepts the shared sign-in Spotifast used before. Register "
-"Spotifast to keep listening."
+"Spotify no longer accepts the shared sign-in Lantern Music used before. Register "
+"Lantern Music to keep listening."
 msgstr ""
-"Spotify 已不再接受 Spotifast 以前使用的共享登录。请注册 Spotifast 以继续收"
+"Spotify 已不再接受 Lantern Music 以前使用的共享登录。请注册 Lantern Music 以继续收"
 "听。"
 
 #: src/ui/login.rs:219
@@ -3380,15 +3380,15 @@ msgstr "使用 Spotify 登录"
 
 #: src/ui/login.rs:321
 msgid ""
-"Sign in through your browser. Spotifast never sees your password. Local "
+"Sign in through your browser. Lantern Music never sees your password. Local "
 "playback needs Spotify Premium."
 msgstr ""
-"通过浏览器登录。Spotifast 永远不会看到你的密码。本地播放需要 Spotify "
+"通过浏览器登录。Lantern Music 永远不会看到你的密码。本地播放需要 Spotify "
 "Premium。"
 
 #: src/ui/login.rs:330
-msgid "How to register Spotifast"
-msgstr "如何注册 Spotifast"
+msgid "How to register Lantern Music"
+msgstr "如何注册 Lantern Music"
 
 #: src/ui/login.rs:354
 msgid "Proxy Settings"
@@ -3402,10 +3402,10 @@ msgstr "Client ID 由 32 个字母和数字组成。请从 Spotify 开发者控�
 
 #: src/ui/login.rs:464
 msgid ""
-"Spotify asks you to register Spotifast once, on an account with Premium. It "
+"Spotify asks you to register Lantern Music once, on an account with Premium. It "
 "takes about two minutes and gives you a Client ID."
 msgstr ""
-"Spotify 要求你用具有 Premium 的账户注册一次 Spotifast。大约需要两分钟，完成后"
+"Spotify 要求你用具有 Premium 的账户注册一次 Lantern Music。大约需要两分钟，完成后"
 "你会得到一个 Client ID。"
 
 #: src/ui/login.rs:474
@@ -3435,10 +3435,10 @@ msgstr "Spotify 在共享登录上响应缓慢。"
 
 #: src/ui/mod.rs:412
 msgid ""
-"Spotifast no longer offers the shared sign-in, and Spotify can stop "
-"accepting it at any time. Register Spotifast and you won't have to wait."
+"Lantern Music no longer offers the shared sign-in, and Spotify can stop "
+"accepting it at any time. Register Lantern Music and you won't have to wait."
 msgstr ""
-"Spotifast 已不再提供共享登录，Spotify 也随时可能停止接受它。注册 Spotifast，"
+"Lantern Music 已不再提供共享登录，Spotify 也随时可能停止接受它。注册 Lantern Music，"
 "就不用再等待了。"
 
 #. Translators: a button that opens a page explaining why
@@ -3449,11 +3449,11 @@ msgstr "为什么？"
 
 #: src/ui/mod.rs:446
 msgid ""
-"Spotify refused the key that unlocks the audio. Spotifast can't fix that, "
+"Spotify refused the key that unlocks the audio. Lantern Music can't fix that, "
 "but it sometimes clears up on its own. You can still play on your phone or "
 "another Spotify device."
 msgstr ""
-"Spotify 拒绝提供解锁音频的密钥。Spotifast 没法解决，但有时过一会儿会自己恢"
+"Spotify 拒绝提供解锁音频的密钥。Lantern Music 没法解决，但有时过一会儿会自己恢"
 "复。你仍然可以在手机或其他 Spotify 设备上播放。"
 
 #: src/ui/mod.rs:451
@@ -3690,8 +3690,8 @@ msgstr "想听什么？"
 
 #: src/ui/topbar.rs:561
 msgid ""
-"Spotifast is offline. Reconnecting automatically when connection returns."
-msgstr "Spotifast 处于离线状态。连接恢复后将自动重新连接。"
+"Lantern Music is offline. Reconnecting automatically when connection returns."
+msgstr "Lantern Music 处于离线状态。连接恢复后将自动重新连接。"
 
 #: src/ui/topbar.rs:589
 msgid "MilkDrop visualiser (Ctrl+Shift+K)"
@@ -3724,8 +3724,8 @@ msgid "Version {version} is available."
 msgstr "版本 {version} 已推出。"
 
 #: src/ui/update.rs:21
-msgid "Update Spotifast"
-msgstr "更新 Spotifast"
+msgid "Update Lantern Music"
+msgstr "更新 Lantern Music"
 
 #: src/ui/update.rs:53
 msgid "Close update"
@@ -3740,12 +3740,12 @@ msgid "Ready to install"
 msgstr "可以安装"
 
 #: src/ui/update.rs:118
-msgid "Music playing on this computer will stop when Spotifast restarts."
-msgstr "Spotifast 重启时，这台电脑上正在播放的音乐将停止。"
+msgid "Music playing on this computer will stop when Lantern Music restarts."
+msgstr "Lantern Music 重启时，这台电脑上正在播放的音乐将停止。"
 
 #: src/ui/update.rs:131
-msgid "If you don't restart now, it installs the next time Spotifast starts."
-msgstr "如果现在不重启，会在下次启动 Spotifast 时安装。"
+msgid "If you don't restart now, it installs the next time Lantern Music starts."
+msgstr "如果现在不重启，会在下次启动 Lantern Music 时安装。"
 
 #: src/ui/update.rs:139
 msgid "Restart to update"
@@ -4105,8 +4105,8 @@ msgid "On Wayland, use your desktop's Keep Above shortcut or window rule."
 msgstr "在 Wayland 上，请使用桌面环境的“保持在最上层”快捷键或窗口规则。"
 
 #: src/window.rs:31
-msgid "Spotifast cannot open its window"
-msgstr "Spotifast 无法打开窗口"
+msgid "Lantern Music cannot open its window"
+msgstr "Lantern Music 无法打开窗口"
 
 #: src/window.rs:34
 msgid "Open page"
@@ -4114,24 +4114,24 @@ msgstr "打开页面"
 
 #: src/window.rs:51
 msgid ""
-"On Windows on ARM, the OpenGL that Spotifast draws with comes from "
+"On Windows on ARM, the OpenGL that Lantern Music draws with comes from "
 "Microsoft's OpenCL, OpenGL & Vulkan Compatibility Pack. Open its Microsoft "
 "Store page to install or repair it?"
 msgstr ""
-"在 ARM 版 Windows 上，Spotifast 用于绘制界面的 OpenGL 由 Microsoft 的 "
+"在 ARM 版 Windows 上，Lantern Music 用于绘制界面的 OpenGL 由 Microsoft 的 "
 "OpenCL, OpenGL & Vulkan Compatibility Pack 提供。要打开其 Microsoft Store 页"
 "面以安装或修复吗？"
 
 #. Translators: Keep {url} exactly as written. It becomes the address
-#. of the Spotifast download page.
+#. of the Lantern Music download page.
 #: src/window.rs:58
 #, rust-format
 msgid ""
-"Spotifast needs a graphics driver with OpenGL 2.0 or newer, and this PC or "
+"Lantern Music needs a graphics driver with OpenGL 2.0 or newer, and this PC or "
 "virtual machine does not provide one. Install the graphics driver, or turn "
 "on GPU acceleration for the virtual machine. Open {url} to read more?"
 msgstr ""
-"Spotifast 需要支持 OpenGL 2.0 或更高版本的显卡驱动程序，而这台电脑或虚拟机没"
+"Lantern Music 需要支持 OpenGL 2.0 或更高版本的显卡驱动程序，而这台电脑或虚拟机没"
 "有提供。请安装显卡驱动程序，或为虚拟机开启 GPU 加速。要打开 {url} 了解更多"
 "吗？"
 
@@ -4264,8 +4264,8 @@ msgstr "本曲结束"
 msgid "Turn off sleep timer"
 msgstr "关闭睡眠定时"
 
-#~ msgid "Otherwise it installs the next time Spotifast starts."
-#~ msgstr "否则会在下次启动 Spotifast 时安装。"
+#~ msgid "Otherwise it installs the next time Lantern Music starts."
+#~ msgstr "否则会在下次启动 Lantern Music 时安装。"
 
 #~ msgid "Downloads in the background. You choose when to restart."
 #~ msgstr "在后台下载，由你决定何时重启。"
@@ -4290,8 +4290,8 @@ msgstr "关闭睡眠定时"
 #~ msgid "Spotify's official player for listening outside the Spotify app."
 #~ msgstr "Spotify 官方播放器，可在 Spotify 应用之外收听音乐。"
 
-#~ msgid "Requires Spotify Premium. Spotifast handles downloads and updates."
-#~ msgstr "需要 Spotify Premium。Spotifast 会处理下载和更新。"
+#~ msgid "Requires Spotify Premium. Lantern Music handles downloads and updates."
+#~ msgstr "需要 Spotify Premium。Lantern Music 会处理下载和更新。"
 
 #~ msgid ""
 #~ "Open Spotify with the same account and network.\n"
@@ -4356,15 +4356,15 @@ msgstr "关闭睡眠定时"
 #~ msgstr "个人 Spotify 应用"
 
 #~ msgid ""
-#~ "You're still signed in through the shared app Spotifast used before, "
+#~ "You're still signed in through the shared app Lantern Music used before, "
 #~ "which Spotify can stop accepting at any time. Set up your own app to keep "
 #~ "listening."
 #~ msgstr ""
-#~ "你仍在通过 Spotifast 以前使用的共享应用登录，Spotify 随时可能停止接受它。"
+#~ "你仍在通过 Lantern Music 以前使用的共享应用登录，Spotify 随时可能停止接受它。"
 #~ "请设置你自己的应用以继续收听。"
 
-#~ msgid "Spotifast signs in through your own free Spotify app."
-#~ msgstr "Spotifast 通过你自己的免费 Spotify 应用登录。"
+#~ msgid "Lantern Music signs in through your own free Spotify app."
+#~ msgstr "Lantern Music 通过你自己的免费 Spotify 应用登录。"
 
 #~ msgid "Create an app"
 #~ msgstr "创建应用"
@@ -4378,8 +4378,8 @@ msgstr "关闭睡眠定时"
 #~ msgid "Supported requests use your app. Other requests use the shared app."
 #~ msgstr "支持的请求使用你的应用，其他请求使用共享应用。"
 
-#~ msgid "Spotifast uses your app for Spotify's Web API."
-#~ msgstr "Spotifast 使用你的应用访问 Spotify 的 Web API。"
+#~ msgid "Lantern Music uses your app for Spotify's Web API."
+#~ msgstr "Lantern Music 使用你的应用访问 Spotify 的 Web API。"
 
 #~ msgid "Authorize your personal app"
 #~ msgstr "授权你的个人应用"
@@ -4388,12 +4388,12 @@ msgstr "关闭睡眠定时"
 #~ msgstr "改用你自己的 Spotify 应用"
 
 #~ msgid ""
-#~ "You're signed in through the shared app Spotifast used before. Spotifast "
+#~ "You're signed in through the shared app Lantern Music used before. Lantern Music "
 #~ "no longer offers it, and Spotify can stop accepting it at any time. Set "
 #~ "up your own free Spotify app so nothing stops your music. It takes a few "
 #~ "minutes."
 #~ msgstr ""
-#~ "你正在通过 Spotifast 以前使用的共享应用登录。Spotifast 已不再提供它，"
+#~ "你正在通过 Lantern Music 以前使用的共享应用登录。Lantern Music 已不再提供它，"
 #~ "Spotify 也随时可能停止接受它。请设置你自己的免费 Spotify 应用，让音乐不会"
 #~ "中断。只需几分钟。"
 
@@ -4420,10 +4420,10 @@ msgstr "关闭睡眠定时"
 #~ "户需要 Premium。"
 
 #~ msgid ""
-#~ "Spotify no longer accepts the shared sign-in Spotifast used before. Set "
+#~ "Spotify no longer accepts the shared sign-in Lantern Music used before. Set "
 #~ "up your own Spotify app to keep listening."
 #~ msgstr ""
-#~ "Spotify 已不再接受 Spotifast 以前使用的共享登录。请设置你自己的 Spotify 应"
+#~ "Spotify 已不再接受 Lantern Music 以前使用的共享登录。请设置你自己的 Spotify 应"
 #~ "用以继续收听。"
 
 #~ msgid "How to set up your Spotify app"
@@ -4436,10 +4436,10 @@ msgstr "关闭睡眠定时"
 #~ msgstr "设置你的 Spotify 应用"
 
 #~ msgid ""
-#~ "Spotifast signs in through your own free Spotify app. Spotify requires "
+#~ "Lantern Music signs in through your own free Spotify app. Spotify requires "
 #~ "its owner to have Premium."
 #~ msgstr ""
-#~ "Spotifast 通过你自己的免费 Spotify 应用登录。Spotify 要求应用所有者拥有 "
+#~ "Lantern Music 通过你自己的免费 Spotify 应用登录。Spotify 要求应用所有者拥有 "
 #~ "Premium。"
 
 #~ msgid "Click Create app. Any name will do."
@@ -4452,11 +4452,11 @@ msgstr "关闭睡眠定时"
 #~ msgstr "Spotify 在共享应用上响应很慢。"
 
 #~ msgid ""
-#~ "Spotifast no longer offers the shared app, and Spotify can stop accepting "
+#~ "Lantern Music no longer offers the shared app, and Spotify can stop accepting "
 #~ "it at any time. Set up your own free Spotify app and you won't have to "
 #~ "wait."
 #~ msgstr ""
-#~ "Spotifast 已不再提供共享应用，Spotify 也随时可能停止接受它。设置你自己的免"
+#~ "Lantern Music 已不再提供共享应用，Spotify 也随时可能停止接受它。设置你自己的免"
 #~ "费 Spotify 应用，就不用再等待了。"
 
 #~ msgid "Winamp skins"
@@ -4496,10 +4496,10 @@ msgstr "关闭睡眠定时"
 
 #~ msgid ""
 #~ "You'll need Spotify Premium, your personal Soloist key and one pairing in "
-#~ "Spotify. Spotifast handles the download and updates."
+#~ "Spotify. Lantern Music handles the download and updates."
 #~ msgstr ""
 #~ "需要 Spotify Premium、你的个人 Soloist 密钥，以及在 Spotify 中完成一次配"
-#~ "对。Spotifast 会负责下载和更新。"
+#~ "对。Lantern Music 会负责下载和更新。"
 
 #~ msgid ""
 #~ "For local files and full queue editing, use the built-in player. You can "
@@ -4516,10 +4516,10 @@ msgstr "关闭睡眠定时"
 #~ "Client ID 不同。"
 
 #~ msgid ""
-#~ "Soloist makes its own Spotify connections. Spotifast's proxy settings do "
+#~ "Soloist makes its own Spotify connections. Lantern Music's proxy settings do "
 #~ "not route its audio traffic."
 #~ msgstr ""
-#~ "Soloist 自行连接 Spotify。Spotifast 的代理设置不适用于 Soloist 的音频流"
+#~ "Soloist 自行连接 Spotify。Lantern Music 的代理设置不适用于 Soloist 的音频流"
 #~ "量。"
 
 #~ msgid ""
@@ -4536,15 +4536,15 @@ msgstr "关闭睡眠定时"
 #~ msgstr "在同一网络上打开 Spotify，使用此处登录的账号。在设备列表中选择："
 
 #~ msgid ""
-#~ "Spotifast will notice when pairing finishes. Future starts reconnect "
+#~ "Lantern Music will notice when pairing finishes. Future starts reconnect "
 #~ "automatically."
-#~ msgstr "Spotifast 会检测到配对完成。以后启动时会自动重新连接。"
+#~ msgstr "Lantern Music 会检测到配对完成。以后启动时会自动重新连接。"
 
 #~ msgid ""
 #~ "If this takes a while, make sure Spotify is signed in to the same account "
-#~ "as Spotifast, then select this device there."
+#~ "as Lantern Music, then select this device there."
 #~ msgstr ""
-#~ "如果等待较久，请确认 Spotify 与 Spotifast 登录的是同一个账号，然后在 "
+#~ "如果等待较久，请确认 Spotify 与 Lantern Music 登录的是同一个账号，然后在 "
 #~ "Spotify 中选择此设备。"
 
 #~ msgid ""
@@ -4566,10 +4566,10 @@ msgstr "关闭睡眠定时"
 #~ msgstr "详细信息"
 
 #~ msgid ""
-#~ "Spotifast checks daily for a replacement during the last 30 days of each "
+#~ "Lantern Music checks daily for a replacement during the last 30 days of each "
 #~ "build. Updates wait until Soloist is inactive."
 #~ msgstr ""
-#~ "在每个版本到期前的最后 30 天内，Spotifast 每天检查是否有替代版本。更新会等"
+#~ "在每个版本到期前的最后 30 天内，Lantern Music 每天检查是否有替代版本。更新会等"
 #~ "待 Soloist 进入非活动状态。"
 
 #~ msgid ""
@@ -4597,11 +4597,11 @@ msgstr "关闭睡眠定时"
 #~ "以及在 Spotify 应用中进行一次配对。"
 
 #~ msgid ""
-#~ "Soloist plays through your system audio output. Spotifast's EQ, "
+#~ "Soloist plays through your system audio output. Lantern Music's EQ, "
 #~ "visualizers, local files, and full queue editing are available with the "
 #~ "built-in player."
 #~ msgstr ""
-#~ "Soloist 使用系统音频输出。Spotifast 的均衡器、可视化、本地文件和完整队列编"
+#~ "Soloist 使用系统音频输出。Lantern Music 的均衡器、可视化、本地文件和完整队列编"
 #~ "辑功能可通过内置播放器使用。"
 
 #~ msgid "Soloist is ready"
@@ -4609,9 +4609,9 @@ msgstr "关闭睡眠定时"
 
 #~ msgid ""
 #~ "A fresh build is downloaded. It will be applied when Soloist is inactive "
-#~ "or Spotifast restarts."
+#~ "or Lantern Music restarts."
 #~ msgstr ""
-#~ "新版本已下载。Soloist 处于非活动状态或 Spotifast 重新启动时将应用更新。"
+#~ "新版本已下载。Soloist 处于非活动状态或 Lantern Music 重新启动时将应用更新。"
 
 #~ msgid "Soloist setup, privacy and limitations"
 #~ msgstr "Soloist 设置、隐私和限制"
@@ -4631,11 +4631,11 @@ msgstr "关闭睡眠定时"
 #~ msgstr "使用共享应用时 Spotify 可能会很慢"
 
 #~ msgid ""
-#~ "Everyone using Spotifast shares one app, and Spotify slows it down when "
+#~ "Everyone using Lantern Music shares one app, and Spotify slows it down when "
 #~ "it's busy. Set up your own personal Spotify app and you won't have to "
 #~ "wait. It's free and takes a few minutes."
 #~ msgstr ""
-#~ "所有 Spotifast 用户共用一个应用，Spotify 在繁忙时会限制它的速度。设置你自"
+#~ "所有 Lantern Music 用户共用一个应用，Spotify 在繁忙时会限制它的速度。设置你自"
 #~ "己的个人 Spotify 应用，就不用再等了。它是免费的，只需几分钟。"
 
 #~ msgid "Use the shared Spotify app instead"
@@ -4648,8 +4648,8 @@ msgstr "关闭睡眠定时"
 #~ "设置你自己的个人 Spotify 应用，就不用再等了。它是免费的，只需几分钟。"
 
 #~ msgid ""
-#~ "Spotifast hides to the system tray. Quit from the tray menu or with Cmd+Q."
-#~ msgstr "Spotifast 会隐藏到系统托盘。可通过托盘菜单或 Cmd+Q 退出。"
+#~ "Lantern Music hides to the system tray. Quit from the tray menu or with Cmd+Q."
+#~ msgstr "Lantern Music 会隐藏到系统托盘。可通过托盘菜单或 Cmd+Q 退出。"
 
 #~ msgid "Your most-played tracks from the last four weeks."
 #~ msgstr "过去四周你播放最多的歌曲。"
@@ -4658,11 +4658,11 @@ msgstr "关闭睡眠定时"
 #~ msgstr "减少等待 Spotify 的时间"
 
 #~ msgid ""
-#~ "Spotifast's default connection shares Spotify's request limit with other "
+#~ "Lantern Music's default connection shares Spotify's request limit with other "
 #~ "listeners. When it gets busy, loading music and using playback controls "
 #~ "can take longer."
 #~ msgstr ""
-#~ "Spotifast 的默认连接与其他听众共享 Spotify 的请求限额。繁忙时，加载音乐和"
+#~ "Lantern Music 的默认连接与其他听众共享 Spotify 的请求限额。繁忙时，加载音乐和"
 #~ "使用播放控制可能需要更长时间。"
 
 #~ msgid ""

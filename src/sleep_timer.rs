@@ -1,6 +1,6 @@
 //! The sleep timer: pause playback after a while, or when the song ends.
 //!
-//! It pauses whatever Spotifast is playing or controlling, on this computer
+//! It pauses whatever Lantern Music is playing or controlling, on this computer
 //! or on another device, the way the pause button would. The timer lives only
 //! as long as the app: it is not saved.
 
