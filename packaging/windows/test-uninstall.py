@@ -46,7 +46,7 @@ class UninstallTest(unittest.TestCase):
 function InitializeUninstall: Boolean;
 begin
   if ExpandConstant('{param:TESTCLOSE|0}') = '1' then
-    CloseInstalledLantern Music;
+    CloseInstalledLanternMusic;
   Result := CheckUninstall;
 end;
 '''

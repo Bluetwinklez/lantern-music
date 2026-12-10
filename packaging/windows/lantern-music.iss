@@ -124,7 +124,7 @@ begin
 end;
 #endif
 
-procedure CloseInstalledLantern Music;
+procedure CloseInstalledLanternMusic;
 var
   Locator, Services, Processes, Process, Path: Variant;
   Index: Integer;
@@ -176,7 +176,7 @@ begin
       mbError, MB_YESNOCANCEL, ['Retry', 'Close Lantern Music'], 0, IDCANCEL) of
       IDYES: ;
       IDNO: begin
-        CloseInstalledLantern Music;
+        CloseInstalledLanternMusic;
         Sleep(200);
       end;
     else
