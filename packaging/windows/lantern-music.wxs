@@ -72,8 +72,8 @@
     <Launch Condition="Installed OR NOT WINDOWSBUILD OR WINDOWSBUILD &gt;= 10240"
       Message="[ProductName] needs Windows 10 or later." />
 
-    <Icon Id="lantern-music.ico" SourceFile="$(Icon)" />
-    <Property Id="ARPPRODUCTICON" Value="lantern-music.ico" />
+    <Icon Id="LanternMusic.ico" SourceFile="$(Icon)" />
+    <Property Id="ARPPRODUCTICON" Value="LanternMusic.ico" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/Bluetwinklez/lantern-music" />
     <Property Id="ARPHELPLINK" Value="https://github.com/Bluetwinklez/lantern-music/issues" />
     <Property Id="ARPURLUPDATEINFO" Value="https://github.com/Bluetwinklez/lantern-music/blob/main/docs/_guide/download.md" />
@@ -256,7 +256,7 @@
       </Component>
     </ComponentGroup>
 
-    <Feature Id="Lantern Music" Title="$(Identity)" AllowAbsent="no">
+    <Feature Id="LanternMusic" Title="$(Identity)" AllowAbsent="no">
       <ComponentGroupRef Id="Program" />
       <ComponentGroupRef Id="Shortcuts" />
     </Feature>
@@ -313,7 +313,7 @@
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch $(Identity)" />
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
     <Property Id="WixShellExecTarget" Value="[#LanternMusicExe]" />
-    <CustomAction Id="LaunchLantern Music" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixShellExec"
+    <CustomAction Id="LaunchLanternMusic" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixShellExec"
       Impersonate="yes" />
 
     <UI Id="LanternMusicUI">
@@ -409,7 +409,7 @@
       <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg" />
 
       <!-- Launch after an interactive install, as the Finish page offers. -->
-      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchLantern Music" Order="1"
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchLanternMusic" Order="1"
         Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed" />
       <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" />
 
