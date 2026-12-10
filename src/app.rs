@@ -5897,6 +5897,10 @@ impl App {
 
     /// Adds the desktop's palettes (Omarchy on Linux) for a normal launch.
     pub fn enable_desktop_themes(&mut self) {
+        // This build's own palettes, once, before the folder is first listed.
+        if let Err(error) = crate::bundled_themes::install(&self.dirs.config.join("themes")) {
+            log::warn!("Could not install the bundled palettes: {error}");
+        }
         theme::enable_desktop_themes(&mut self.custom_themes);
     }
 

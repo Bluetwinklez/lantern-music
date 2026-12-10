@@ -587,6 +587,16 @@ written, change them, or delete the ones you do not want. Spotifast never
 rewrites them, and a deleted one stays deleted; `.installed-palettes` in
 the folder records which it has already put there.
 
+This build (Bluetwinklez/spotifast) also puts twenty-two palettes of its own
+there, the same way and without a download: Ayu Dark, Ayu Light, Ayu Mirage,
+Cobalt2, Dayfox, Everforest Dark, Everforest Light, GitHub Dark, GitHub
+Light, Gruvbox Dark, Gruvbox Light, Horizon, Kanagawa, Night Owl, Nightfox,
+One Dark, One Light, Oxocarbon, Palenight, Solarized Dark, Solarized Light
+and Synthwave 84. Each takes its colours from the editor scheme it is named
+after; `assets/themes/CREDITS.md` in the source names their authors and
+licences. `.installed-bundled-palettes` records which are already there, so
+a deleted one stays deleted.
+
 To make your own, add JSON files to the `themes` folder.
 Run `spotifast reload-themes` if the app is already open, then select it
 under **Settings → Appearance → Theme**, where it is listed by its filename
