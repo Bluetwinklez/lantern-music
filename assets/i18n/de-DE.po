@@ -3007,8 +3007,8 @@ msgid "Connecting…"
 msgstr "Wird verbunden…"
 
 #: src/ui/devices.rs:209
-msgid "On your network, click to connect"
-msgstr "In deinem Netzwerk, zum Verbinden klicken"
+msgid "On your network, click to sign it in to your account"
+msgstr "In deinem Netzwerk, klicken, um es mit deinem Konto anzumelden"
 
 #: src/ui/devices.rs:253
 msgid "System default"
