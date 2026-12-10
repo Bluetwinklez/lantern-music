@@ -523,10 +523,7 @@ mod tests {
     /// A slot of its own in a throwaway directory, so a Lantern Music already
     /// running on this machine is left alone.
     fn test_slot(name: &str) -> (fastframe_instance::Slot, std::path::PathBuf) {
-        let dir = std::env::temp_dir().join(format!(
-            "lm-instance-{name}-{}",
-            std::process::id()
-        ));
+        let dir = std::env::temp_dir().join(format!("lm-instance-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         (fastframe_instance::Slot::at(&dir, NAME), dir)
     }
