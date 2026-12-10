@@ -396,13 +396,13 @@ cpal = { git = "https://github.com/crmne/cpal", rev = "fcd8b6ebee9d822426fa8d683
 # which GitHub's windows-latest images no longer carry; the fork lets an
 # explicit CMAKE_GENERATOR win, and asks vcpkg for the target's architecture
 # so libprojectM links for Windows on ARM. Its libprojectM comes from
-# crmne/projectm's lantern-music branch, which adds a length check on HLSL
+# crmne/projectm's spotifast branch, which adds a length check on HLSL
 # identifiers. Drop each when upstream releases it.
 projectm-sys = { git = "https://github.com/crmne/projectm-rs", rev = "93852ff7299e5a63ed1315437593fc70915c0863" }
 # hyper-proxy2's unreleased rustls 0.23 update plus our upstream provider
 # compatibility fix. Drop this fork when a release includes both changes.
 hyper-proxy2 = { git = "https://github.com/crmne/hyper-proxy2", rev = "efca4811371ddae81c06be168de54194938d70b1" }
-# crmne/librespot lantern-music-dev: librespot's dev branch, which already has
+# crmne/librespot spotifast-dev: librespot's dev branch, which already has
 # the queue controls and the Windows on ARM login, plus the patches it has
 # not merged yet. Each is open as a librespot-org/librespot pull request:
 # normalisation-factor reporting for the visualisers (#1798), a stop and a
