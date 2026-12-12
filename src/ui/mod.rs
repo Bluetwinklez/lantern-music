@@ -738,10 +738,13 @@ fn toasts(app: &mut App, ctx: &egui::Context, bottom_offset: f32) {
             ui.spacing_mut().item_spacing.y = 8.0;
             for toast in &app.toasts {
                 let age = toast.created.elapsed().as_secs_f32();
-                let alpha = if age < 0.15 {
-                    age / 0.15
-                } else if age > 2.8 {
-                    ((3.2 - age) / 0.4).clamp(0.0, 1.0)
+                let fade_in = crate::app::TOAST_FADE_IN.as_secs_f32();
+                let fade_out = crate::app::TOAST_FADE_OUT_START.as_secs_f32();
+                let end = crate::app::TOAST_LIFETIME.as_secs_f32();
+                let alpha = if age < fade_in {
+                    age / fade_in
+                } else if age > fade_out {
+                    ((end - age) / (end - fade_out)).clamp(0.0, 1.0)
                 } else {
                     1.0
                 };

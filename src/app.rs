@@ -77,7 +77,9 @@ const ROOTLIST_REFRESH: Duration = Duration::from_secs(5);
 /// matching what librespot does during playback.
 const RESTART_BEFORE_PREVIOUS: u32 = 3_000;
 
-const TOAST_LIFETIME: Duration = Duration::from_millis(3200);
+pub(crate) const TOAST_LIFETIME: Duration = Duration::from_millis(3200);
+pub(crate) const TOAST_FADE_IN: Duration = Duration::from_millis(150);
+pub(crate) const TOAST_FADE_OUT_START: Duration = Duration::from_millis(2800);
 /// Identical errors arriving closer than this are one event, not several:
 /// a queued click can ask for playback again before the last answer lands.
 const TOAST_DEDUPE: Duration = Duration::from_secs(3);
@@ -87,6 +89,24 @@ const TOAST_DEDUPE: Duration = Duration::from_secs(3);
 const DEVICE_FAILURE_FRESH: Duration = Duration::from_secs(30);
 /// Match other interface animations: one frame at 60 Hz.
 const TOAST_FRAME: Duration = Duration::from_millis(16);
+
+fn toast_repaint_after(age: Duration) -> Duration {
+    if age < TOAST_FADE_IN {
+        TOAST_FRAME.min(TOAST_FADE_IN - age)
+    } else if age < TOAST_FADE_OUT_START {
+        TOAST_FADE_OUT_START - age
+    } else {
+        TOAST_FRAME.min(TOAST_LIFETIME.saturating_sub(age))
+    }
+}
+
+#[test]
+fn toasts_sleep_through_the_static_hold() {
+    assert_eq!(toast_repaint_after(Duration::ZERO), TOAST_FRAME);
+    assert_eq!(toast_repaint_after(TOAST_FADE_IN), TOAST_FADE_OUT_START - TOAST_FADE_IN);
+    assert_eq!(toast_repaint_after(TOAST_FADE_OUT_START), TOAST_FRAME);
+    assert_eq!(toast_repaint_after(TOAST_LIFETIME), Duration::ZERO);
+}
 const OPTIMISTIC_HOLD: Duration = Duration::from_millis(2500);
 /// How long a cover whose colour could not be read waits to be asked again,
 /// doubling after each failure, and how many times it is read in all.
@@ -15940,8 +15960,8 @@ impl App {
         self.refresh_frame_now();
         self.sync_media_controls(ctx);
 
-        if !self.toasts.is_empty() {
-            ctx.request_repaint_after(TOAST_FRAME);
+        if let Some(wait) = self.toasts.iter().map(|toast| toast_repaint_after(toast.created.elapsed())).min() {
+            ctx.request_repaint_after(wait);
         }
         if let Some(wait) = self.next_accent_retry(Instant::now()) {
             ctx.request_repaint_after(wait);
